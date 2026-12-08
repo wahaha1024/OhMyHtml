@@ -36,9 +36,48 @@ One example recipe (not the default):
 
 - [styles/recipes/obsidian-plus-glass.md](styles/recipes/obsidian-plus-glass.md) — ObsidianUI as the page, liquid glass for floating surfaces.
 
+## Install
+
+This repo is a skill: a folder with `SKILL.md` directly inside it.
+Clone the whole repo into your agent's skills directory — the folder
+name is the skill name. Restart the agent afterwards, then check it
+loaded (in Claude Code: `/skills`).
+
+### Claude Code
+
+```bash
+git clone https://github.com/wahaha1024/OhMyHtml.git ~/.claude/skills/oh-my-html
+```
+
+Global install, available in every project. For one project only,
+clone it into that repo instead: `.claude/skills/oh-my-html`.
+
+### Codex
+
+```bash
+git clone https://github.com/wahaha1024/OhMyHtml.git ~/.codex/skills/oh-my-html
+```
+
+Global install. Newer Codex versions also read
+`~/.agents/skills/oh-my-html` — if `~/.codex/skills/` does not load,
+use that path instead. For one project only:
+`.codex/skills/oh-my-html` (or `.agents/skills/oh-my-html`).
+
+### Muse
+
+Muse loads this repo as a skill from its workspace; no separate
+install step is needed there.
+
+### Update
+
+```bash
+cd ~/.claude/skills/oh-my-html   # or ~/.codex/skills/oh-my-html
+git pull
+```
+
 ## Use as a skill
 
-This repo is a skill. Install it where your agent loads skills from (e.g. clone it into your skills directory), and the agent will:
+Once installed, the agent will:
 
 1. **Design** the page first (EGM, default-on): write a short page brief — audience and goal, key points with sources, structure, style choice, non-goals — then generate.
 2. **Generate** the page with the bundled `answer-me-with-html` skill (you write the content draft; its `am` CLI does layout, colours, dark mode, and diagrams).
@@ -46,6 +85,12 @@ This repo is a skill. Install it where your agent loads skills from (e.g. clone 
 4. **Review** it twice before delivering — first a Goldfish review by a fresh subagent that only sees the brief, the HTML, and the style file(s), then a Pixelwise audit; fix the findings, re-check. Review is default-on. For complex work (new style, multi-page / interactive, ambiguous requirements), use the full EGM loop in [egm/README.md](egm/README.md): brainstorm → draft a design doc → 5-stage Goldfish review → resolve → implement.
 
 The skill file is [SKILL.md](SKILL.md). The page generator lives in [answer-me-with-html/](answer-me-with-html/) (copied verbatim, do not modify). The review guide is [review/README.md](review/README.md).
+
+Notes for Claude Code / Codex: the Goldfish review needs a fresh
+subagent (Claude Code: Task tool; Codex: subagent spawn). If the
+harness cannot spawn one, the skill says so instead of relabelling a
+self-review. Pixelwise needs Node 22+ and a Chromium; see
+`review/README.md`.
 
 ## Review (default-on)
 

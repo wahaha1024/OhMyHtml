@@ -10,6 +10,33 @@ EGM is a workflow, not a model and not an LLM. It is spec-driven
 development: write the design first, then have it reviewed by agents
 that did not sit through the conversation that produced it.
 
+## Upstream EGM install (Claude Code / Codex) — kept, optional
+
+OhMyHtml's EGM adaptation in this folder is built in — no separate
+install is needed to use it here. But if you want the full upstream
+EGM plugin (brainstorm / draft / review / resolve / bootstrap /
+drift-report / lite) in Claude Code or Codex as well, keep these
+upstream install commands:
+
+### Claude Code
+
+```bash
+claude plugin marketplace add google/elephant-goldfish-model
+claude plugin install egm@egm
+```
+
+Then use `/egm:egm-brainstorm`, `/egm:egm-draft`, `/egm:egm-review`, etc.
+
+### Codex CLI
+
+```bash
+codex plugin marketplace add google/elephant-goldfish-model
+codex plugin add egm@egm
+```
+
+Then select the EGM skill from the skill picker. Start a new session
+after installing, in either harness.
+
 ## The three roles
 
 | Role | Context it holds | What it does here |
