@@ -1,10 +1,11 @@
 # OhMyHtml
 
-My personal HTML toolkit: **styles + page generator + review**, as one usable skill.
+My personal HTML toolkit: **design + styles + page generator + review**, as one usable skill.
 
+- **Design (EGM)** — every page is designed first with the Elephant-Goldfish Model: the Elephant drafts a short page brief, a Goldfish (fresh subagent, no conversation history) reviews the finished page cold, and you approve. Design is on by default, not opt-in. See [egm/README.md](egm/README.md).
 - **Styles** — a small library of independent, self-contained HTML styles. Use one on its own, reuse it across projects, or mix two.
 - **Page generator** — the bundled `answer-me-with-html` skill turns an answer into a one-page visual HTML explainer.
-- **Review** — every HTML page is audited with Pixelwise before it is delivered. Review is on by default, not opt-in.
+- **Review** — every HTML page gets a Goldfish review plus a Pixelwise audit before it is delivered. Review is on by default, not opt-in.
 
 ## Styles
 
@@ -39,9 +40,10 @@ One example recipe (not the default):
 
 This repo is a skill. Install it where your agent loads skills from (e.g. clone it into your skills directory), and the agent will:
 
-1. **Generate** the page with the bundled `answer-me-with-html` skill (you write the content draft; its `am` CLI does layout, colours, dark mode, and diagrams).
-2. **Style** it with one of the styles above — or a mix, per the recipes guidance.
-3. **Review** it with Pixelwise before delivering — audit, fix the findings, re-check. Review is default-on.
+1. **Design** the page first (EGM, default-on): write a short page brief — audience and goal, key points with sources, structure, style choice, non-goals — then generate.
+2. **Generate** the page with the bundled `answer-me-with-html` skill (you write the content draft; its `am` CLI does layout, colours, dark mode, and diagrams).
+3. **Style** it with one of the styles above — or a mix, per the recipes guidance.
+4. **Review** it twice before delivering — first a Goldfish review by a fresh subagent that only sees the brief, the HTML, and the style file(s), then a Pixelwise audit; fix the findings, re-check. Review is default-on. For complex work (new style, multi-page / interactive, ambiguous requirements), use the full EGM loop in [egm/README.md](egm/README.md): brainstorm → draft a design doc → 5-stage Goldfish review → resolve → implement.
 
 The skill file is [SKILL.md](SKILL.md). The page generator lives in [answer-me-with-html/](answer-me-with-html/) (copied verbatim, do not modify). The review guide is [review/README.md](review/README.md).
 
@@ -69,8 +71,11 @@ Convention — one self-contained file per style:
 
 ```
 OhMyHtml/
-├── SKILL.md                  # the skill (generate → style → review)
+├── SKILL.md                  # the skill (design → generate → style → review)
 ├── README.md                 # this index
+├── egm/
+│   ├── README.md             # EGM for OhMyHtml (default-on design + Goldfish review)
+│   └── page_brief_template.md
 ├── styles/
 │   ├── obsidian-ui.md        # ObsidianUI — standalone style
 │   ├── liquid-glass.md       # Liquid Glass — standalone style

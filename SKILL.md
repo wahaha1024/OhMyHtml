@@ -1,13 +1,48 @@
 ---
 name: oh-my-html
-description: Build an HTML page in the user's own styles and review it before delivery. Use when the user asks for an HTML page, a visual explainer, a web page or a front-end piece; when they name one of their styles (ObsidianUI, liquid glass) or ask to mix styles; or for any HTML quality check. Generates the page with the bundled answer-me-with-html skill, applies one of the styles in styles/ (or a mix from styles/recipes/), and runs a Pixelwise review by default on every HTML output before delivering. Do not use for non-HTML work.
+description: Build an HTML page in the user's own styles and review it before delivery. Use when the user asks for an HTML page, a visual explainer, a web page or a front-end piece; when they name one of their styles (ObsidianUI, liquid glass) or ask to mix styles; or for any HTML quality check. Designs the page first with the Elephant-Goldfish Model (EGM, see egm/README.md), generates it with the bundled answer-me-with-html skill, applies one of the styles in styles/ (or a mix from styles/recipes/), and runs a Goldfish review plus a Pixelwise review by default on every HTML output before delivering. Do not use for non-HTML work.
 ---
 
-# OhMyHtml: styles, page generation, and review by default
+# OhMyHtml: design, page generation, and review by default
 
-You build HTML pages in the user's own styles, and every page is reviewed before it is delivered. Three parts, always in this order: **generate → style → review**. Review is on by default; it is not opt-in.
+You build HTML pages in the user's own styles, and every page is designed and reviewed before it is delivered. Four parts, always in this order: **design (EGM) → generate → style → review**. Design and review are on by default; they are not opt-in.
 
-## 1. Generate the page
+## 1. Design first — Elephant-Goldfish Model (EGM), default-on
+
+Every HTML page is designed before it is generated, using EGM
+(full guide: `egm/README.md`). EGM is a workflow, not a model:
+the **Elephant** (this agent, with full context) drafts the design,
+a **Goldfish** (a fresh subagent, with no conversation history)
+reviews it cold, and the **user** resolves trade-offs and approves.
+
+- **Default (EGM-Lite, every new page):** the Elephant writes a short
+  page brief to a file first (`egm/page_brief_template.md`: audience
+  and goal, key points and claims with sources, structure, style
+  choice, non-goals, alternatives weighed). Mark anything unverified
+  `[UNVERIFIED]`. Then generate (section 2) and style (section 3).
+  Then a Goldfish review runs on the finished page: spawn one fresh
+  subagent and give it **only** the brief, the generated HTML, and the
+  style file(s) — no conversation history. It reviews as a first-time
+  reader (comprehension, content accuracy, structure/scope,
+  style-token fidelity, accessibility & mobile), reports findings
+  `[P0]`–`[P3]` to a file, and replies `[✅ LGTM]` only on strictly
+  zero findings. The Elephant triages (`PROPOSE FIX` / `CONTEST`),
+  applies approved fixes, and re-runs the Goldfish once if any P0/P1
+  was fixed (cap: 2 rounds for a single page).
+- **Full EGM (complex work only):** new style, multi-page /
+  interactive piece, or ambiguous requirements — brainstorm, then
+  draft a design doc under `docs/designs/` section by section with
+  user approval after each, then a 5-stage Goldfish review
+  (Zoom Out, Comprehension, Critique, Intermediate Zoom Out,
+  Implementation Readiness), then resolve and implement. Do not force
+  the full loop on a small, clear fix.
+- **Skip, and say so:** a trivial fix (typo, one token value,
+  re-render after a Pixelwise fix) may skip the Goldfish step, but say
+  so in one line when delivering. A review in the same context is not
+  a Goldfish review — if no fresh subagent can be spawned, stop and
+  say so instead of relabelling a self-review.
+
+## 2. Generate the page
 
 When an HTML page is needed, generate it with the bundled page-generator skill in `answer-me-with-html/`:
 
@@ -18,7 +53,7 @@ When an HTML page is needed, generate it with the bundled page-generator skill i
   - sheet template: `.am-sheet{max-width:1680px!important;padding:24px 16px 32px!important}`
   - narrow screens: reduce the side padding to 12px.
 
-## 2. Pick a style
+## 3. Pick a style
 
 Styles live in `styles/`. Each style is **independent and self-contained**: one file, with its own tokens, components, and starter template. Use any style on its own, or mix two. Never merge styles into one bound style.
 
@@ -32,9 +67,13 @@ Styles live in `styles/`. Each style is **independent and self-contained**: one 
 - **Reuse:** styles are meant to be used again and again across projects. Reuse a style file as-is; do not fork or edit it for one page. If a page needs a tweak, override it in that page's own CSS, never in the style file.
 - **Add a new style later:** one self-contained file per style in `styles/` (own tokens light + dark, own components, own standalone starter template, no dependency on any other style file), then add one row to the style table in this SKILL.md and in `README.md`. If it mixes well with an existing style, you may add a recipe under `styles/recipes/` — clearly labeled as optional, never as the default.
 
-## 3. Review by default
+## 4. Review by default
 
-Every HTML output is reviewed with Pixelwise **before** it is delivered. This step is not optional and does not need to be asked for. See `review/README.md` for the full guide.
+Every HTML output is reviewed twice **before** it is delivered, and
+neither step is optional or needs to be asked for: first the Goldfish
+review from section 1 (fresh subagent, cold read of brief + HTML +
+style), then the Pixelwise audit. See `review/README.md` for the
+Pixelwise guide.
 
 - **Audit:** run the Pixelwise CLI on the finished page: `npx pixelwise <file|url>`. Use `--no-ai` (fully local, deterministic rules only), `--lang zh` (Chinese report), and `--design-system` when checking the page against the tokens of the style(s) it uses (see `review/README.md` for the token setup). The CLI needs Node 22+ and a Chromium; if the browser ever needs re-downloading, use the China mirror (`PIXELWISE_DOWNLOAD_MIRROR=1`).
 - **Fix:** work through the findings in severity order (must-fix first), using Pixelwise's measured values and copyable fixes. Fix values against the page's own style tokens — never invent new tokens, and never redesign the page to satisfy the audit. A finding that is a deliberate design choice is left alone and noted as such.
@@ -47,6 +86,9 @@ Every HTML output is reviewed with Pixelwise **before** it is delivered. This st
 OhMyHtml/
 ├── SKILL.md                  # this skill
 ├── README.md                 # human-facing repo index
+├── egm/
+│   ├── README.md             # EGM for OhMyHtml (default-on design + Goldfish review)
+│   └── page_brief_template.md
 ├── styles/
 │   ├── obsidian-ui.md        # ObsidianUI — standalone style
 │   ├── liquid-glass.md       # Liquid Glass — standalone style
@@ -65,5 +107,6 @@ OhMyHtml/
 
 - Styles are independent files; never bind two styles into one merged style.
 - The bundled `answer-me-with-html/` is copied verbatim; do not modify its contents. Changes to the generator belong upstream, not in this repo.
-- Review runs by default on every HTML output. A page is not delivered until it has been audited and re-checked.
-- Fix against the style's own tokens. Never redesign to pass an audit.
+- EGM design and Goldfish review run by default on every new HTML page. A page is not delivered until the Goldfish round is settled and the Pixelwise audit is re-checked.
+- A Goldfish review must run in a fresh context. A same-context self-review is not a Goldfish review.
+- Fix against the brief and the style's own tokens. Never redesign to pass an audit.
