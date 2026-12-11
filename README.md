@@ -13,6 +13,17 @@ My personal HTML toolkit: **design + styles + page generator + review**, as one 
 |---|---|---|
 | ObsidianUI | [styles/obsidian-ui.md](styles/obsidian-ui.md) | Monochrome and precise: no brand hue, pure-black dark mode, hairline 1px borders, Inter + Inter Tight. |
 | Liquid Glass | [styles/liquid-glass.md](styles/liquid-glass.md) | Frosted-glass material for floating surfaces: dialogs, popovers, toasts, floating nav — blur + tint, large radii, spring motion. |
+| Linear | [styles/linear.md](styles/linear.md) | 精密暗黑派 — 克制暗黑 · 微光描边：曜石暗底 #08090A，1px 微光描边，零投影，Inter + Geist Mono，点缀 #5E6AD2。 |
+| Vercel | [styles/vercel.md](styles/vercel.md) | 极致黑白派 — 极致黑白 · 工程极简：绝对纯黑 #000000，1px 发丝灰线 + 十字准星，Geist，主按钮反白。 |
+| Stripe | [styles/stripe.md](styles/stripe.md) | 金融精密派 — 网格线 · 高级渐变：冰蓝浅底 #F6F9FC，垂直网格线 + 斜切紫青渐变，Plus Jakarta Sans，主色 #635BFF。 |
+| Notion | [styles/notion.md](styles/notion.md) | 温润文档派 — 文档感 · 温润暖灰：纯白底 + 暖灰提示块，Inter + Newsreader 衬线标题，弱化边框。 |
+| Apple | [styles/apple.md](styles/apple.md) | 光感留白派 — 大留白 · 柔和弥散：画廊浅灰底 #F5F5F7，20px 大圆角 Bento 卡片，SF Pro，全圆胶囊按钮 #0071E3。 |
+| Teenage Engineering | [styles/teenage-engineering.md](styles/teenage-engineering.md) | 工业硬件派 — 工业硬件 · 等宽字体：阳极暖灰底，深黑 OLED 小屏 + 圆旋钮，全站等宽大写，工业橙 #FF4F00。 |
+| Raycast | [styles/raycast.md](styles/raycast.md) | 效率毛玻璃派 — 效率工具 · 暗色毛玻璃：深炭底 #111113 + 珊瑚微光，暗色半透玻璃命令面板，Inter + Geist Mono。 |
+| Nothing | [styles/nothing.md](styles/nothing.md) | 点阵机械派 — 点阵像素 · 机械感：哑黑底 + 点阵网格，像素点阵体，全屏仅黑白与猩红 #D71921。 |
+| Arc | [styles/arc.md](styles/arc.md) | 情绪色彩派 — 情绪色彩 · 柔和边框：雾紫 / 粉蓝渐变外框，悬浮纯白主视窗，Plus Jakarta Sans，点缀 #4C5BFF。 |
+| Swiss & Braun | [styles/swiss-braun.md](styles/swiss-braun.md) | 功能主义极简 — 瑞士铁路 · 博朗功能主义：档案米白底 #F4F3EE，1px 墨黑直线网格，Helvetica，信号红 #E60012。 |
+
 
 Each style is **independent and self-contained**: one file, with its own tokens, components, and starter template. Use any style on its own, or mix two styles together. Mixing is optional, never the default — and styles are never merged into one bound style.
 
@@ -124,6 +135,18 @@ OhMyHtml/
 ├── styles/
 │   ├── obsidian-ui.md        # ObsidianUI — standalone style
 │   ├── liquid-glass.md       # Liquid Glass — standalone style
+│   ├── linear.md             # Linear — 精密暗黑派 (01)
+│   ├── vercel.md             # Vercel — 极致黑白派 (02)
+│   ├── stripe.md             # Stripe — 金融精密派 (03)
+│   ├── notion.md             # Notion — 温润文档派 (04)
+│   ├── apple.md              # Apple — 光感留白派 (05)
+│   ├── teenage-engineering.md # Teenage Engineering — 工业硬件派 (06)
+│   ├── raycast.md            # Raycast — 效率毛玻璃派 (07)
+│   ├── nothing.md            # Nothing — 点阵机械派 (08)
+│   ├── arc.md                # Arc — 情绪色彩派 (09)
+│   ├── swiss-braun.md        # Swiss & Braun — 功能主义极简 (10)
+│   ├── assets/
+│   │   └── 10-styles/  # reference images 01–10
 │   └── recipes/
 │       └── obsidian-plus-glass.md  # optional: Obsidian page + glass floats
 ├── review/
