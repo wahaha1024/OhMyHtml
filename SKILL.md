@@ -71,6 +71,7 @@ Styles live in `styles/`. Each style is **independent and self-contained**: one 
 | Nothing | `styles/nothing.md` | 点阵机械派 — 点阵像素 · 机械感：哑黑底 + 点阵网格，像素点阵体，全屏仅黑白与猩红 #D71921。 |
 | Arc | `styles/arc.md` | 情绪色彩派 — 情绪色彩 · 柔和边框：雾紫 / 粉蓝渐变外框，悬浮纯白主视窗，Plus Jakarta Sans，点缀 #4C5BFF。 |
 | Swiss & Braun | `styles/swiss-braun.md` | 功能主义极简 — 瑞士铁路 · 博朗功能主义：档案米白底 #F4F3EE，1px 墨黑直线网格，Helvetica，信号红 #E60012。 |
+| One-Bit Pixel | `styles/one-bit-pixel.md` | 1-bit 黑白像素：白纸黑墨 / 黑纸白墨，零色彩、零圆角，抖动图案代替灰色填充，Silkscreen + Pixelify Sans + IBM Plex Mono + Jersey 15，反色交互、阶梯动效。 |
 
 - **One style alone (the default):** open the style's file, copy its token block (light + dark) into the page's `<style>`, copy the component classes needed, or start from the style's standalone starter template and edit it. A style file works without any other file in this repo. Do not import a second style unless you actually want to mix.
 - **Mix styles (optional, never the default):** pick a **base style** (owns the page: background, typography, solid surfaces, buttons in flow) and an **accent style** (owns only the surfaces you explicitly give it, e.g. floating glass panels, using its own tokens). Keep both token blocks, namespaced so they don't collide (the accent style's tokens already use distinct names, e.g. `--glass-*`). Keep the boundary explicit: decide in one sentence which surfaces belong to which style, and don't let the accent style leak into the page flow. One example recipe (not the default): `styles/recipes/obsidian-plus-glass.md` — ObsidianUI as the page, liquid glass for floating surfaces.
@@ -112,8 +113,10 @@ OhMyHtml/
 │   ├── nothing.md            # Nothing — 点阵机械派 (08)
 │   ├── arc.md                # Arc — 情绪色彩派 (09)
 │   ├── swiss-braun.md        # Swiss & Braun — 功能主义极简 (10)
+│   ├── one-bit-pixel.md        # One-Bit Pixel — 1-bit 黑白像素
 │   ├── assets/
-│   │   └── 10-styles/  # reference images 01–10
+│   │   ├── 10-styles/  # reference images 01–10
+│   │   └── one-bit-pixel/  # reference screenshots, light + dark
 │   └── recipes/
 │       └── obsidian-plus-glass.md  # optional: Obsidian page + glass floats
 ├── review/
