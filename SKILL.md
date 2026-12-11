@@ -1,6 +1,6 @@
 ---
 name: oh-my-html
-description: Build an HTML page in the user's own styles and review it before delivery. Use when the user asks for an HTML page, a visual explainer, a web page or a front-end piece; when they name one of their styles (ObsidianUI, liquid glass) or ask to mix styles; or for any HTML quality check. Designs the page first with the Elephant-Goldfish Model (EGM, see egm/README.md), generates it with the bundled answer-me-with-html skill, applies one of the styles in styles/ (or a mix from styles/recipes/), and runs a Goldfish review plus a Pixelwise review by default on every HTML output before delivering. Do not use for non-HTML work.
+description: Build an HTML page in the user's own styles and review it before delivery. Use when the user asks for an HTML page, a visual explainer, a web page or a front-end piece; when they name one of their styles (ObsidianUI, liquid glass) or ask to mix styles; or for any HTML quality check. Designs the page first with the Elephant-Goldfish Model (EGM, see egm/README.md), generates it with the bundled answer-me-with-html skill assisted by the bundled visual-explainer figure layer (visual-explainer takes over as the full generator only when the figure IS the page — a diagram, state machine, diff/plan review, or slide deck), applies one of the styles in styles/ (or a mix from styles/recipes/), and runs a Goldfish review plus a Pixelwise review by default on every HTML output before delivering. Do not use for non-HTML work.
 ---
 
 # OhMyHtml: design, page generation, and review by default
@@ -44,6 +44,8 @@ reviews it cold, and the **user** resolves trade-offs and approves.
 
 ## 2. Generate the page
 
+**answer-me-with-html is the primary, default generator** for 文稿讲解页 (explainer pages from a text draft). The bundled `visual-explainer/` skill **assists** it as the figure layer (section 2.1) so those pages get better figures, diagrams, and motion; it is not an equal alternative to pick between. It takes over as the full generator only when the figure IS the page (section 2.2). In short: **assist by default, take over when the figure IS the page.**
+
 When an HTML page is needed, generate it with the bundled page-generator skill in `answer-me-with-html/`:
 
 - Read `answer-me-with-html/SKILL.md` and follow it. You write only the content draft (extended Markdown); its `am` CLI does layout, colours, dark mode, and diagram coordinates. **Do not hand-write HTML / CSS / SVG.**
@@ -52,6 +54,24 @@ When an HTML page is needed, generate it with the bundled page-generator skill i
   - doc template: `.am-doc{max-width:1240px!important;padding:32px 16px 48px!important}`
   - sheet template: `.am-sheet{max-width:1680px!important;padding:24px 16px 32px!important}`
   - narrow screens: reduce the side padding to 12px.
+
+### 2.1 visual-explainer as the figure layer (assist, default)
+
+Inside an answer-me-with-html page, apply visual-explainer's figure-first rules to every figure, diagram, chart, and number — this is what makes the generated page better, and it applies by default, not only when the user asks for a diagram. Read `visual-explainer/SKILL.md` for the full rules, and `visual-explainer/references/kit.md`, `diagrams.md`, and `motion.md` before drawing; do not duplicate that content here.
+
+- **One claim per figure.** Each figure sits in `<figure>`; its `<figcaption>` states the claim in one sentence.
+- **First viewport = the answer:** the main idea as a picture plus one sentence. No decorative hero.
+- **Draw the mechanism, not the name.** A request path through a cache, not a box labeled "cache". **Every arrow gets a verb** (`writes`, `polls 30s`).
+- **Every number gets a picture:** a dimension line for a span in a drawing; otherwise a bar, waffle, stack, or sparkline beside the number, a line chart for a trend.
+- **Cases become small multiples:** the same mini diagram once per case, not a table of sentences.
+- **State is encoded in form** — shape, position, and pattern, plus colour. Never colour alone.
+- **STE-style wording:** headings state the takeaway ("Cache hits skip Postgres"), not the topic; one idea per sentence, active voice, present tense; a sentence that only describes the picture becomes a label in it.
+- **Processes and state machines** inside an answer-me page use visual-explainer's stepper / replay / `<ve-flow>` approach (`references/kit.md` + `motion.md` + `diagrams.md`), never a static box diagram or ASCII art. Animate when motion helps the reader understand a process, a flow, a change of state, or cause and effect; keep what is static still.
+- **Look rules:** when visual-explainer is assisting, its look rules apply to the figures it shapes — never Inter/Roboto/Arial/system-ui as the only font, no violet/fuchsia gradient, no neon, no glassmorphism, no gradient text or blobs, no emoji markers, no accent bar on a rounded card. **If the user names an OhMyHtml style (section 3), that style's tokens win** over both generators' look rules — precedence: the user's words → the project's design system (`styles/`) → the generator's style guide.
+
+### 2.2 When visual-explainer takes over (figure IS the page)
+
+A page that is primarily a diagram, architecture overview, state machine, diff review, plan review, comparison table, animated explainer, or slide deck is generated by visual-explainer as the full generator, following `visual-explainer/SKILL.md` end to end (`.src.html` source with `data-register` and the `kit.css` marker, rendered with `visual-explainer/kit/render.mjs`; fix every `✗` the render lists). Its references cover each case: `references/diagrams.md`, `motion.md`, `plans.md`, `slides.md`, `style-guide.md`, `themes.md`. EGM design (section 1), the named style if any (section 3), and Goldfish + Pixelwise review (section 4) still wrap it exactly as they wrap answer-me-with-html output. The optional MCP server (`visual-explainer/mcp/`), Pi extension (`visual-explainer/extension.ts`), PPTX export (`visual-explainer/pptx/`), and video renderer (`visual-explainer/video/`) need their own setup and are not part of the default flow.
 
 ## 3. Pick a style
 
@@ -121,17 +141,28 @@ OhMyHtml/
 │       └── obsidian-plus-glass.md  # optional: Obsidian page + glass floats
 ├── review/
 │   └── README.md             # Pixelwise QA guide (default-on review)
-└── answer-me-with-html/      # bundled page-generator skill (do not modify)
-    ├── SKILL.md
-    ├── licenses/
-    ├── references/
-    └── scripts/
+├── answer-me-with-html/      # primary generator: 文稿讲解页 (do not modify)
+│   ├── SKILL.md
+│   ├── licenses/
+│   ├── references/
+│   └── scripts/
+└── visual-explainer/         # figure layer assisting answer-me-with-html;
+    ├── SKILL.md              #   full generator when the figure IS the page
+    ├── LICENSE               #   (MIT, copied verbatim — do not modify)
+    ├── commands/             #   diff-review, plan-review, slides, …
+    ├── kit/                  #   kit.css + render.mjs + ve-flow/tags
+    ├── references/           #   kit, diagrams, motion, plans, slides, …
+    ├── templates/
+    ├── plan/  pptx/  video/  # optional, need their own setup
+    ├── mcp/                  # optional MCP server, needs setup
+    └── extension.ts          # optional Pi extension, needs setup
 ```
 
 ## Rules
 
 - Styles are independent files; never bind two styles into one merged style.
 - The bundled `answer-me-with-html/` is copied verbatim; do not modify its contents. Changes to the generator belong upstream, not in this repo.
+- The bundled `visual-explainer/` is likewise copied verbatim (MIT, with its `LICENSE`); do not modify its contents. It assists answer-me-with-html by default (section 2.1) and takes over only when the figure IS the page (section 2.2).
 - EGM design and Goldfish review run by default on every new HTML page. A page is not delivered until the Goldfish round is settled and the Pixelwise audit is re-checked.
 - A Goldfish review must run in a fresh context. A same-context self-review is not a Goldfish review.
 - Fix against the brief and the style's own tokens. Never redesign to pass an audit.
