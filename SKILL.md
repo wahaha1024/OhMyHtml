@@ -1,11 +1,11 @@
 ---
 name: oh-my-html
-description: Build an HTML page in the user's own styles and review it before delivery. Use when the user asks for an HTML page, a visual explainer, a web page or a front-end piece; when they name one of their styles (ObsidianUI, liquid glass) or ask to mix styles; or for any HTML quality check. Designs the page first with the Elephant-Goldfish Model (EGM, see egm/README.md), generates it with the bundled answer-me-with-html skill assisted by the bundled visual-explainer figure layer (visual-explainer takes over as the full generator only when the figure IS the page — a diagram, state machine, diff/plan review, or slide deck), applies one of the styles in styles/ (or a mix from styles/recipes/), and runs a Goldfish review plus a Pixelwise review by default on every HTML output before delivering. Do not use for non-HTML work.
+description: Build an HTML page in the user's own styles and review it before delivery. Use when the user asks for an HTML page, a visual explainer, a web page or a front-end piece; when they name one of their styles (ObsidianUI, liquid glass) or ask to mix styles; when they give a visual reference (URL, image, video, app, screenshot) and want a new style extracted and added to the library; or for any HTML quality check. Designs the page first with the Elephant-Goldfish Model (EGM, see egm/README.md), generates it with the bundled answer-me-with-html skill assisted by the bundled visual-explainer figure layer (visual-explainer takes over as the full generator only when the figure IS the page — a diagram, state machine, diff/plan review, or slide deck), applies one of the styles in styles/ (or a mix from styles/recipes/), and runs a Goldfish review plus a Pixelwise review by default on every HTML output before delivering. New styles enter through the bundled extract-taste front-end, which measures a reference into a taste canvas that is then converted into an independent styles/ file. Do not use for non-HTML work.
 ---
 
 # OhMyHtml: design, page generation, and review by default
 
-You build HTML pages in the user's own styles, and every page is designed and reviewed before it is delivered. Four parts, always in this order: **design (EGM) → generate → style → review**. Design and review are on by default; they are not opt-in.
+You build HTML pages in the user's own styles, and every page is designed and reviewed before it is delivered. Four parts, always in this order: **design (EGM) → generate → style → review**. Design and review are on by default; they are not opt-in. The style library itself grows through one front-end: **extract-taste** (section 3.1) measures a visual reference into a taste canvas, which is converted into a new independent style file. extract-taste does not generate pages and does not replace `styles/`; it only feeds new styles in.
 
 ## 1. Design first — Elephant-Goldfish Model (EGM), default-on
 
@@ -96,7 +96,18 @@ Styles live in `styles/`. Each style is **independent and self-contained**: one 
 - **One style alone (the default):** open the style's file, copy its token block (light + dark) into the page's `<style>`, copy the component classes needed, or start from the style's standalone starter template and edit it. A style file works without any other file in this repo. Do not import a second style unless you actually want to mix.
 - **Mix styles (optional, never the default):** pick a **base style** (owns the page: background, typography, solid surfaces, buttons in flow) and an **accent style** (owns only the surfaces you explicitly give it, e.g. floating glass panels, using its own tokens). Keep both token blocks, namespaced so they don't collide (the accent style's tokens already use distinct names, e.g. `--glass-*`). Keep the boundary explicit: decide in one sentence which surfaces belong to which style, and don't let the accent style leak into the page flow. One example recipe (not the default): `styles/recipes/obsidian-plus-glass.md` — ObsidianUI as the page, liquid glass for floating surfaces.
 - **Reuse:** styles are meant to be used again and again across projects. Reuse a style file as-is; do not fork or edit it for one page. If a page needs a tweak, override it in that page's own CSS, never in the style file.
-- **Add a new style later:** one self-contained file per style in `styles/` (own tokens light + dark, own components, own standalone starter template, no dependency on any other style file), then add one row to the style table in this SKILL.md and in `README.md`. If it mixes well with an existing style, you may add a recipe under `styles/recipes/` — clearly labeled as optional, never as the default.
+- **Add a new style later:** one self-contained file per style in `styles/` (own tokens light + dark, own components, own standalone starter template, no dependency on any other style file), then add one row to the style table in this SKILL.md and in `README.md`. If it mixes well with an existing style, you may add a recipe under `styles/recipes/` — clearly labeled as optional, never as the default. When the style comes from a visual reference, intake goes through extract-taste first (section 3.1) instead of eyeballing tokens off a screenshot.
+
+### 3.1 Adding a style from a reference — extract-taste front-end
+
+When the user gives a reference (URL, image, video, app, screenshot) and wants a new style added, the bundled `extract-taste/` skill is the intake front-end. Read `extract-taste/SKILL.md` and follow it; do not duplicate its content here. The flow:
+
+1. **Measure → taste canvas.** Run extract-taste on the reference (`node extract-taste/measure.mjs`, Node 18+ and a Chromium; without them, still do the job by eye and mark those values `≈`). Output is a `taste/<slug>/index.html` canvas: 4–12 role-named `:root` values, 3–6 numbered rules, and 6–14 element pieces (Palette, Fonts, Type scale, Signature, elements with states, Motion if it moves, and an Application piece that applies the taste to something the source does not have — that piece is what validates the style generalizes). Run its `check` and side-by-side compare, and fix what they flag. The canvas is working material, not the deliverable; keep it out of `styles/`.
+2. **Convert canvas → style file.** Write `styles/<name>.md` in the existing style-file shape: look, tokens (light + dark), typography, signature details, concrete component CSS, dark/light handling, Do/Don't, compact standalone starter, verbatim reproduction prompt, checklist. Measured values beat eyeballed ones; values read by eye keep their `≈` mark, and an opposite theme the reference never showed is labelled adapted, not presented as source palette. Never copy the source's logo, photos, or font files (closest open-licence face, noted as a swap); the source image itself is kept only as a reference asset under `styles/assets/<name>/`, per the existing convention.
+3. **Index it.** Add one row to the style table in this SKILL.md and in `README.md` (name, file, one-line description).
+4. **QA the starter.** Render the starter and run the Pixelwise audit (section 4) before delivering; fix must-fix findings against the measured tokens.
+
+extract-taste only feeds new styles in: it does not generate pages, and it does not replace `styles/`. Page generation stays exactly as in section 2 — EGM design → answer-me-with-html primary + visual-explainer figure layer → the named style's tokens win → Goldfish + Pixelwise review. Its sibling skill refine-taste (for refining a canvas that already has a `v1.html`) is not bundled; if a canvas needs that pass, say so instead of improvising it.
 
 ## 4. Review by default
 
@@ -146,16 +157,21 @@ OhMyHtml/
 │   ├── licenses/
 │   ├── references/
 │   └── scripts/
-└── visual-explainer/         # figure layer assisting answer-me-with-html;
-    ├── SKILL.md              #   full generator when the figure IS the page
+├── visual-explainer/         # figure layer assisting answer-me-with-html;
+│   ├── SKILL.md              #   full generator when the figure IS the page
+│   ├── LICENSE               #   (MIT, copied verbatim — do not modify)
+│   ├── commands/             #   diff-review, plan-review, slides, …
+│   ├── kit/                  #   kit.css + render.mjs + ve-flow/tags
+│   ├── references/           #   kit, diagrams, motion, plans, slides, …
+│   ├── templates/
+│   ├── plan/  pptx/  video/  # optional, need their own setup
+│   ├── mcp/                  # optional MCP server, needs setup
+│   └── extension.ts          # optional Pi extension, needs setup
+└── extract-taste/            # style-intake front-end: reference → taste
+    ├── SKILL.md              #   canvas → new styles/<name>.md (section 3.1)
     ├── LICENSE               #   (MIT, copied verbatim — do not modify)
-    ├── commands/             #   diff-review, plan-review, slides, …
-    ├── kit/                  #   kit.css + render.mjs + ve-flow/tags
-    ├── references/           #   kit, diagrams, motion, plans, slides, …
-    ├── templates/
-    ├── plan/  pptx/  video/  # optional, need their own setup
-    ├── mcp/                  # optional MCP server, needs setup
-    └── extension.ts          # optional Pi extension, needs setup
+    ├── measure.mjs           #   measure URL/image/video; check + compare
+    └── canvas/               #   canvas template, copied per canvas, never edited
 ```
 
 ## Rules
@@ -163,6 +179,7 @@ OhMyHtml/
 - Styles are independent files; never bind two styles into one merged style.
 - The bundled `answer-me-with-html/` is copied verbatim; do not modify its contents. Changes to the generator belong upstream, not in this repo.
 - The bundled `visual-explainer/` is likewise copied verbatim (MIT, with its `LICENSE`); do not modify its contents. It assists answer-me-with-html by default (section 2.1) and takes over only when the figure IS the page (section 2.2).
+- The bundled `extract-taste/` is likewise copied verbatim (MIT, with its `LICENSE`); do not modify its contents. It is the style-intake front-end only (section 3.1): reference → measured taste canvas → new independent `styles/` file. It never generates pages and never replaces `styles/`.
 - EGM design and Goldfish review run by default on every new HTML page. A page is not delivered until the Goldfish round is settled and the Pixelwise audit is re-checked.
 - A Goldfish review must run in a fresh context. A same-context self-review is not a Goldfish review.
 - Fix against the brief and the style's own tokens. Never redesign to pass an audit.

@@ -4,6 +4,7 @@ My personal HTML toolkit: **design + styles + page generation + review**, as one
 
 - **Design (EGM)** — every page is designed first with the Elephant-Goldfish Model: the Elephant drafts a short page brief, a Goldfish (fresh subagent, no conversation history) reviews the finished page cold, and you approve. Design is on by default, not opt-in. See [egm/README.md](egm/README.md).
 - **Styles** — a small library of independent, self-contained HTML styles. Use one on its own, reuse it across projects, or mix two.
+- **Style intake (extract-taste)** — new styles enter through the bundled `extract-taste` skill: give it a visual reference (URL, image, video, app, screenshot) and it measures the reference into a taste canvas (role-named `:root` values, numbered rules, element pieces incl. Palette/Fonts/Type scale/Signature/Application), which is then converted into a new independent style file in `styles/`. It does not generate pages and does not replace `styles/`; it only feeds new styles in.
 - **Page generation** — the bundled `answer-me-with-html` skill is the primary generator: it turns an answer into a one-page visual HTML explainer （文稿讲解页）. The bundled `visual-explainer` skill **assists** it as the figure layer — better figures, diagrams, and motion inside those pages — and takes over as the full generator only when the figure IS the page (a diagram, state machine, diff/plan review, or slide deck). Assist by default, take over when the figure IS the page.
 - **Review** — every HTML page gets a Goldfish review plus a Pixelwise audit before it is delivered. Review is on by default, not opt-in.
 
@@ -96,7 +97,7 @@ Once installed, the agent will:
 3. **Style** it with one of the styles above — or a mix, per the recipes guidance.
 4. **Review** it twice before delivering — first a Goldfish review by a fresh subagent that only sees the brief, the HTML, and the style file(s), then a Pixelwise audit; fix the findings, re-check. Review is default-on. For complex work (new style, multi-page / interactive, ambiguous requirements), use the full EGM loop in [egm/README.md](egm/README.md): brainstorm → draft a design doc → 5-stage Goldfish review → resolve → implement.
 
-The skill file is [SKILL.md](SKILL.md). The primary page generator lives in [answer-me-with-html/](answer-me-with-html/) (copied verbatim, do not modify); its figure layer, [visual-explainer/](visual-explainer/) (also copied verbatim, MIT — see its `LICENSE`), assists it by default and generates diagram-first pages itself. The review guide is [review/README.md](review/README.md).
+The skill file is [SKILL.md](SKILL.md). The primary page generator lives in [answer-me-with-html/](answer-me-with-html/) (copied verbatim, do not modify); its figure layer, [visual-explainer/](visual-explainer/) (also copied verbatim, MIT — see its `LICENSE`), assists it by default and generates diagram-first pages itself. New styles from a reference enter through [extract-taste/](extract-taste/) (also copied verbatim, MIT — see its `LICENSE`): measure the reference into a taste canvas, convert the canvas into an independent `styles/<name>.md`, index it, Pixelwise-QA the starter. The review guide is [review/README.md](review/README.md).
 
 Notes for Claude Code / Codex: the Goldfish review needs a fresh
 subagent (Claude Code: Task tool; Codex: subagent spawn). If the
@@ -116,6 +117,8 @@ npx pixelwise <file|url> --no-ai --lang zh
 
 ## Add a new style later
 
+When the style comes from a visual reference (URL, image, video, app, screenshot), intake goes through the bundled [extract-taste](extract-taste/SKILL.md) front-end first: measure the reference into a `taste/<slug>/` canvas (4–12 role-named `:root` values, 3–6 numbered rules, 6–14 element pieces; the Application piece validates the style generalizes), run its check and side-by-side compare, then convert the canvas into the style file below. Measured values beat eyeballed ones; eyeballed values stay marked `≈`; never copy the source's logo, photos, or font files — the source image is kept only as a reference asset under `styles/assets/<style-name>/`.
+
 Convention — one self-contained file per style:
 
 1. Create `<style-name>.md` in `styles/`.
@@ -123,6 +126,7 @@ Convention — one self-contained file per style:
 3. Keep the file's header in the same shape as the existing ones: a one-line "standalone style" note, a source link, then the look in a few sentences, tokens, typography, components, dark/light handling, Do/Don't, starter, and a checklist.
 4. Add one row to the Styles table above (name, file, one-line description), and to the table in `SKILL.md`.
 5. If the new style mixes well with an existing one, you may add a recipe under `styles/recipes/` — clearly labeled as optional, never as the default. Recipes reference the style files; they don't duplicate their tokens.
+6. Render the starter and run the Pixelwise audit on it before delivering the new style.
 
 ## Structure
 
@@ -159,14 +163,19 @@ OhMyHtml/
 │   ├── licenses/
 │   ├── references/
 │   └── scripts/
-└── visual-explainer/         # figure layer assisting answer-me-with-html;
-    ├── SKILL.md              #   full generator when the figure IS the page
+├── visual-explainer/         # figure layer assisting answer-me-with-html;
+│   ├── SKILL.md              #   full generator when the figure IS the page
+│   ├── LICENSE               #   (MIT, copied verbatim — do not modify)
+│   ├── commands/             #   diff-review, plan-review, slides, …
+│   ├── kit/                  #   kit.css + render.mjs + ve-flow/tags
+│   ├── references/           #   kit, diagrams, motion, plans, slides, …
+│   ├── templates/
+│   ├── plan/  pptx/  video/  # optional, need their own setup
+│   ├── mcp/                  # optional MCP server, needs setup
+│   └── extension.ts          # optional Pi extension, needs setup
+└── extract-taste/            # style-intake front-end: reference → taste
+    ├── SKILL.md              #   canvas → new styles/<name>.md
     ├── LICENSE               #   (MIT, copied verbatim — do not modify)
-    ├── commands/             #   diff-review, plan-review, slides, …
-    ├── kit/                  #   kit.css + render.mjs + ve-flow/tags
-    ├── references/           #   kit, diagrams, motion, plans, slides, …
-    ├── templates/
-    ├── plan/  pptx/  video/  # optional, need their own setup
-    ├── mcp/                  # optional MCP server, needs setup
-    └── extension.ts          # optional Pi extension, needs setup
+    ├── measure.mjs           #   measure URL/image/video; check + compare
+    └── canvas/               #   canvas template, copied per canvas, never edited
 ```
