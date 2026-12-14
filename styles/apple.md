@@ -10,6 +10,19 @@ Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3
 
 画廊级呼吸留白配合大圆角柔光，让界面像精致器物。画廊浅灰底，纯白 Bento 卡片用 20px 大圆角与柔和弥散影悬浮其上；标题是 SF Pro 紧字距大标题，克制中灰；按钮是全圆胶囊，苹果智蓝只出现在主按钮和开关上。
 
+```text
+Feels:  a gallery wall; huge tight type, soft light, objects floating on air; restraint as luxury.
+Rules:
+        - Gallery ground `#F5F5F7`, white Bento cards radius 20px (small 18px), 12px gaps; border `#E5E5EA` is barely there.
+        - One shadow only: `0 12px 32px rgba(0,0,0,.06)` diffuse — if you can see its edge, it is too strong.
+        - Display type 44px/1.05/700 at `-0.02em` ≈, body 17px/1.5, ink `#1D1D1F`, muted `#6E6E73`; whitespace ≥ type size around heroes.
+        - Buttons are full pills (9999px), 40px high; accent `#0071E3` only on the primary pill, links and switches.
+        - The pastel wash is a radial gradient at ≤8% opacity behind 1 hero area — light on a wall, not a coloured background.
+        - Hover brightens/lifts 2px ≈300ms with a soft ease; press is `scale(.97)` — springy, never snappy.
+Swaps:  SF Pro → system stack / Inter outside Apple devices (see §3).
+Avoid:  small radii on cards, hard borders, dense tables, grey-black shadows with visible edges, more than 1 accent hue, cramped heroes.
+```
+
 Use it for: product pages, galleries, feature showcases, Bento-style marketing.
 Do **not** use it as-is for: dense data tables, code-heavy tools, or anything needing small radii and hard edges.
 
@@ -27,6 +40,8 @@ Primary theme — Light-first（原图主题）. These four tokens are exact:
 | `--muted-fg` | `#6E6E73` | Secondary text |
 
 Contrast, primary theme (WCAG): `--fg` on `--bg` 15.46:1, on `--card` 16.83:1; `--muted-fg` on `--bg` 4.66:1, on `--card` 5.07:1 — all ≥ 4.5:1 (AA for body text). `--muted-fg` was adjusted from `#86868B` to `#6E6E73` to reach AA (see ratios below).
+
+Measured audit (extract-taste `measure.mjs image`, reference card): gallery cluster `#f6f6f8` 81.5%, border cluster `#e7e8ec` 8.9%, muted cluster `#d5d7db` 5.8% — within JPEG tolerance of `#F5F5F7` / `#E5E5EA`; the blue cluster `#447097` 1.4% is the accent `#0071E3` averaged with white card area. Tokens stand unchanged.
 
 ### Adapted opposite theme (labelled — NOT from the image)
 
@@ -55,6 +70,10 @@ matching light/dark ramp. Do not cite these values as the image's palette.
 ## 4. Signature details
 
 Bento 网格：2 列卡片拼成一块大面板，卡片之间 12px 间距，圆角 20px（小卡 18px）。阴影是极柔的弥散影：`0 12px 32px rgba(0,0,0,.06)`，无硬边。背景可加一层极淡的粉蓝渐变晕染（`radial-gradient`，透明度 ≤0.08），像光落在墙面上。开关是绿色椭圆（True Tone 式），主按钮是全圆胶囊。
+
+**Signature moment — the Bento wall under a giant headline.** A 44px tight-tracked headline with gallery air around it (margins at least the cap-height, usually 2×), then a 2-column Bento of white 20px-radius cards, 12px apart, each floating on the single diffuse shadow, one card carrying the product visual large and cropped by the card edge. A faint pink-blue radial wash (≤8%) sits behind the whole block like light on the gallery wall. The recognisable stack is: air first, type second, Bento third — shrink the whitespace and it becomes a generic SaaS grid.
+
+**States & motion.** Hover: pill brightens (`filter:brightness(1.06)` ≈), card lifts `translateY(-2px)` with shadow to `0 16px 40px rgba(0,0,0,.08)`, 300ms `cubic-bezier(.2,.8,.2,1)` ≈. Press: `scale(.97)`. Focus-visible: 2px accent outline, 3px offset (inputs keep the 30%-accent ring). Switch on: green track (the one allowed second colour, state-only), knob slides 20px in 250ms ≈. Selected segmented item: white pill + soft shadow on `#F5F5F7` track. Disabled: `opacity:.4`, no lift. Motion is slow and soft; nothing under 200ms except press.
 
 ## 5. Core components (concrete CSS)
 Base layer (shared by every component in this file):
@@ -95,6 +114,13 @@ p{font-size:17px;line-height:1.5}
   background:#fff;padding:0 12px;font:400 15px/1 var(--sans);color:var(--fg);box-shadow:none}
 .input::placeholder{color:var(--muted-fg)}
 .input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent)}
+.btn{transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),filter .2s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.08)}
 ```
 
 - **Button:** `.btn` — accent fill `#0071E3`, white text, **pill (9999px)**, 40px high; `.btn-outline` — white fill, accent text.
@@ -119,6 +145,10 @@ p{font-size:17px;line-height:1.5}
 - Don't add a second brand hue, a drop shadow the image forbids, or a radius the style forbids (see §4/§5).
 - Don't use the accent for static body text.
 - Don't stack the signature effect on every surface — one focal surface per view, the rest quiet.
+
+### Application — settings sheet (not in the reference)
+
+A 640px-max sheet of grouped white cards (20px radius, diffuse shadow, 12px gaps) on `#F5F5F7`: group title 13px muted uppercase ≈, rows 52px with 17px labels left and switches/chevrons right, hairline `#E5E5EA` separators inset 16px from the left; one accent pill at the bottom only if there is a primary action. No mesh, no gradient inside groups. Check: air around groups, pill geometry, green only as switch state.
 
 ## 8. Standalone starter template (copy-paste)
 
@@ -168,6 +198,13 @@ p{font-size:17px;line-height:1.5}
   background:#fff;padding:0 12px;font:400 15px/1 var(--sans);color:var(--fg);box-shadow:none}
 .input::placeholder{color:var(--muted-fg)}
 .input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent)}
+.btn{transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),filter .2s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.08)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
 }
@@ -187,12 +224,13 @@ p{font-size:17px;line-height:1.5}
 </body>
 </html>
 ```
-## 9. Reproduction prompt (verbatim from the image)
+## 9. Reproduction prompt (verbatim core + extract-taste rules)
 
 Copy this prompt to an AI / Cursor / v0 to reproduce the look:
 
 ```text
 Apple 空间留白风：画廊浅灰 #F5F5F7 底 + 20px 大圆角纯白 Bento 卡片柔和弥散影；SF Pro 紧字距大标题，全圆胶囊按钮 #0071E3。
+规则：留白先于内容，Bento 卡 20px 圆角+唯一柔影 0 12px 32px rgba(0,0,0,.06)；按钮全圆胶囊，智蓝只在主按钮/开关；动效慢而软 300ms，按压 scale(.97)。
 ```
 
 ## 10. Checklist when generating a page in this style
@@ -204,6 +242,9 @@ Apple 空间留白风：画廊浅灰 #F5F5F7 底 + 20px 大圆角纯白 Bento �
 5. Focus ring on every interactive element; hit targets ≥36px; honor `prefers-reduced-motion`.
 6. Check the page against the original image: [`assets/10-styles/05-apple.jpg`](assets/10-styles/05-apple.jpg).
 7. Contrast: `--fg` and `--muted-fg` ≥ 4.5:1 on `--bg` and `--card` (ratios in §2).
+8. Signature moment (§4): hero air ≥ cap-height, 2-col Bento 20px/12px, pastel wash ≤8% behind 1 area only.
+9. States per §4 (soft lift, scale(.97) press, green switch state-only); Application settings sheet (§7) keeps grouped-card geometry.
+
 ## 11. Using this style in the repo
 
 This file is self-contained: the tokens in §2, the components in §5, and the starter in §8 are everything you need to build a page in the Apple style — no other style file is required.

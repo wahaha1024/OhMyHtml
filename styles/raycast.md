@@ -10,6 +10,19 @@ Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3
 
 暗色半透毛玻璃悬浮在微红氛围光上，天生为键盘而生。深炭底幕垫一层珊瑚红微光，主浮层是暗色半透玻璃：`backdrop-blur` + 1px 顶内高光。列表聚焦行提亮，底部一条快捷键条；所有操作都有一组按键标注。
 
+```text
+Feels:  a keyboard instrument floating in coral dusk; dark glass, fast rows, every action has a shortcut.
+Rules:
+        - Backdrop `#111113` with 1 coral radial glow (`rgba(255,99,99,.18)`, 400×200px at top centre) behind the panel only.
+        - The panel is glass: `rgba(28,28,34,.85)` + `blur(16px) saturate(1.4)`, 12px radius, 1px top inner highlight, deep shadow.
+        - Rows are compact (40–44px ≈): coloured icon tile left, label, grey category right, shortcut keys at the far right.
+        - Coral `#FF6363` is glow + focus + primary only; selected row is a white-8% fill, not a coral fill.
+        - Inter UI text 15px/1.55; shortcuts, timestamps and categories in mono 12px muted `#9A9BA0`.
+        - Palette enters `scale(.98)→1` + fade in 150ms ≈; row selection moves instantly with the arrow keys, no slide.
+Swaps:  Geist Mono → system mono stack (see §3).
+Avoid:  light glass on white, coral-filled rows, mouse-only actions without shortcuts, radius above 12px on the panel, long-form text in the palette.
+```
+
 Use it for: launchers, command palettes, productivity tools, keyboard-first apps.
 Do **not** use it as-is for: long reading pages, marketing landing pages, or anything without a keyboard-first workflow.
 
@@ -27,6 +40,8 @@ Primary theme — Dark-first（原图主题）. These four tokens are exact:
 | `--muted-fg` | `#9A9BA0` | Secondary text |
 
 Contrast, primary theme (WCAG): `--fg` on `--bg` 17.16:1, on `--card` 15.43:1; `--muted-fg` on `--bg` 6.80:1, on `--card` 6.11:1 — all ≥ 4.5:1 (AA for body text).
+
+Measured audit (extract-taste `measure.mjs image`, reference card): backdrop cluster `#121115` 76.9%, glass-over-glow clusters `#261d23` 9.6% and `#372c34` 8.5% — the glass reads warm because the coral glow sits behind the translucent panel, which confirms the layering; exact tokens `#111113` / `#1C1C22` / `#2E2E38` stand. Coral `#FF6363` is small-share (glow + focus), as designed.
 
 ### Adapted opposite theme (labelled — NOT from the image)
 
@@ -55,6 +70,10 @@ matching light/dark ramp. Do not cite these values as the image's palette.
 ## 4. Signature details
 
 命令面板：圆角 12px 的玻璃浮层（`background: rgba(28,28,34,.85); backdrop-filter: blur(16px) saturate(1.4)`），顶部搜索行 + 列表 + 底部快捷键条。氛围光：面板背后一团珊瑚红径向渐变（`radial-gradient(400px 200px at 50% 0%, rgba(255,99,99,.18), transparent)`）。列表行左侧是小彩色图标方块（⚡/⌘/◉），右侧是灰色分类词（Command / System / Extension）。
+
+**Signature moment — the command palette over coral dusk.** A 12px-radius dark-glass panel (`rgba(28,28,34,.85)`, `blur(16px) saturate(1.4)`, 1px top inner highlight, `0 24px 64px rgba(0,0,0,.5)`) floating over a near-black backdrop lit from the top by one coral radial glow. Inside, top to bottom: a search row with coral caret, compact result rows (small coloured icon tile, label, grey category word, mono shortcut at right), the selected row lifted by an 8%-white fill, and a footer shortcut bar separated by a hairline. The glass only reads over the glow — on a flat backdrop it must still pass contrast as a solid `#1C1C22` panel.
+
+**States & motion.** Hover and keyboard-selected are the same state: `rgba(255,255,255,.08)` row fill, label to `--fg`, category stays muted. Press/Enter: row fill deepens to 12% white ≈, panel dismisses without slide. Focus: the search input shows no outline box — coral caret + placeholder swap is the focus signal; other controls get a 2px coral outline, 2px offset. Disabled command: label muted at `opacity:.5`, shortcut hidden. Motion: palette in 150ms `scale(.98)→1` + fade ≈, selection instant, no row stagger. Reduced-motion: fade only, no scale.
 
 ## 5. Core components (concrete CSS)
 Base layer (shared by every component in this file):
@@ -102,6 +121,12 @@ kbd{font:500 12px/1 var(--mono);background:rgba(255,255,255,.08);border:1px soli
   background:rgba(255,255,255,.04);padding:0 12px;font:400 14px/1 var(--sans);color:var(--fg);box-shadow:none}
 .input::placeholder{color:#C2C2C7}
 .input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent)}
+.btn:active{transform:scale(.99)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{transition:background .08s ease-out}
+.row:hover,.row[aria-selected="true"]{background:rgba(255,255,255,.08)}
+.kbd{font-family:var(--mono);font-size:11px;color:var(--muted-fg);border:1px solid var(--border);border-radius:4px;padding:1px 5px}
 ```
 
 - **Button:** `.btn` — coral fill `#FF6363`, white text, 8px radius, **no shadow**; `.btn-outline` — transparent with a 1px glass border.
@@ -126,6 +151,10 @@ kbd{font:500 12px/1 var(--mono);background:rgba(255,255,255,.08);border:1px soli
 - Don't add a second brand hue, a drop shadow the image forbids, or a radius the style forbids (see §4/§5).
 - Don't use the accent for static body text.
 - Don't stack the signature effect on every surface — one focal surface per view, the rest quiet.
+
+### Application — extension settings popover (not in the reference)
+
+A 520px-max glass panel (same recipe as §4) over the coral-glow backdrop: search row `Filter extensions…`, rows 44px with icon tile, name, mono version right, toggle at far right (on = coral track, off = `rgba(255,255,255,.12)`); footer bar with `↵ Open` / `⌘K Actions` in mono muted. Solid fallback `#1C1C22` if backdrop-filter is unavailable. Check: selected row white-8% not coral, every action shows its shortcut.
 
 ## 8. Standalone starter template (copy-paste)
 
@@ -182,6 +211,12 @@ kbd{font:500 12px/1 var(--mono);background:rgba(255,255,255,.08);border:1px soli
   background:rgba(255,255,255,.04);padding:0 12px;font:400 14px/1 var(--sans);color:var(--fg);box-shadow:none}
 .input::placeholder{color:#C2C2C7}
 .input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent)}
+.btn:active{transform:scale(.99)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{transition:background .08s ease-out}
+.row:hover,.row[aria-selected="true"]{background:rgba(255,255,255,.08)}
+.kbd{font-family:var(--mono);font-size:11px;color:var(--muted-fg);border:1px solid var(--border);border-radius:4px;padding:1px 5px}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
 }
@@ -207,12 +242,13 @@ kbd{font:500 12px/1 var(--mono);background:rgba(255,255,255,.08);border:1px soli
 </body>
 </html>
 ```
-## 9. Reproduction prompt (verbatim from the image)
+## 9. Reproduction prompt (verbatim core + extract-taste rules)
 
 Copy this prompt to an AI / Cursor / v0 to reproduce the look:
 
 ```text
 Raycast 效率毛玻璃风：深炭底 #111113 垫珊瑚红微光，主浮层用暗色半透玻璃 backdrop-blur + 1px 顶内高光，列表聚焦行提亮配底部快捷键条。
+规则：珊瑚光晕只垫面板背后，面板是暗玻璃 blur(16px) saturate(1.4)+顶内高光；选中行是 8% 白填充非珊瑚填充，每行带快捷键，面板 150ms scale(.98) 入场。
 ```
 
 ## 10. Checklist when generating a page in this style
@@ -224,6 +260,9 @@ Raycast 效率毛玻璃风：深炭底 #111113 垫珊瑚红微光，主浮层用
 5. Focus ring on every interactive element; hit targets ≥36px; honor `prefers-reduced-motion`.
 6. Check the page against the original image: [`assets/10-styles/07-raycast.jpg`](assets/10-styles/07-raycast.jpg).
 7. Contrast: `--fg` and `--muted-fg` ≥ 4.5:1 on `--bg` and `--card` (ratios in §2).
+8. Signature moment (§4): glass palette over 1 coral glow, search row + icon-tile rows + footer shortcut bar; solid fallback passes contrast.
+9. States per §4 (hover = selected fill, coral caret focus, instant selection); Application popover (§7) shows shortcuts on every action.
+
 ## 11. Using this style in the repo
 
 This file is self-contained: the tokens in §2, the components in §5, and the starter in §8 are everything you need to build a page in the Raycast style — no other style file is required.

@@ -10,6 +10,19 @@ Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3
 
 极低对比炭灰分层，容器顶边仅留一道 1px 金属微光。没有投影、没有装饰色，深度只靠 4%–6% 的亮度差和一道 8% 白描边。标题 Inter 紧字距（-0.02em），数字与时间戳一律等宽；唯一的颜色是线性靛蓝，只点在焦点上。
 
+```text
+Feels:  dense and technical; near-black ground, colour rationed to one indigo; motion you barely notice.
+Rules:
+        - Ink `#F4F4F5` / muted `#9A9BA0` on `#08090A`, panels `#141517`; body text is never pure `#FFFFFF`, ground never pure `#000000`.
+        - Depth is 1px `rgba(255,255,255,.08)` plus a 1px top specular gradient peaking at `.35`; `box-shadow: none` on 100% of surfaces.
+        - Inter 600 headings at `-0.02em`; body 15px/1.6; every number, timestamp and ID in mono tabular at 12px.
+        - Accent `#5E6AD2` fills at most 1 action per view; small accent text uses derived `#9AA3E8` (raw accent fails AA as text).
+        - Radius 8px controls / 12px cards; spacing on an 8px grid (card padding 20px is the one allowed off-grid value).
+        - Hover is opacity `.9` or a fill change in 200ms; nothing translates more than 0px, press is `scale(.98)` ≈.
+Swaps:  Geist Mono → system mono stack (see §3).
+Avoid:  drop shadows, a second hue, decorative gradients, radius above 12px, coloured status blocks (dot + text only), pure-black ground.
+```
+
 Use it for: dark-first dashboards, dev tools, issue trackers, command bars — any dense product UI.
 Do **not** use it as-is for: light marketing pages, playful illustrated products, or anything needing a strong brand colour (the system has one accent by design).
 
@@ -27,6 +40,8 @@ Primary theme — Dark-first（原图主题）. These four tokens are exact:
 | `--muted-fg` | `#9A9BA0` | Secondary text |
 
 Contrast, primary theme (WCAG): `--fg` on `--bg` 18.13:1, on `--card` 16.62:1; `--muted-fg` on `--bg` 7.18:1, on `--card` 6.59:1 — all ≥ 4.5:1 (AA for body text).
+
+Measured audit (extract-taste `measure.mjs image`, reference card): ground cluster `#08090b` 71.2%, panel `#15171c` 13.8%, hairline `#222329` 9.1% — within JPEG cluster tolerance of the exact tokens above, so the card tokens stand unchanged; accent share is too small to cluster (rationed by design).
 
 ### Adapted opposite theme (labelled — NOT from the image)
 
@@ -55,6 +70,10 @@ matching light/dark ramp. Do not cite these values as the image's palette.
 ## 4. Signature details
 
 容器用 1px `rgba(255,255,255,0.08)` 描边，顶部再叠一条从透明到 `rgba(255,255,255,0.35)` 再到透明的 1px 高光渐变（`linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent)`），模拟金属切边反光。背景是 8px 点阵（`radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px)`，`background-size: 8px 8px`）。状态用小圆点 + 文字，不用彩色块。
+
+**Signature moment — the specular issue card.** One card on the 8px dot grid whose top edge catches a 1px line of light: `linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent)` inset 8% from both corners, over a `#141517` fill with an 8%-white border and zero shadow. Inside it, a mono uppercase meta line, a 4px indigo progress bar, and a 6px indigo status dot with text. Rebuild exactly that stack — dot grid (`.04` white, 8px), card, specular line, mono meta, dot — and the page reads as this style before any logo appears. The specular line goes on the 1 focal card per view, never on every card.
+
+**States & motion.** Hover: primary `opacity:.9`, outline fills with `--card` (200ms). Press: `scale(.98)` ≈120ms ease-out, no shadow appears. Focus-visible: 2px accent outline, 2px offset (inputs keep the 3px 30%-accent ring). Selected row: `--card` fill + 2px inset accent bar on the left edge, text stays `--fg`. Disabled: `opacity:.45`, `cursor:not-allowed`, no hover change. Motion is colour/opacity only, 120–200ms ease-out; panels do not slide or fade up. `prefers-reduced-motion` collapses all of it (§6).
 
 ## 5. Core components (concrete CSS)
 Base layer (shared by every component in this file):
@@ -101,6 +120,11 @@ h3{font-size:16px;line-height:1.4;font-weight:600}
 .input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent)}
 .progress{height:4px;border-radius:9999px;background:var(--border)}
 .progress i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.btn{transition:opacity .2s,transform .12s ease-out}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row[aria-selected="true"]{background:var(--card);box-shadow:inset 2px 0 0 var(--accent)}
 ```
 
 - **Button:** `.btn` — accent fill `#5E6AD2`, white text, 8px radius, **no shadow**; `.btn-outline` — transparent with a 1px 8%-white border.
@@ -125,6 +149,10 @@ h3{font-size:16px;line-height:1.4;font-weight:600}
 - Don't add a second brand hue, a drop shadow the image forbids, or a radius the style forbids (see §4/§5).
 - Don't use the accent for static body text.
 - Don't stack the signature effect on every surface — one focal surface per view, the rest quiet.
+
+### Application — settings dialog (not in the reference)
+
+A 560px-max dialog built only from §2/§5: `.card.specular` shell, 20px padding; title 16px/600 `-0.02em`; rows split by 1px `rgba(255,255,255,.08)` with 12px mono muted labels left and 36px controls right; one `.btn` (Save) and one `.btn-outline` (Cancel); toggles are 36×20px pills, off = `--border` fill, on = `--accent` fill with a 16px white knob. No shadow, no second hue — if the dialog needs a warning, it is a 6px dot + text, not a coloured banner. Check: specular line present once, mono labels, one indigo fill.
 
 ## 8. Standalone starter template (copy-paste)
 
@@ -178,6 +206,11 @@ h3{font-size:16px;line-height:1.4;font-weight:600}
 .input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent)}
 .progress{height:4px;border-radius:9999px;background:var(--border)}
 .progress i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.btn{transition:opacity .2s,transform .12s ease-out}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row[aria-selected="true"]{background:var(--card);box-shadow:inset 2px 0 0 var(--accent)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
 }
@@ -200,12 +233,13 @@ h3{font-size:16px;line-height:1.4;font-weight:600}
 </body>
 </html>
 ```
-## 9. Reproduction prompt (verbatim from the image)
+## 9. Reproduction prompt (verbatim core + extract-taste rules)
 
 Copy this prompt to an AI / Cursor / v0 to reproduce the look:
 
 ```text
 Linear 暗黑风：底色 #08090A、卡片 #141517、零投影；容器 1px 8% 白描边 + 顶边微光渐变；Inter 紧字距配等宽数字，仅用 #5E6AD2 点亮焦点。
+规则：深度只靠 1px 8% 白描边+顶边微光、零投影；靛蓝每屏只填 1 个动作，小字用 #9AA3E8；数字全等宽，hover 只变透明度、按压 scale(.98)。
 ```
 
 ## 10. Checklist when generating a page in this style
@@ -217,6 +251,9 @@ Linear 暗黑风：底色 #08090A、卡片 #141517、零投影；容器 1px 8% �
 5. Focus ring on every interactive element; hit targets ≥36px; honor `prefers-reduced-motion`.
 6. Check the page against the original image: [`assets/10-styles/01-linear.jpg`](assets/10-styles/01-linear.jpg).
 7. Contrast: `--fg` and `--muted-fg` ≥ 4.5:1 on `--bg` and `--card` (ratios in §2).
+8. Signature moment (§4) rebuilt at full fidelity: dot grid + specular top edge on the 1 focal card only.
+9. States per §4 (hover/press/focus-visible/selected/disabled) present; Application dialog (§7) passes the same rules.
+
 ## 11. Using this style in the repo
 
 This file is self-contained: the tokens in §2, the components in §5, and the starter in §8 are everything you need to build a page in the Linear style — no other style file is required.

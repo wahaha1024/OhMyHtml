@@ -10,6 +10,19 @@ Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3
 
 用随空间变换的柔和渐变外框，温柔托住纯白内容窗。雾紫 / 粉蓝渐变作外框与半透侧栏，内嵌 12px 圆角悬浮纯白主视窗；去硬边框，改用彩影与低饱和标签；点缀色是弧光靛紫，只用在进度条、选中态和链接上。
 
+```text
+Feels:  a calm room with coloured light; pastel frame, floating white window, soft edges everywhere; emotion as a feature.
+Rules:
+        - The frame is the colour: `linear-gradient(135deg,#C7B8FF,#B8C8FF 45%,#F5C8E8)` visible ≥12px around the white window.
+        - Content window is pure `#FFFFFF`, radius 12px, soft coloured shadow `0 8px 28px rgba(76,91,255,.14)` — never grey.
+        - Sidebar is translucent white `rgba(255,255,255,.85)` + `blur(12px)`; nav has no borders, selected is a white pill.
+        - Accent `#4C5BFF` only on progress, selected state and links; small accent text uses derived `#3D4BD8`; tags are low-saturation.
+        - One family (Plus Jakarta Sans): display 36px/700, body 16px/1.55, ink `#1E1B2E`, muted `#605C78`.
+        - Hover lifts 2px into the coloured shadow ≈300ms soft ease; the frame gradient may drift over 12s ≈, content never moves.
+Swaps:  none required — Plus Jakarta Sans is open (see §3).
+Avoid:  hard dark borders, grey shadows, saturated tag colours, square corners, dense enterprise grids, gradient text.
+```
+
 Use it for: creative tools, moodboards, reading lists, calm personal dashboards.
 Do **not** use it as-is for: dense dashboards, formal enterprise tools, or anything needing hard edges and strict grids.
 
@@ -27,6 +40,8 @@ Primary theme — Light-first（原图主题）. These four tokens are exact:
 | `--muted-fg` | `#605C78` | Secondary text |
 
 Contrast, primary theme (WCAG): `--fg` on `--bg` 14.05:1, on `--card` 16.78:1; `--muted-fg` on `--bg` 5.33:1, on `--card` 6.36:1 — all ≥ 4.5:1 (AA for body text). `--muted-fg` was adjusted from `#6E6A85` to `#605C78` to reach AA (see ratios below).
+
+Measured audit (extract-taste `measure.mjs image`, reference card): mist-violet cluster `#efe7fb` 76.9%, frame cluster `#d8cdef` 10.3%, white window `#fdfdfe` 8%, muted cluster `#bcb8cc` 3.4% — within JPEG tolerance of `#EDE8FF` / `#D8D2F8` / `#FFFFFF`; accent `#4C5BFF` is small-share (progress/selected/links). Tokens stand unchanged.
 
 ### Adapted opposite theme (labelled — NOT from the image)
 
@@ -55,6 +70,10 @@ matching light/dark ramp. Do not cite these values as the image's palette.
 ## 4. Signature details
 
 渐变外框：页面或面板容器用 `linear-gradient(135deg, #C7B8FF, #B8C8FF 45%, #F5C8E8)` 作背景，内层白窗留 12px 以上的渐变边可见。侧栏半透：`rgba(255,255,255,.85)` + `backdrop-filter: blur(12px)`，导航项无边框，选中态是白底圆角 pill。彩色圆点组（蓝/粉/橙/绿小圆点）作情绪标签。
+
+**Signature moment — the floating white window in its pastel frame.** A pure-white 12px-radius window suspended inside a mist-violet-to-pink gradient frame, at least 12px of gradient visible on every side, the window's shadow tinted indigo (`rgba(76,91,255,.14)`) so it glows against the colour instead of greying it. The translucent sidebar (`rgba(255,255,255,.85)`, `blur(12px)`) lets the frame colour bleed through; nav items are borderless, the selected one a white pill; small blue/pink/orange/green dots act as mood tags. Remove the frame margin or grey the shadow and it becomes an ordinary white app.
+
+**States & motion.** Hover: card/button `translateY(-2px)`, coloured shadow deepens to `rgba(76,91,255,.22)` ≈300ms. Press: `scale(.98)`, shadow back to base. Focus-visible: 2px accent outline, 2px offset (inputs keep the 25%-accent ring). Selected sidebar item: white pill + ink text; unselected muted on translucent. Disabled: `opacity:.5`, no lift. Motion: soft lifts and an optional 12s frame-gradient drift ≈; window content does not slide. Reduced-motion: no drift, no lift.
 
 ## 5. Core components (concrete CSS)
 Base layer (shared by every component in this file):
@@ -107,6 +126,12 @@ h3{font-size:18px;line-height:1.3;font-weight:600}
 .input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)}
 .progress{height:4px;border-radius:9999px;background:var(--border)}
 .progress i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.btn{transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.nav-item[aria-selected="true"]{background:#fff;color:var(--fg);border-radius:9999px}
 ```
 
 - **Button:** `.btn` — accent fill `#4C5BFF`, white text, **pill (9999px)**, 40px high, soft accent shadow `0 4px 14px rgba(76,91,255,.3)`; `.btn-outline` — white fill, accent text.
@@ -131,6 +156,10 @@ h3{font-size:18px;line-height:1.3;font-weight:600}
 - Don't add a second brand hue, a drop shadow the image forbids, or a radius the style forbids (see §4/§5).
 - Don't use the accent for static body text.
 - Don't stack the signature effect on every surface — one focal surface per view, the rest quiet.
+
+### Application — reading-list empty state (not in the reference)
+
+Inside the pastel frame, a white window (12px radius, indigo-tinted shadow) holding a centred empty state: 3 mood dots (blue/pink/orange, 10px), heading 20px/700 `Nothing saved yet`, muted 15px line, one accent pill button (9999px, `0 4px 14px rgba(76,91,255,.3)` shadow). Sidebar translucent with 1 white-pill selected item. No illustration, no hard border. Check: frame margin ≥12px, shadow tinted not grey, accent only on the pill.
 
 ## 8. Standalone starter template (copy-paste)
 
@@ -190,6 +219,12 @@ h3{font-size:18px;line-height:1.3;font-weight:600}
 .input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)}
 .progress{height:4px;border-radius:9999px;background:var(--border)}
 .progress i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.btn{transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.nav-item[aria-selected="true"]{background:#fff;color:var(--fg);border-radius:9999px}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
 }
@@ -208,12 +243,13 @@ h3{font-size:18px;line-height:1.3;font-weight:600}
 </body>
 </html>
 ```
-## 9. Reproduction prompt (verbatim from the image)
+## 9. Reproduction prompt (verbatim core + extract-taste rules)
 
 Copy this prompt to an AI / Cursor / v0 to reproduce the look:
 
 ```text
 Arc 情绪色彩风：柔和雾紫/粉蓝渐变作外框与半透侧栏，内嵌 12px 圆角悬浮纯白主视窗；去硬边框改用彩影与低饱和标签，点缀 #4C5BFF。
+规则：渐变外框每边露出 ≥12px，白窗阴影带靛紫色 rgba(76,91,255,.14) 不用灰影；侧栏半透毛玻璃、选中是白 pill，点缀色只在进度/选中/链接，小字 #3D4BD8。
 ```
 
 ## 10. Checklist when generating a page in this style
@@ -225,6 +261,9 @@ Arc 情绪色彩风：柔和雾紫/粉蓝渐变作外框与半透侧栏，内嵌
 5. Focus ring on every interactive element; hit targets ≥36px; honor `prefers-reduced-motion`.
 6. Check the page against the original image: [`assets/10-styles/09-arc.jpg`](assets/10-styles/09-arc.jpg).
 7. Contrast: `--fg` and `--muted-fg` ≥ 4.5:1 on `--bg` and `--card` (ratios in §2).
+8. Signature moment (§4): pastel frame ≥12px around the white window, indigo-tinted shadow, translucent sidebar with white-pill selection.
+9. States per §4 (soft 2px lift, scale(.98) press); Application empty state (§7) keeps frame + tinted shadow, no hard borders.
+
 ## 11. Using this style in the repo
 
 This file is self-contained: the tokens in §2, the components in §5, and the starter in §8 are everything you need to build a page in the Arc style — no other style file is required.

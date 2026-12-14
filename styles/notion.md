@@ -10,6 +10,19 @@ Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3
 
 隐去工具外壳，用纸感暖灰与舒适留白让内容成为主角。纯白底，提示块与引用用温润暖灰；正文用暖墨黑而非纯黑，阅读更柔和。弱化硬边框——分隔靠色块与留白，不是线。标题用人文衬线，正文用无衬线。
 
+```text
+Feels:  warm paper, zero chrome; the document is the interface; quiet enough to read for an hour.
+Rules:
+        - Paper `#FFFFFF`, warm-stone blocks `#F7F6F3`, borders `#E9E9E6`; separation is by block and whitespace, lines are last resort.
+        - Ink is warm `#37352F`, never pure black; muted `#6F6E6B`; body 16px/1.7 in a single column of at most ~680px.
+        - Headings are a humanist serif (Newsreader), body Inter — the serif/sans split is the brand, sizes are secondary.
+        - Accent `#2383E2` appears only as links, the `/slash` hint and focus; small accent text uses derived `#155A9E`.
+        - Radius 8px blocks / 12px cards, `box-shadow: none`; callouts are borderless warm-stone with a left icon.
+        - Hover is a background tint to `#F7F6F3` in 100ms ≈; nothing lifts, scales or slides.
+Swaps:  none required — Inter + Newsreader are both open (see §3).
+Avoid:  hard dark borders, drop shadows, pure-black text, multi-column dashboard density, coloured banners, radius above 12px.
+```
+
 Use it for: docs, wikis, handbooks, long-form reading pages, note-taking products.
 Do **not** use it as-is for: dense dashboards, data tables, or anything needing strong visual hierarchy beyond blocks and whitespace.
 
@@ -27,6 +40,8 @@ Primary theme — Light-first（原图主题）. These four tokens are exact:
 | `--muted-fg` | `#6F6E6B` | Secondary text |
 
 Contrast, primary theme (WCAG): `--fg` on `--bg` 12.26:1, on `--card` 11.35:1; `--muted-fg` on `--bg` 5.10:1, on `--card` 4.72:1 — all ≥ 4.5:1 (AA for body text). `--muted-fg` was adjusted from `#787774` to `#6F6E6B` to reach AA (see ratios below).
+
+Measured audit (extract-taste `measure.mjs image`, reference card): paper cluster `#fefefe` 86.5%, warm-grey cluster `#e8e8e6` 6.8% + `#cdcdcb` 5.3% — the `#F7F6F3` card and `#E9E9E6` border sit inside those clusters; accent `#2383E2` is too small a share to cluster, as expected for a document surface. Tokens stand unchanged.
 
 ### Adapted opposite theme (labelled — NOT from the image)
 
@@ -55,6 +70,10 @@ matching light/dark ramp. Do not cite these values as the image's palette.
 ## 4. Signature details
 
 Callout（提示块）：暖灰底 `#F7F6F3`、8px 圆角、左侧一个 ⓘ 图标，无边框。待办清单：方形复选框（勾选后文字加删除线），未勾选的框是 1px 淡线。输入提示是 `Type / for blocks`，斜杠命令的 hint 用浅蓝底小标签。单栏居中，最大宽度约 680px，行距 1.7。
+
+**Signature moment — the block page with a callout.** A single ~680px column on white: serif title, 16px/1.7 warm-ink body, and one borderless `#F7F6F3` callout (8px radius, ⓘ icon at the left, no border, no shadow) breaking the text flow; below it a to-do list with square checkboxes (1px淡线 unchecked, filled + strikethrough checked) and the ghost hint `Type / for blocks` with its pale-blue `/slash` tag. Nothing frames the page — no top bar shadow, no card around the document. If a border or shadow appears around the whole column, it stops being this style.
+
+**States & motion.** Hover: block/row background tints to `#F7F6F3` ≈100ms, cursor stays text over prose. Press: tint deepens one step (`#E9E9E6`) ≈, no movement. Focus-visible: 2px accent outline, 2px offset; the slash menu's selected item is the warm-stone fill, not blue. Checked to-do: filled square + `line-through` + muted text. Disabled: muted text, no tint on hover. Motion: background tints only, ≤150ms; blocks do not animate in, menus appear without slide ≈.
 
 ## 5. Core components (concrete CSS)
 Base layer (shared by every component in this file):
@@ -104,6 +123,12 @@ p{line-height:1.7}
   background:#fff;padding:0 12px;font:400 15px/1 var(--sans);color:var(--fg);box-shadow:none}
 .input::placeholder{color:var(--muted-fg)}
 .input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)}
+.btn:active{opacity:.85}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{transition:background .1s ease-out}
+.row:hover{background:var(--card)}
+.row[aria-selected="true"]{background:var(--card)}
 ```
 
 - **Button:** `.btn` — accent fill `#2383E2`, white text, 8px radius, **no shadow**; `.btn-outline` — transparent with a 1px `#E9E9E6` border.
@@ -128,6 +153,10 @@ p{line-height:1.7}
 - Don't add a second brand hue, a drop shadow the image forbids, or a radius the style forbids (see §4/§5).
 - Don't use the accent for static body text.
 - Don't stack the signature effect on every surface — one focal surface per view, the rest quiet.
+
+### Application — share dialog (not in the reference)
+
+A 480px-max dialog on white, 12px radius, 1px `#E9E9E6` border, no shadow (a hairline + dimmed backdrop does the separation): serif title 20px, invite input 40px with the 25%-accent focus ring, member rows 40px high with warm-stone hover tint, permission shown as a 6px-radius warm-stone badge, one `.btn` (Send invite) and text-only Cancel. No coloured header, no icon medallion. Check: warm ink, serif title, separation by tint not lines.
 
 ## 8. Standalone starter template (copy-paste)
 
@@ -184,6 +213,12 @@ p{line-height:1.7}
   background:#fff;padding:0 12px;font:400 15px/1 var(--sans);color:var(--fg);box-shadow:none}
 .input::placeholder{color:var(--muted-fg)}
 .input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)}
+.btn:active{opacity:.85}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{transition:background .1s ease-out}
+.row:hover{background:var(--card)}
+.row[aria-selected="true"]{background:var(--card)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
 }
@@ -205,12 +240,13 @@ p{line-height:1.7}
 </body>
 </html>
 ```
-## 9. Reproduction prompt (verbatim from the image)
+## 9. Reproduction prompt (verbatim core + extract-taste rules)
 
 Copy this prompt to an AI / Cursor / v0 to reproduce the look:
 
 ```text
 Notion 文档极简风：纯白底 #FFFFFF，提示块用温润暖灰 #F7F6F3，文字用暖墨黑 #37352F；弱化硬边框，以宽松单栏留白与块级排版呈现。
+规则：暖墨 #37352F 非纯黑，单栏 ≤680px、行距 1.7，衬线标题+无衬线正文；分隔靠色块留白、零投影，钴蓝只在链接/斜杠提示/焦点，hover 只变底色。
 ```
 
 ## 10. Checklist when generating a page in this style
@@ -222,6 +258,9 @@ Notion 文档极简风：纯白底 #FFFFFF，提示块用温润暖灰 #F7F6F3，
 5. Focus ring on every interactive element; hit targets ≥36px; honor `prefers-reduced-motion`.
 6. Check the page against the original image: [`assets/10-styles/04-notion.jpg`](assets/10-styles/04-notion.jpg).
 7. Contrast: `--fg` and `--muted-fg` ≥ 4.5:1 on `--bg` and `--card` (ratios in §2).
+8. Signature moment (§4): borderless warm-stone callout + square-checkbox to-dos in a ≤680px column, no frame around the document.
+9. States per §4 (tint-only hover, selected = warm-stone fill); Application share dialog (§7) separates by tint, not shadow.
+
 ## 11. Using this style in the repo
 
 This file is self-contained: the tokens in §2, the components in §5, and the starter in §8 are everything you need to build a page in the Notion style — no other style file is required.

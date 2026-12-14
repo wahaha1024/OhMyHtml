@@ -10,6 +10,19 @@ Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3
 
 把合成器旋钮与阳极铝面板搬上屏幕，极客感拉满。阳极暖灰底，哑光铝壳卡片，机械刻线分割；内嵌一块深黑 OLED 小屏，波形用橙色折线画在上面。圆旋钮与实体方键是触感来源；全站等宽刻注字，全部大写。
 
+```text
+Feels:  a synth panel you can touch; anodized aluminium, engraved mono labels, one industrial orange; playful but precise.
+Rules:
+        - Ground `#ECECE8`, shell `#DFDFD9`, engraved lines `#B5B5AC`; the only dark surface is the black OLED inset.
+        - All type is mono, labels uppercase: display 28px/700 caps, caption 11px caps; sentence-case body is the 1 exception ≈.
+        - Orange `#FF4F00` is functional only — REC, waveform, active indicator; text on orange is near-black `#1A1A18`, never white.
+        - Controls are physical: round knobs with a coloured index dot, square keys 4px radius white with 1px grey edge.
+        - Cards radius 12px with inset top highlight + `0 4px 12px` soft shadow — machined, not floating.
+        - Press travels 2px down with an inset shadow in 80ms ≈; motion is mechanical steps, never ease-out float.
+Swaps:  DINish → Space Mono / DIN Alternate / system mono (see §3).
+Avoid:  sentence-case UI chrome, white text on orange, glass/blur, soft pastel, radius above 12px, decorative illustration instead of controls.
+```
+
 Use it for: music / hardware products, playful synth or gadget pages, spec sheets.
 Do **not** use it as-is for: formal docs, finance, or anything where all-caps mono and orange everywhere would hurt readability.
 
@@ -27,6 +40,8 @@ Primary theme — Light-first（原图主题）. These four tokens are exact:
 | `--muted-fg` | `#5F5F58` | Secondary text |
 
 Contrast, primary theme (WCAG): `--fg` on `--bg` 14.72:1, on `--card` 13.03:1; `--muted-fg` on `--bg` 5.43:1, on `--card` 4.81:1 — all ≥ 4.5:1 (AA for body text). `--muted-fg` was adjusted from `#6E6E66` to `#5F5F58` to reach AA (see ratios below).
+
+Measured audit (extract-taste `measure.mjs image`, reference card): anodized cluster `#ebece7` 65.2%, shell cluster `#dfe0da` 14.9%, engraved-line cluster `#d3d3cd` 7.5% + `#b3b0aa` 4.7%, OLED/ink cluster `#1d1713` 5.3% — within JPEG tolerance of `#ECECE8` / `#DFDFD9` / `#B5B5AC`; orange `#FF4F00` is a small-share functional colour and does not form a top cluster. Tokens stand unchanged.
 
 ### Adapted opposite theme (labelled — NOT from the image)
 
@@ -55,6 +70,10 @@ matching light/dark ramp. Do not cite these values as the image's palette.
 ## 4. Signature details
 
 OLED 小屏：纯黑底（`#000`）、8px 圆角，里面是橙色阶梯波形（SVG `polyline`，`stroke: var(--accent)`）。旋钮：圆形，灰底 + 彩色圆点指示（橙/黄/蓝/灰四色对应 FREQ / MOD / ENV / MIX）。方键：白底方块、1px 灰边、4px 圆角，等宽大写标签；REC 键通体橙红白字。
+
+**Signature moment — the OLED strip between two knobs.** A machined `#DFDFD9` panel (12px radius, inset top highlight) holding a pure-black OLED window (8px radius) where an orange stepped waveform is drawn as an SVG polyline — square steps, 2px stroke, no fill, no glow. Flanking it, round knobs: grey discs with a single coloured index dot (orange/yellow/blue/grey for FREQ/MOD/ENV/MIX) and an engraved mono caption under each. Below, a row of white square keys with uppercase mono labels, the REC key solid orange with near-black text. Draw the waveform and knobs in SVG/CSS; a photo or a smooth sine curve breaks it.
+
+**States & motion.** Hover: key face brightens to white, knob dot unchanged (no glow). Press: key `translateY(2px)` + inset shadow `inset 0 2px 4px rgba(0,0,0,.18)` ≈80ms linear — travel, not fade. Focus-visible: 2px orange outline, 2px offset. Selected/active key: orange index dot or solid orange face (REC pattern), label stays near-black. Disabled: face drops to shell `#DFDFD9`, label muted `#5F5F58`, no travel. Knob turn rotates the dot in 15° detents ≈; waveform steps, never tweens smoothly. Reduced-motion: no travel, state shown by face colour alone.
 
 ## 5. Core components (concrete CSS)
 Base layer (shared by every component in this file):
@@ -101,6 +120,11 @@ p{font-size:14px;line-height:1.6}
   background:#fff;padding:0 12px;font:400 14px/1 var(--mono);color:var(--fg);box-shadow:none}
 .input::placeholder{color:var(--muted-fg)}
 .input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent)}
+.btn{transition:opacity .2s,transform .08s linear,box-shadow .08s linear}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{background:var(--card);color:var(--muted-fg);cursor:not-allowed}
+.key[aria-pressed="true"]{box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
 ```
 
 - **Button:** `.btn` — orange fill `#FF4F00`, near-black text `#1A1A18`, 8px radius, mono all-caps; `.key` is the square hardware key (4px radius, white, `.rec` is solid orange with near-black text). White text on orange is 3.30:1 and fails AA — the near-black text (5.29:1) is the accessible choice.
@@ -125,6 +149,10 @@ p{font-size:14px;line-height:1.6}
 - Don't add a second brand hue, a drop shadow the image forbids, or a radius the style forbids (see §4/§5).
 - Don't use the accent for static body text.
 - Don't stack the signature effect on every surface — one focal surface per view, the rest quiet.
+
+### Application — preset empty state (not in the reference)
+
+A 560px-max shell card (`#DFDFD9`, 12px radius, inset highlight): black OLED strip 64px high showing a flat orange line at mid-height with mono caption `NO PRESET — 00`; below, 4 white square keys labelled `SAVE / LOAD / INIT / REC` (REC solid orange, near-black text) and one knob with grey index dot. No illustration, no friendly copy beyond the engraved labels. Check: all-mono uppercase, orange functional only, keys travel on press.
 
 ## 8. Standalone starter template (copy-paste)
 
@@ -180,6 +208,11 @@ p{font-size:14px;line-height:1.6}
   background:#fff;padding:0 12px;font:400 14px/1 var(--mono);color:var(--fg);box-shadow:none}
 .input::placeholder{color:var(--muted-fg)}
 .input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent)}
+.btn{transition:opacity .2s,transform .08s linear,box-shadow .08s linear}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{background:var(--card);color:var(--muted-fg);cursor:not-allowed}
+.key[aria-pressed="true"]{box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
 }
@@ -199,12 +232,13 @@ p{font-size:14px;line-height:1.6}
 </body>
 </html>
 ```
-## 9. Reproduction prompt (verbatim from the image)
+## 9. Reproduction prompt (verbatim core + extract-taste rules)
 
 Copy this prompt to an AI / Cursor / v0 to reproduce the look:
 
 ```text
 Teenage Engineering 硬件风：阳极暖灰 #ECECE8 配内嵌深黑 OLED 小屏、圆旋钮与实体方键；全站等宽刻注字，仅以工业橙 #FF4F00 做功能高亮。
+规则：全站等宽大写刻注，橙只做功能色且橙上用近黑字；OLED 黑屏+橙色阶梯波形、圆旋钮彩点、方键 4px；按压下沉 2px 机械行程 80ms。
 ```
 
 ## 10. Checklist when generating a page in this style
@@ -216,6 +250,9 @@ Teenage Engineering 硬件风：阳极暖灰 #ECECE8 配内嵌深黑 OLED 小屏
 5. Focus ring on every interactive element; hit targets ≥36px; honor `prefers-reduced-motion`.
 6. Check the page against the original image: [`assets/10-styles/06-teenage-engineering.jpg`](assets/10-styles/06-teenage-engineering.jpg).
 7. Contrast: `--fg` and `--muted-fg` ≥ 4.5:1 on `--bg` and `--card` (ratios in §2).
+8. Signature moment (§4): black OLED + stepped orange waveform (SVG, no glow) flanked by dotted knobs, REC key pattern.
+9. States per §4 (2px key travel, orange focus outline, pressed inset); Application empty state (§7) stays engraved-mono.
+
 ## 11. Using this style in the repo
 
 This file is self-contained: the tokens in §2, the components in §5, and the starter in §8 are everything you need to build a page in the Teenage Engineering style — no other style file is required.

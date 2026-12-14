@@ -10,6 +10,19 @@ Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3
 
 复古点阵像素碰撞极简黑白红，像一块透明机械腕表。哑黑底配点阵网格，标题与数字用像素点阵体；圆形与胶囊模块化卡片，高对比圆角模块；全屏仅黑、白与标志性红点——红只出现在一个地方：状态点、录音点、进度弧。
 
+```text
+Feels:  a transparent mechanical watch; matte black, dot matrix, one red dot; hardware, not software.
+Rules:
+        - Ground `#0A0A0A` (89.8% of the card), modules `#141414`, dotted edge `#2A2A2A`; white `#FAFAFA` type, muted `#A1A1A1`.
+        - Pixel type (Silkscreen stand-in) is display-only: headings and big numbers; body copy is Inter 15px/1.6, never pixel.
+        - Red `#D71921` appears in exactly 1 place per view — an 8px status/recording dot or progress arc, nothing else.
+        - Modules are circles and capsules: radius 20px cards, 9999px pills, over a 14px dot-matrix grid at 14% white.
+        - Primary button is inverted white fill, black text, capsule, 40px; outline variant is transparent with 1px `#2A2A2A`.
+        - The red dot breathes on a 2s pulse; everything else is still — press is `scale(.97)` ≈, no slides.
+Swaps:  NDot (proprietary) → Silkscreen, display-only (see §3).
+Avoid:  pixel type for body text, red fills/banners, a second colour, drop shadows, square modules, photographic gradients.
+```
+
 Use it for: hardware / phone product pages, modular dashboards, LED-style widgets.
 Do **not** use it as-is for: formal docs, finance, or long-form reading (pixel type is display-only).
 
@@ -27,6 +40,8 @@ Primary theme — Dark-first（原图主题）. These four tokens are exact:
 | `--muted-fg` | `#A1A1A1` | Secondary text |
 
 Contrast, primary theme (WCAG): `--fg` on `--bg` 18.97:1, on `--card` 17.65:1; `--muted-fg` on `--bg` 7.66:1, on `--card` 7.13:1 — all ≥ 4.5:1 (AA for body text).
+
+Measured audit (extract-taste `measure.mjs image`, reference card): ground `#0a0a0a` 89.8% (exact token), shell/border cluster `#252222` 4.8% + `#403b3c` 3.5% (the `#141414` card and `#2A2A2A` dotted edge averaged with white type), muted cluster `#776a6b` 1.9%. Red `#D71921` is a single-dot share and does not cluster — correct by design. Tokens stand unchanged.
 
 ### Adapted opposite theme (labelled — NOT from the image)
 
@@ -55,6 +70,10 @@ matching light/dark ramp. Do not cite these values as the image's palette.
 ## 4. Signature details
 
 点阵网格：背景 `radial-gradient(rgba(255,255,255,.14) 1px, transparent 1.4px)`，`background-size: 14px 14px`。像素标题：NDot 风格点阵字（本文件用 Google Fonts 的 Silkscreen 作近似替代，见 §3）。红点：8px 实心圆 `#D71921`，可加呼吸动画。模块卡片：大圆角（20px）+ 1px 点阵刻边，内部数字用像素体大号显示。
+
+**Signature moment — the glyph module with one red dot.** A capsule/20px-radius `#141414` module on the 14px dot grid, its dotted 1px edge echoing the background matrix, holding one huge pixel-type number (Silkscreen, white) and a small muted Inter label — and a single 8px `#D71921` dot, breathing on the 2s pulse, as the only colour on the screen. The restraint is the signature: add a second red element or set the label in pixel type and it collapses into a generic retro theme. Dot grid, module, pixel number, one red dot — in that order.
+
+**States & motion.** Hover: module border brightens from `#2A2A2A` to `rgba(255,255,255,.35)` ≈, fill unchanged. Press: `scale(.97)` ≈120ms. Focus-visible: 2px red outline, 3px offset — focus is the one place red may multiply, and only while focused. Selected pill/tab: white fill, black text (the inverted pattern); unselected stays transparent. Disabled: `opacity:.4`, red dot stops pulsing and greys to muted. Motion: the 2s dot pulse and press scale only; numbers change by stepping, not counting tweens ≈. Reduced-motion: dot static.
 
 ## 5. Core components (concrete CSS)
 Base layer (shared by every component in this file):
@@ -103,6 +122,11 @@ p{font-size:15px;line-height:1.6}
 .input:focus{outline:none;box-shadow:0 0 0 3px rgba(215,25,33,.4)}
 .progress{height:4px;border-radius:9999px;background:var(--border)}
 .progress i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.btn{transition:opacity .2s,transform .12s ease-out}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.pill[aria-selected="true"]{background:var(--fg);color:var(--bg)}
 ```
 
 - **Button:** `.btn` — **white fill, black text**, capsule (9999px), 40px high; `.btn-outline` — transparent with a 1px `#2A2A2A` border.
@@ -127,6 +151,10 @@ p{font-size:15px;line-height:1.6}
 - Don't add a second brand hue, a drop shadow the image forbids, or a radius the style forbids (see §4/§5).
 - Don't use the accent for static body text.
 - Don't stack the signature effect on every surface — one focal surface per view, the rest quiet.
+
+### Application — recording empty state (not in the reference)
+
+A 480px-max capsule module (`#141414`, 9999px radius, dotted edge) on the dot grid: pixel-type `00:00` at 40px white, Inter label `No recordings yet` muted 14px, the single 8px red dot pulsing beside it, one inverted white capsule button `Start`. No waveform illustration, no red banner. Check: pixel type only on the number, exactly 1 red element, body text Inter.
 
 ## 8. Standalone starter template (copy-paste)
 
@@ -185,6 +213,11 @@ p{font-size:15px;line-height:1.6}
 .input:focus{outline:none;box-shadow:0 0 0 3px rgba(215,25,33,.4)}
 .progress{height:4px;border-radius:9999px;background:var(--border)}
 .progress i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.btn{transition:opacity .2s,transform .12s ease-out}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.pill[aria-selected="true"]{background:var(--fg);color:var(--bg)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
 }
@@ -204,12 +237,13 @@ p{font-size:15px;line-height:1.6}
 </body>
 </html>
 ```
-## 9. Reproduction prompt (verbatim from the image)
+## 9. Reproduction prompt (verbatim core + extract-taste rules)
 
 Copy this prompt to an AI / Cursor / v0 to reproduce the look:
 
 ```text
 Nothing 点阵机械风：哑黑 #0A0A0A 底配点阵网格，标题与数字用像素点阵体；圆形/胶囊模块化卡片，全屏仅黑、白与标志性红点 #D71921。
+规则：像素体只给标题和大数字，正文 Inter；红 #D71921 全屏只出现 1 处 8px 点；模块是圆/胶囊+14px 点阵底，动效只有红点 2s 呼吸与按压 scale(.97)。
 ```
 
 ## 10. Checklist when generating a page in this style
@@ -221,6 +255,9 @@ Nothing 点阵机械风：哑黑 #0A0A0A 底配点阵网格，标题与数字用
 5. Focus ring on every interactive element; hit targets ≥36px; honor `prefers-reduced-motion`.
 6. Check the page against the original image: [`assets/10-styles/08-nothing.jpg`](assets/10-styles/08-nothing.jpg).
 7. Contrast: `--fg` and `--muted-fg` ≥ 4.5:1 on `--bg` and `--card` (ratios in §2).
+8. Signature moment (§4): dot grid + capsule module + pixel number + exactly 1 breathing red dot.
+9. States per §4 (border-brighten hover, inverted selected pill, red focus only while focused); Application empty state (§7) keeps pixel type display-only.
+
 ## 11. Using this style in the repo
 
 This file is self-contained: the tokens in §2, the components in §5, and the starter in §8 are everything you need to build a page in the Nothing style — no other style file is required.

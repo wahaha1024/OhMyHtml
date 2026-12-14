@@ -10,6 +10,19 @@ Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3
 
 浅冰蓝底上叠加极淡的垂直网格线与斜切紫青渐变，像一张金融图纸。纯白悬浮卡片配柔和冷蓝阴影，主色是条纹靛紫，只用在金额曲线、主按钮和关键数字上。数字一律等宽对齐，表格感即信任感。
 
+```text
+Feels:  a financial blueprint; ice-blue paper, one indigo-violet, numbers aligned like a ledger; calm, exact, trustworthy.
+Rules:
+        - Ground `#F6F9FC` with 120px vertical gridlines at 4% ink; cards pure `#FFFFFF`, border `#E3E8EE`, radius 16px.
+        - One shadow recipe only: `0 8px 30px rgba(10,37,64,.08)` cold-blue diffuse — never grey, never stacked twice.
+        - Accent `#635BFF` only on the curve, the primary button and key figures; small accent text uses derived `#4C4BD8`.
+        - Amounts are tabular/mono and right-aligned; display amount 40px/700, body 16px/1.5, ink `#0A2540` never pure black.
+        - The aurora mesh is a diagonal band (115deg, accent 14% → cyan 10% → transparent) behind 1 hero area, not a page wash.
+        - Hover lifts 1px and deepens the same shadow ≈200ms; press returns to 0 — no scale, no colour change.
+Swaps:  Sohne → Plus Jakarta Sans (see §3).
+Avoid:  grey shadows, dark ground as primary, a second saturated hue outside the mesh, left-aligned money columns, radius under 8px on cards.
+```
+
 Use it for: fintech dashboards, billing / payments pages, pricing, data-heavy SaaS.
 Do **not** use it as-is for: dark-first products, playful illustration, or anything where a mesh gradient would fight the content.
 
@@ -27,6 +40,8 @@ Primary theme — Light-first（原图主题）. These four tokens are exact:
 | `--muted-fg` | `#697386` | Secondary text |
 
 Contrast, primary theme (WCAG): `--fg` on `--bg` 14.70:1, on `--card` 15.54:1; `--muted-fg` on `--bg` 4.52:1, on `--card` 4.78:1 — all ≥ 4.5:1 (AA for body text).
+
+Measured audit (extract-taste `measure.mjs image`, reference card): ground cluster `#f4f8fb` 73%, border cluster `#e3e9f1` 8.3%, mesh blue `#cee7f8` 7.3%, accent cluster `#6b6cd5` 3.3% — the accent cluster is pulled toward the cyan mesh, so the exact `#635BFF` token stands; ground/border clusters are within JPEG tolerance of `#F6F9FC` / `#E3E8EE`.
 
 ### Adapted opposite theme (labelled — NOT from the image)
 
@@ -55,6 +70,10 @@ matching light/dark ramp. Do not cite these values as the image's palette.
 ## 4. Signature details
 
 背景三层叠加：垂直网格线（`repeating-linear-gradient(90deg, rgba(10,37,64,.04) 0 1px, transparent 1px 120px)`）+ 斜切渐变光带（`linear-gradient(115deg, rgba(99,91,255,.14), rgba(56,189,248,.10) 55%, transparent)`）。卡片阴影是冷蓝色弥散影：`0 8px 30px rgba(10,37,64,.08)`。金额用大号等宽数字，涨幅用绿底小标签。
+
+**Signature moment — the balance card on the blueprint.** A white 16px-radius card floating on ice-blue graph paper (120px vertical rules, 4% ink) with the aurora band cutting diagonally behind its top corner: accent-violet at 14% into cyan at 10%, gone by 55%. Inside, one huge tabular amount, a green delta pill, and the indigo sparkline (`.spark`, 2px round-joined stroke over a 10% accent area fill) running the full card width. The cold-blue shadow `0 8px 30px rgba(10,37,64,.08)` is what makes it float — a grey shadow kills it. Mesh + grid appear once, behind the hero card; the rest of the page is plain `#F6F9FC`.
+
+**States & motion.** Hover: card/button `translateY(-1px)` with the shadow deepening to `0 12px 36px rgba(10,37,64,.12)` ≈200ms ease-out. Press: back to `translateY(0)`, shadow to base. Focus-visible: 2px accent outline, 2px offset (inputs keep the 25%-accent ring). Selected pricing/plan card: 2px `#635BFF` border + badge, neighbours keep 1px `#E3E8EE`. Disabled: `opacity:.5`, shadow removed. Motion is lift-and-settle only; the mesh does not drift and the sparkline does not draw itself in on scroll ≈.
 
 ## 5. Core components (concrete CSS)
 Base layer (shared by every component in this file):
@@ -103,6 +122,15 @@ h3{font-size:18px;line-height:1.3;font-weight:600}
 .input::placeholder{color:var(--muted-fg)}
 .input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)}
 @media (max-width:560px){.num{font-size:28px}}
+.spark{display:block;width:100%;height:48px}
+.spark polyline{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.spark .area{fill:rgba(99,91,255,.10);stroke:none}
+.btn{transition:opacity .2s,transform .2s ease-out,box-shadow .2s ease-out}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.5;box-shadow:none;cursor:not-allowed}
+.card[aria-selected="true"]{border:2px solid var(--accent)}
 ```
 
 - **Button:** `.btn` — accent fill `#635BFF`, white text, 8px radius, one soft shadow (`0 1px 3px rgba(10,37,64,.12)`); full-width for payment actions.
@@ -127,6 +155,10 @@ h3{font-size:18px;line-height:1.3;font-weight:600}
 - Don't add a second brand hue, a drop shadow the image forbids, or a radius the style forbids (see §4/§5).
 - Don't use the accent for static body text.
 - Don't stack the signature effect on every surface — one focal surface per view, the rest quiet.
+
+### Application — payout settings card (not in the reference)
+
+A 640px-max white card, 16px radius, the one cold-blue shadow, 24px padding: title 18px/600 `#0A2540`; rows divided by 1px `#E3E8EE`, label 14px muted `#697386` left, tabular value right; bank row shows masked digits in mono; one full-width `.btn` (Save payout account); a `.spark` strip (48px high) summarises the last 30 days above the rows. No mesh inside the card — mesh stays behind hero areas. Check: money right-aligned tabular, one shadow, accent only on button + curve.
 
 ## 8. Standalone starter template (copy-paste)
 
@@ -182,6 +214,15 @@ h3{font-size:18px;line-height:1.3;font-weight:600}
 .input::placeholder{color:var(--muted-fg)}
 .input:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)}
 @media (max-width:560px){.num{font-size:28px}}
+.spark{display:block;width:100%;height:48px}
+.spark polyline{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.spark .area{fill:rgba(99,91,255,.10);stroke:none}
+.btn{transition:opacity .2s,transform .2s ease-out,box-shadow .2s ease-out}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.5;box-shadow:none;cursor:not-allowed}
+.card[aria-selected="true"]{border:2px solid var(--accent)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
 }
@@ -204,12 +245,13 @@ h3{font-size:18px;line-height:1.3;font-weight:600}
 </body>
 </html>
 ```
-## 9. Reproduction prompt (verbatim from the image)
+## 9. Reproduction prompt (verbatim core + extract-taste rules)
 
 Copy this prompt to an AI / Cursor / v0 to reproduce the look:
 
 ```text
 Stripe 金融科技风：浅冰蓝底 #F6F9FC 叠加极淡垂直网格线与斜切紫青渐变；纯白悬浮卡片配柔和冷蓝阴影，主色 #635BFF，数字等宽对齐。
+规则：阴影只有一配方冷蓝 0 8px 30px rgba(10,37,64,.08)；金额等宽右对齐，靛紫只在曲线/主按钮/关键数字，小字 #4C4BD8；mesh 只垫 1 处 hero，hover 上浮 1px。
 ```
 
 ## 10. Checklist when generating a page in this style
@@ -221,6 +263,9 @@ Stripe 金融科技风：浅冰蓝底 #F6F9FC 叠加极淡垂直网格线与斜�
 5. Focus ring on every interactive element; hit targets ≥36px; honor `prefers-reduced-motion`.
 6. Check the page against the original image: [`assets/10-styles/03-stripe.jpg`](assets/10-styles/03-stripe.jpg).
 7. Contrast: `--fg` and `--muted-fg` ≥ 4.5:1 on `--bg` and `--card` (ratios in §2).
+8. Signature moment (§4): blueprint grid + aurora band behind the 1 hero card, `.spark` curve, cold-blue shadow (never grey).
+9. States per §4 (1px lift hover, selected = 2px accent border); Application settings card (§7) keeps money tabular/right-aligned.
+
 ## 11. Using this style in the repo
 
 This file is self-contained: the tokens in §2, the components in §5, and the starter in §8 are everything you need to build a page in the Stripe style — no other style file is required.

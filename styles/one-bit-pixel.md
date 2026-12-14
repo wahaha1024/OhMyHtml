@@ -17,6 +17,19 @@ Reference screenshots (the real site, light and dark):
 Use it for: personal homepages and indexes, bookshelves, recipe lists, timelines, visitor counters — any page that wants to read like a printed monochrome index.
 Do **not** use it as-is for: brand-heavy colourful marketing, photo-led pages, dashboards that need colour to encode meaning (here colour does not exist — use dither density and inversion instead), or anything that needs rounded, soft, glassy surfaces.
 
+```
+Feels:  printed monochrome index; paper first, ink second; tone is pattern, never colour
+Rules:  - Paper is ≈88% of pixels, saturation 0; ink #111 on #fff / #f0f0f0 on #0e0e0e
+        - No gray fills: tone = dither pat-0..5 at 4px/8px; --faint never carries text
+        - Radius 0 everywhere; borders 2px ink; hard shadow 6px 6px 0 (4px ≤520px)
+        - Four font roles, never one: Silkscreen labels 11-13px, Pixelify 500 display,
+          IBM Plex Mono 15/1.7 body, Jersey 15 tally only (Silkscreen 5 reads as S)
+        - Hover/current/focus invert ink<->paper instantly, 0ms; no accent colour exists
+        - Motion steps, never eases: blink 1.1s steps(1), flip .6s, type .7s steps(16)
+Swaps:  none — all four faces are open licence (source self-hosts woff2 subsets)
+Avoid:  any hue, gray fills, border-radius, blur/glass, smooth easing, emoji markers
+```
+
 ### How it differs from Nothing
 
 Nothing ([nothing.md](nothing.md)) is also pixel + dot-matrix, but it is a *hardware* look: black ground, white type, and one signal red (`#D71921`) doing all the emphasis, with 20px capsule modules. One-Bit Pixel is *print*: zero colour at all, light paper as the default, dither patterns instead of gray fills, four font roles instead of one pixel face, and invert-on-hover instead of a red accent. Use One-Bit Pixel when you want pure monochrome / print-like; use Nothing when you want the red signal + dot-grid hardware feel.
@@ -45,7 +58,7 @@ Dark (`:root[data-theme="dark"]`, and `prefers-color-scheme: dark` when no expli
 
 Contrast, WCAG (computed): light `--ink`/`--paper` 18.88:1, `--ink-soft` 11.37:1, `--muted` 5.74:1; dark `--ink`/`--paper` 16.94:1, `--ink-soft` 12.02:1, `--muted` 6.95:1 — all ≥ 4.5:1 (AA for body text). `--faint` is 1.67:1 (light) / 1.75:1 (dark): it is a pattern/border token, never a text colour, and the starter uses it only for the timeline dotted grid and the input focus halo.
 
-There is no adapted opposite theme to invent here: the source ships both themes already, so the two tables above **are** the palette.
+There is no adapted opposite theme to invent here: the source ships both themes already, so the two tables above **are** the palette. Re-measured 2026-12-14 with extract-taste (`measure.mjs site` on a local mirror of the live site + `image` on both screenshots): root variables match both tables exactly, no `≈` values. Screenshot palette shares: paper 87.9% (light) / 88% (dark), saturation 0 in every band — the grays a palette tool reports (`#c9c9c9`, `#404040`) are anti-aliasing and dither averaging, not fills.
 
 ## 3. Typography
 
@@ -75,7 +88,9 @@ Scale (from the source): Display 54px/1.06/500 (hero) · Page H1 48px/1.05/500 �
 
 **Invert, never a new colour:** `a:hover { background: var(--ink); color: var(--paper) }`, nav `a[aria-current]` inverted, index rows invert on hover/focus and a blinking `>` cursor appears, buttons invert on hover, `::selection` ink/paper, `:focus-visible` 2px solid ink, offset 3px.
 
-**Stepped motion, never smooth:**
+**Signature moment — the figure window.** The thing people remember is a bordered "instrument" on plain paper: 2px ink frame, `6px 6px 0` hard shadow, a head row (13px Silkscreen label + striped `.figure-rule` + range + 26px `↻` replay square), dither bars inside over a dotted `--faint` grid, then a `.lens` strip whose kicker flips to a black bar when a chapter is picked. Rebuild it at that fidelity — head, rule, bars, legend keys, lens — and the page reads as this style even before the hero. The live version is JS (SVG timeline, stepped reveal, lens sheet ≤900px); the starter's static bars + legend + lens are the honest stand-in. Second signature: the avatar card — black head bar over an always-white 128×128 pixel screen, lit in both themes.
+
+**Stepped motion, never smooth** (verified against the live CSS 2026-12-14):
 
 | Animation | Value | Used for |
 |---|---|---|
@@ -83,8 +98,11 @@ Scale (from the source): Display 54px/1.06/500 (hero) · Page H1 48px/1.05/500 �
 | `flip` | `.6s steps(1)` | tally digit change (inverts in 3 beats) |
 | `type` | `.7s steps(16)` | fresh log line (clip-path wipe) |
 | timeline reveal | `opacity .45s steps(3)` | chapter reveal, one beat per chapter |
-| lens sheet | `.2s steps(4)` | lens becoming a bottom sheet (≤900px) |
-| hover | `.15s steps(2)` | row/button transitions |
+| lens sheet | `transform .2s steps(4)` | lens becoming a bottom sheet (≤900px) |
+| timeline dim | `opacity .15s steps(2)` | non-hovered chapters fade while one is picked |
+| hover invert | `0ms` — no transition | links, rows, buttons, nav flip ink/paper instantly |
+| `blink` (zed) | `1.6s steps(1) infinite` | timeline "me" marker, slower than the cursor |
+| `flip` (log time) | `.9s steps(1)` | fresh visitor-log timestamp |
 
 `prefers-reduced-motion` kills all animation and transition (`animation: none !important; transition: none !important`).
 
@@ -243,7 +261,7 @@ a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
   main{padding:18px 16px 32px}
   .hero h1{font-size:34px}
   .facts div{grid-template-columns:70px minmax(0,1fr)}
-  .avatar,.figure,.vis{box-shadow:4px 4px 0 var(--ink)}
+  .figure,.vis{box-shadow:4px 4px 0 var(--ink)}
   .index .name{font-size:20px}
   .index .what{font-size:11.5px}
   .vis-num{font-size:54px}
@@ -254,7 +272,7 @@ a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
 }
 ```
 
-- **Button:** `.btn` — 2px ink border, paper fill, 12px Silkscreen uppercase, min-height 36px; hover inverts (ink fill, paper text). `.btn-solid` starts inverted and inverts back on hover. One primary action per view.
+- **Button:** `.btn` — 2px ink border, paper fill, 12px Silkscreen uppercase, min-height 36px; hover inverts (ink fill, paper text). The source inverts at 0ms; the starter's `.15s steps(2)` colour step is a labelled adaptation — drop it for exact fidelity. `.btn-solid` starts inverted and inverts back on hover. One primary action per view.
 - **Card:** `.card` — 2px ink border, paper fill, radius 0, **no shadow**; `h3` is a black header bar (12px pixel, uppercase). Reading/kitchen cards use this.
 - **Badge:** `.badge` — ink fill, paper text, 11px pixel uppercase, radius 0.
 - **Input:** `.input` — 40px, 2px ink border, paper fill, IBM Plex Mono 14px; focus is a 3px `--faint` halo (decorative — the halo is not text).
@@ -264,6 +282,8 @@ a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
 - **Figure window:** `.figure` — 2px border, 6px hard shadow; `.figure-head` with pixel label + striped `.figure-rule` + range + `↻` replay button; `.lens` below with a black kicker when on.
 - **Index menu:** `.index` — 48px rows, 24px Pixelify name left, muted `what` right, 1px bottom rules; hover/focus inverts the row and shows a blinking `>`.
 - **Visitors:** `.vis` — 2px border, 6px hard shadow; blinking square status dot; 68px Jersey 15 total, 3-column facts (29px Jersey 15), dot-grid globe stand-in.
+
+**Application — settings dialog (not in the source; validates the taste generalizes).** Built only from §2 values + the Rules: a 2px ink frame with `6px 6px 0` shadow on paper, black head bar (12px Silkscreen `SETTINGS` + square close button that inverts on hover), rows separated by 1px dashed `--muted`, each row a Silkscreen 11px label left and a square toggle right — off = paper with 2px border, on = `pat-0` solid ink with a paper square cut out (state by fill pattern, never colour); the danger row uses `pat-1` checker instead of red. Footer: `.btn` Cancel + `.btn-solid` Save, both invert on hover at 0ms, radius 0, focus outline 2px offset 3px. If a new component cannot be drawn with ink, paper, dither and inversion alone, it does not belong in this style.
 
 ## 6. Dark / light handling
 
@@ -442,7 +462,7 @@ a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
   main{padding:18px 16px 32px}
   .hero h1{font-size:34px}
   .facts div{grid-template-columns:70px minmax(0,1fr)}
-  .avatar,.figure,.vis{box-shadow:4px 4px 0 var(--ink)}
+  .figure,.vis{box-shadow:4px 4px 0 var(--ink)}
   .index .name{font-size:20px}
   .index .what{font-size:11.5px}
   .vis-num{font-size:54px}
@@ -537,7 +557,7 @@ a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
 Copy this prompt to an AI / Cursor / v0 to reproduce the look:
 
 ```text
-1-bit 黑白像素风：白纸黑墨（亮）/ 黑纸白墨（暗），零色彩、零圆角、零灰色填充；色调只用抖动图案（4px 棋盘、2px 横线、8px 斜点阵、4px 圆点、2px 竖线）；2px 墨线边框 + 6px 硬阴影；Silkscreen 做像素标签、Pixelify Sans 做标题、IBM Plex Mono 做正文、Jersey 15 只做访客数字；交互只有反色（悬停整行黑白互换 + 闪烁 > 光标），动效全部阶梯式（blink 1.1s steps(1)）。
+1-bit 黑白像素风：白纸 #fff 黑墨 #111（亮）/ 黑纸 #0e0e0e 白墨 #f0f0f0（暗），纸面约占 88%、饱和度为零；零色彩、零圆角、零灰色填充，色调只用抖动图案 pat-0..5（4px 棋盘、2px 横线、8px 斜点阵、4px 圆点、2px 竖线）；2px 墨线边框 + 6px 6px 0 硬阴影（≤520px 时 4px）；四种字体分工不合并：Silkscreen 11-13px 大写像素标签、Pixelify Sans 500 标题、IBM Plex Mono 15/1.7 正文、Jersey 15 只做访客数字（Silkscreen 的 5 像 S）；标志件是带条纹标尺和 lens 的 figure 窗口；交互只有反色且 0ms 瞬时（悬停整行黑白互换 + 闪烁 > 光标），动效全部阶梯式（blink 1.1s steps(1)、flip .6s、type .7s steps(16)），禁止 ease；新组件只能用墨、纸、抖动、反色画出来，危险状态用棋盘格不用红色。
 ```
 
 ## 10. Checklist when generating a page in this style
@@ -546,12 +566,13 @@ Copy this prompt to an AI / Cursor / v0 to reproduce the look:
 2. Fonts per §3 — four roles, never collapsed; Silkscreen never for body copy or tally numbers.
 3. Dither (§4) present wherever tone is needed; no gray fills.
 4. Radius 0 everywhere; 2px ink borders; 6px hard shadow on figure windows (4px on ≤520px).
-5. Invert on hover for links, index rows, buttons, nav; blinking `>` on index rows.
-6. Motion stepped only (`steps()`); `prefers-reduced-motion` kills it all.
-7. `--faint` never used for text; `--fg`/`--muted` contrast ≥ 4.5:1 (ratios in §2).
-8. Check the page against the reference screenshots: [`assets/one-bit-pixel/home-light.png`](assets/one-bit-pixel/home-light.png) and [`assets/one-bit-pixel/home-dark.png`](assets/one-bit-pixel/home-dark.png).
-9. JS parts (timeline, sky, globe) use the static stand-ins in §8 unless you add the real JS.
-10. Credit line in the footer or README when building on this design (see the Source line at the top).
+5. Invert on hover for links, index rows, buttons, nav — instantly, 0ms; blinking `>` on index rows.
+6. Motion stepped only (`steps()`), never eased; `prefers-reduced-motion` kills it all.
+7. `--faint` never used for text; `--ink`/`--muted` contrast ≥ 4.5:1 (ratios in §2).
+8. Signature figure window present at full fidelity (head + striped rule + dither bars + lens); any new component passes the §5 Application test — ink, paper, dither, inversion only.
+9. Check the page against the reference screenshots: [`assets/one-bit-pixel/home-light.png`](assets/one-bit-pixel/home-light.png) and [`assets/one-bit-pixel/home-dark.png`](assets/one-bit-pixel/home-dark.png).
+10. JS parts (timeline, sky, globe) use the static stand-ins in §8 unless you add the real JS.
+11. Credit line in the footer or README when building on this design (see the Source line at the top).
 
 ## 11. Using this style in the repo
 
