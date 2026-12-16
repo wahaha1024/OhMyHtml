@@ -1,5 +1,7 @@
 # ObsidianUI — Design System Reference
 
+> **元数据** — 温度：安静 · 适配媒介：仪表盘、文档、开发者工具、admin 界面 · 纯 HTML 还原度：≈95% · 中文排印：Inter 无中文，回退苹方/思源黑；tracking-tighter 只用于英文大标题
+
 > Standalone style in the [html-styles](README.md) repository. Self-contained — use it on its own, or mix it with another style (see [recipes/obsidian-plus-glass.md](recipes/obsidian-plus-glass.md) for one optional combination).
 
 Source: [`Atharvsinh-codez/ObsidianUI`](https://github.com/Atharvsinh-codez/ObsidianUI)

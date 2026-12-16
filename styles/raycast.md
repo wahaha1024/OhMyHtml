@@ -1,5 +1,7 @@
 # Raycast — 效率毛玻璃派
 
+> **元数据** — 温度：中性 · 适配媒介：命令面板、效率工具、快捷键驱动界面 · 纯 HTML 还原度：≈90%（Geist Mono 换 system mono） · 中文排印：快捷键标注保持英文等宽；中文行标签行高别压到 40px 以下
+
 > Standalone style in the [html-styles](README.md) repository. Self-contained — use it on its own, or mix it with another style. One file, own tokens, own components, own starter template; no dependency on any other style file.
 
 Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3780).

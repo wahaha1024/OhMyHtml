@@ -1,5 +1,7 @@
 # Linear — 精密暗黑派
 
+> **元数据** — 温度：安静 · 适配媒介：开发者工具、数据密集页、issue/列表界面 · 纯 HTML 还原度：≈95% · 中文排印：中文正文 15px 行高 1.7；数字/时间戳等宽只管西文数字，中文标签别等宽
+
 > Standalone style in the [html-styles](README.md) repository. Self-contained — use it on its own, or mix it with another style. One file, own tokens, own components, own starter template; no dependency on any other style file.
 
 Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3780).

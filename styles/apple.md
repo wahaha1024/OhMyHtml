@@ -1,5 +1,7 @@
 # Apple — 光感留白派
 
+> **元数据** — 温度：安静 · 适配媒介：产品页、讲解页 hero、Bento 式概览 · 纯 HTML 还原度：≈95%（SF Pro 换 system/Inter 后） · 中文排印：中文大标题别套 -0.02em 负字距，行高放宽到 1.6；胶囊按钮中文内边距加宽
+
 > Standalone style in the [html-styles](README.md) repository. Self-contained — use it on its own, or mix it with another style. One file, own tokens, own components, own starter template; no dependency on any other style file.
 
 Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3780).

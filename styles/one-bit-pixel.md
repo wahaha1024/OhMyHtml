@@ -1,5 +1,7 @@
 # One-Bit Pixel — 1-bit 黑白像素
 
+> **元数据** — 温度：大胆 · 适配媒介：个人主页、索引、书单/时间线、打印感页面 · 纯 HTML 还原度：≈90%（像素字体为开源替代） · 中文排印：像素字体无中文，中文用等宽或宋体并靠抖动分层；反色 hover 中文同样适用
+
 > Standalone style in the [html-styles](README.md) repository. Self-contained — use it on its own, or mix it with another style. One file, own tokens, own components, own starter template; no dependency on any other style file.
 
 Source: [`xinrui-z/xinrui-z.github.io`](https://github.com/xinrui-z/xinrui-z.github.io) (MIT, studied 2026-12-11). The upstream README invites reuse as a starting point and asks for credit with a link back — credit line: `Design based on xinrui-z.github.io by Xinrui Zhou (https://github.com/xinrui-z/xinrui-z.github.io)`.

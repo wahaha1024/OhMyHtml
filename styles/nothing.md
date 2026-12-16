@@ -1,5 +1,7 @@
 # Nothing — 点阵机械派
 
+> **元数据** — 温度：大胆 · 适配媒介：硬件感展示、状态/仪表页、发布页 · 纯 HTML 还原度：≈85%（NDot 换 Silkscreen） · 中文排印：点阵体只管英文与数字；中文标题用粗黑体，红点仍只出现一处
+
 > Standalone style in the [html-styles](README.md) repository. Self-contained — use it on its own, or mix it with another style. One file, own tokens, own components, own starter template; no dependency on any other style file.
 
 Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3780).

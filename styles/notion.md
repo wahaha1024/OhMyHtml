@@ -1,5 +1,7 @@
 # Notion — 温润文档派
 
+> **元数据** — 温度：安静 · 适配媒介：长文讲解、文档、笔记式页面 · 纯 HTML 还原度：≈95% · 中文排印：中文标题可换思源宋体保衬线/无衬线分工；正文行高 1.8，单列 ≤680px
+
 > Standalone style in the [html-styles](README.md) repository. Self-contained — use it on its own, or mix it with another style. One file, own tokens, own components, own starter template; no dependency on any other style file.
 
 Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3780).

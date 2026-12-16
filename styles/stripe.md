@@ -1,5 +1,7 @@
 # Stripe — 金融精密派
 
+> **元数据** — 温度：中性 · 适配媒介：金融/数据讲解、定价页、账单式页面 · 纯 HTML 还原度：≈90%（Söhne 换 Plus Jakarta Sans） · 中文排印：金额 tabular 右对齐；中文标题不用渐变字，网格线下中文小字对比要复查
+
 > Standalone style in the [html-styles](README.md) repository. Self-contained — use it on its own, or mix it with another style. One file, own tokens, own components, own starter template; no dependency on any other style file.
 
 Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3780).

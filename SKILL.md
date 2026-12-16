@@ -75,6 +75,14 @@ A page that is primarily a diagram, architecture overview, state machine, diff r
 
 ## 3. Pick a style
 
+**Look at the specimens before picking.** `styles/assets/specimens/`
+holds one standard specimen per style (same sample page, same size)
+plus `specimens-sheet.png`, the all-styles overview. Open the sheet
+first and shortlist by eye — picking from names and one-liners alone
+produces the average impression of a style, not the style. Then read
+the shortlisted style file(s) in full; the specimen never replaces
+the tokens.
+
 Styles live in `styles/`. Each style is **independent and self-contained**: one file, with its own tokens, components, and starter template. Use any style on its own, or mix two. Never merge styles into one bound style.
 
 | Style | File | One line |
@@ -111,11 +119,25 @@ extract-taste only feeds new styles in: it does not generate pages, and it does 
 
 ## 4. Review by default
 
-Every HTML output is reviewed twice **before** it is delivered, and
-neither step is optional or needs to be asked for: first the Goldfish
-review from section 1 (fresh subagent, cold read of brief + HTML +
-style), then the Pixelwise audit. See `review/README.md` for the
-Pixelwise guide.
+Every HTML output is reviewed three ways **before** it is delivered,
+and none of the steps is optional or needs to be asked for: the
+author's own polish loop, the Goldfish review from section 1 (fresh
+subagent, cold read of brief + HTML + style), then the Pixelwise
+audit. See `review/README.md` for the Pixelwise guide and the
+anti-slop yellow-light list.
+
+- **Polish loop (author, first):** screenshot the page screen by
+  screen at full size and actually look at each shot. Write down
+  the three most damaging things per screen (hierarchy, spacing,
+  a component fighting the style, a yellow-light decoration),
+  fix them, and screenshot again. Draft: 1 round. Final delivery:
+  at least 2 rounds. Keep a `polish-log.md` next to the brief —
+  round, screenshots looked at, worst-three, what changed. The
+  division of labour: the polish loop catches what only the author
+  staring at pixels catches; Goldfish catches what a cold reader
+  misunderstands; Pixelwise measures what neither can eyeball
+  (contrast, targets, token drift). A same-context polish loop is
+  **not** a Goldfish review and never substitutes for one.
 
 - **Audit:** run the Pixelwise CLI on the finished page: `npx pixelwise <file|url>`. Use `--no-ai` (fully local, deterministic rules only), `--lang zh` (Chinese report), and `--design-system` when checking the page against the tokens of the style(s) it uses (see `review/README.md` for the token setup). The CLI needs Node 22+ and a Chromium; if the browser ever needs re-downloading, use the China mirror (`PIXELWISE_DOWNLOAD_MIRROR=1`).
 - **Fix:** work through the findings in severity order (must-fix first), using Pixelwise's measured values and copyable fixes. Fix values against the page's own style tokens — never invent new tokens, and never redesign the page to satisfy the audit. A finding that is a deliberate design choice is left alone and noted as such.
@@ -146,6 +168,7 @@ OhMyHtml/
 │   ├── swiss-braun.md        # Swiss & Braun — 功能主义极简 (10)
 │   ├── one-bit-pixel.md        # One-Bit Pixel — 1-bit 黑白像素
 │   ├── assets/
+│   │   ├── specimens/  # one standard specimen per style + specimens-sheet.png overview (look before picking)
 │   │   ├── 10-styles/  # reference images 01–10
 │   │   └── one-bit-pixel/  # reference screenshots, light + dark
 │   └── recipes/

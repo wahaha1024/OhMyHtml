@@ -42,6 +42,50 @@ Read the JSON findings only through `npx pixelwise findings <review dir>/desktop
 
 Contrast (including text over images and gradients), tap/click target size and spacing, alignment to shared guides, spacing and radius consistency, type scale and line height, accessibility (names, roles, landmarks, headings, focus indicators, via axe-core), responsiveness, dark mode and hover states, motion duration, design-system token deviation, and 320px reflow. Every finding shows the measured value beside the expected one, with a picture and a copyable fix.
 
+## Anti-slop yellow lights (taste-level, Goldfish + author)
+
+Pixelwise measures deterministic facts — contrast, target size,
+alignment, token drift. Those are the **red lights**: measurable,
+must-fix. It cannot judge **template decoration**: the visual
+tells that make a page read as generic AI output even when every
+measurement passes. Those are **yellow lights** — taste-level,
+checked by the Goldfish reviewer and by the author in the polish
+loop (SKILL.md section 4), never by Pixelwise. A yellow light is
+not automatically a defect: a named style may prescribe it (Stripe's
+mesh, Arc's gradient frame). It is a defect when it appears by
+default, carrying no information.
+
+Flag any of these that the brief and the style file did not ask for:
+
+- **Eyebrow label**: an all-caps micro-label floating above every
+  heading (`FEATURES`, `HOW IT WORKS`) that repeats the heading.
+- **Fake numbering**: `01 / 02 / 03` on sections or cards that are
+  not a sequence the reader must follow in order.
+- **One-word colour swap**: a single word in the headline coloured
+  or gradient-filled for emphasis, with no semantic reason.
+- **Button tail arrow**: `→` appended to every button and link,
+  including ones that go nowhere new.
+- **A · B · C middot chains**: middot-separated keyword strings
+  standing in for a sentence (`Fast · Simple · Powerful`).
+- **Accent bar on a rounded card**: the left coloured stripe on a
+  soft card, the single most copied AI card treatment.
+- **Purple/violet gradient** as hero background, button fill, or
+  gradient text — unless the named style owns it.
+- **Emoji as icons**: emoji standing in for an icon set, status
+  markers, or section bullets.
+- **2026 default look, self-check**: warm cream ground + high-
+  contrast serif display + terracotta/clay accent + all-caps micro
+  labels + numbered sections. Any two together: stop and ask where
+  they came from — the brief, the style file, or the model's habit.
+  The previous generation's tells (purple gradient, Inter-only,
+  three feature cards) count the same way.
+
+Division of labour: Pixelwise = red lights (facts, must-fix);
+Goldfish + polish loop = yellow lights (taste, fix or explicitly
+contest as a deliberate style choice). Never invent a token or
+redesign the page to clear a yellow light; removing the decoration
+is usually the fix.
+
 ## Fix order
 
 1. **Must-fix first:** failing text contrast, controls with no accessible name, focusable controls with no visible focus, content clipped or unreachable at 320px or 200% zoom, meaning by colour alone.

@@ -1,5 +1,7 @@
 # Liquid Glass — Design System Reference
 
+> **元数据** — 温度：中性 · 适配媒介：浮层材质：弹窗、浮动导航、toast（非整页） · 纯 HTML 还原度：≈90%（无 WebGL 折射，frosted 近似） · 中文排印：玻璃上中文正文需提高 tint 不透明度保对比；长中文不放玻璃
+
 > Standalone style in the [html-styles](README.md) repository. Self-contained — use it on its own, or mix it with another style (see [recipes/obsidian-plus-glass.md](recipes/obsidian-plus-glass.md) for one optional combination).
 
 Source: [`bilalgursen/liquid-glass`](https://github.com/bilalgursen/liquid-glass) (React 19 liquid-glass component library, MIT, 1231★, studied 2026-12-06). The library is a real WebGL2 refraction engine (zero-dependency `engine.ts`) plus DOM-snapshot backgrounds, with damped-spring motion. **This style does not port the WebGL engine.** For plain HTML/CSS, the glass is a frosted pane — `backdrop-filter: blur + saturate` over a tinted translucent fill — which reaches ~90% of the visual effect at zero dependency cost. The glass parameters below are the ones proven in my own work (Oh My X popup / GlassDialog).

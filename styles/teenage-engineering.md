@@ -1,5 +1,7 @@
 # Teenage Engineering — 工业硬件派
 
+> **元数据** — 温度：大胆 · 适配媒介：硬件/音乐主题、产品面板式页面 · 纯 HTML 还原度：≈85%（DINish 换 Space Mono 等） · 中文排印：全大写等宽只管英文刻注标签；中文正文别整段等宽，橙底文字保持近黑
+
 > Standalone style in the [html-styles](README.md) repository. Self-contained — use it on its own, or mix it with another style. One file, own tokens, own components, own starter template; no dependency on any other style file.
 
 Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3780).

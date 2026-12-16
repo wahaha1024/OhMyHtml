@@ -1,5 +1,7 @@
 # Swiss & Braun — 功能主义极简
 
+> **元数据** — 温度：中性 · 适配媒介：信息图、时刻表式讲解、严格网格页 · 纯 HTML 还原度：≈95%（Helvetica 系统字体） · 中文排印：Helvetica 无中文，中文用黑体守网格；信号红小字用加深值保对比
+
 > Standalone style in the [html-styles](README.md) repository. Self-contained — use it on its own, or mix it with another style. One file, own tokens, own components, own starter template; no dependency on any other style file.
 
 Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3780).

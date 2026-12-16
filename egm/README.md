@@ -109,6 +109,7 @@ Review it against these lenses (HTML adaptation of EGM's lenses):
 | **Content accuracy** | A claim, number, date, or conclusion in the HTML is not in the brief, contradicts the brief, or is marked `[UNVERIFIED]` with no source |
 | **Structure / scope** | Sections missing, out of order, or beyond the brief's scope; YAGNI — decoration or sections deletable without losing the goal |
 | **Style-token fidelity** | Colours, spacing, radius, or type that drift from the style file's own tokens; a new token invented instead of using the style's |
+| **Anti-slop yellow lights** | Template decoration the brief/style never asked for — eyebrow labels, fake 01/02/03 numbering, one-word colour swaps, button tail arrows, A · B · C middot chains, accent-bar cards, purple gradients, emoji icons, the 2026 cream+serif+terracotta default look (full list: `review/README.md`). Taste-level: flag as P2, or P1 when the page's whole look is the default |
 | **Accessibility & mobile** | Contrast, missing names / focus, clipped content at 320px — the things Pixelwise will also measure, caught here first as a reader |
 
 The Goldfish writes its findings to a file (e.g.

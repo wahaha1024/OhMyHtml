@@ -1,5 +1,7 @@
 # Arc — 情绪色彩派
 
+> **元数据** — 温度：中性 · 适配媒介：个人工具、仪表盘、带侧栏的应用壳 · 纯 HTML 还原度：≈90%（渐变框与彩影可纯 CSS） · 中文排印：渐变框上不放中文小字；侧栏中文标签字重 500 起，避免低饱和标签压中文
+
 > Standalone style in the [html-styles](README.md) repository. Self-contained — use it on its own, or mix it with another style. One file, own tokens, own components, own starter template; no dependency on any other style file.
 
 Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3780).

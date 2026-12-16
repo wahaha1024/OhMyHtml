@@ -1,5 +1,7 @@
 # Vercel — 极致黑白派
 
+> **元数据** — 温度：安静 · 适配媒介：开发者工具、部署/日志页、极简产品页 · 纯 HTML 还原度：≈95%（Geist 换 Inter） · 中文排印：-0.04em 只用于英文标题；中文靠字重与灰阶分层，不加色相
+
 > Standalone style in the [html-styles](README.md) repository. Self-contained — use it on its own, or mix it with another style. One file, own tokens, own components, own starter template; no dependency on any other style file.
 
 Reference image: see `assets/10-styles/` (the style’s reference image, 1170×3780).
