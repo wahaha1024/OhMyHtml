@@ -42,6 +42,18 @@ Read the JSON findings only through `npx pixelwise findings <review dir>/desktop
 
 Contrast (including text over images and gradients), tap/click target size and spacing, alignment to shared guides, spacing and radius consistency, type scale and line height, accessibility (names, roles, landmarks, headings, focus indicators, via axe-core), responsiveness, dark mode and hover states, motion duration, design-system token deviation, and 320px reflow. Every finding shows the measured value beside the expected one, with a picture and a copyable fix.
 
+## Layout & spacing checklist (against the baseline)
+
+Pixelwise already measures spacing/radius consistency and alignment to shared guides. The checks below are the semantic half it cannot judge — whether the spacing *means* the right thing — checked by the author in the polish loop and the Goldfish, against `references/layout-spacing.md` (style tokens win over the baseline):
+
+- **On-ladder:** every margin/padding/gap is a ladder value (4/8/12/16/24/32/48/64/80, exceptions 2/20/40) or a style token — no arbitrary px (13px, 27px…) without a stated optical reason.
+- **Proximity reads correctly:** related elements sit closer than unrelated ones; group-internal spacing is at least one ladder step below group-to-group spacing; a heading is closer to the content it introduces than to the block above it.
+- **Same weight, same spacing:** repeated items (cards, list rows, buttons) use identical gaps and padding; any deviation is a deliberate hierarchy signal, not drift.
+- **Grid discipline:** blocks start/end on column boundaries of one grid system (12-col by default); gutters are one fixed value per breakpoint (16 under 840px, 24 above), columns fluid.
+- **Margins & measure:** page side margin 16px under 600px / 24px above (generator pages keep their margin override); body lines stay within ~40–60 characters — wide screens gain a pane/column instead of longer lines.
+- **Breakpoint behaviour:** <600 single column, 840+ may go two-pane; narrowing steps spacing down the ladder (24→16) rather than inventing values; content caps and centres at 1600+ instead of stretching.
+- **Hit targets:** interactive hit areas ≥44×44px with ≥8px between adjacent targets, even when the visible glyph is smaller (padding expands the target, not the artwork).
+
 ## Anti-slop yellow lights (taste-level, Goldfish + author)
 
 Pixelwise measures deterministic facts — contrast, target size,
@@ -80,11 +92,50 @@ Flag any of these that the brief and the style file did not ask for:
   The previous generation's tells (purple gradient, Inter-only,
   three feature cards) count the same way.
 
+HIG floor checks (principles adapted from [Apple Human Interface
+Guidelines](https://developer.apple.com/design/human-interface-guidelines/),
+paraphrased; checked by author/Goldfish, Pixelwise verifies the numbers):
+
+- **44px targets**: every interactive hit area ≥44×44px, adjacent
+  targets ≥8px apart; a smaller visual is fine only when padding
+  expands the hit area.
+- **Colour not sole meaning**: every colour-coded state also carries
+  a label, icon shape, position or weight change.
+- **Modality discipline**: in-place feedback first, confirm only
+  destructive actions, sheet = one self-contained task with
+  Done/Cancel, alert only for critical decisions, never nested modal.
+
 Division of labour: Pixelwise = red lights (facts, must-fix);
 Goldfish + polish loop = yellow lights (taste, fix or explicitly
 contest as a deliberate style choice). Never invent a token or
 redesign the page to clear a yellow light; removing the decoration
-is usually the fix.
+is usually the fix. The polish loop also runs the deslop pass
+(`SKILL.md` section 4.1) — a section-by-section cleanup of copy,
+borders, KPI tiles, layout, and behaviour, fixed by removal;
+the user's words, the named style's tokens, and project design
+rules outrank it.
+
+## Impeccable check (fourth check, external local skill)
+
+Impeccable is not bundled in OhMyHtml; the installed copy lives at
+`~/workspace/custom-skills/impeccable/` and is called in place
+(`SKILL.md` section 4.2). Division of labour: Pixelwise measures
+values, Impeccable's detector catches slop patterns deterministically,
+Goldfish + polish loop judge taste.
+
+- Gate: `npx impeccable detect <file|url>` when available (63 rules;
+  Muse has no design hook, CLI only). Unavailable CLI: say so,
+  never fake a run.
+- Ordering: `critique` scored ranking orders competing fixes;
+  `audit` covers accessibility / performance / responsive gaps
+  Pixelwise does not.
+- Steer vocabulary (bolder, quieter, distill, polish, harden,
+  clarify…) is the revision language when the user asks in those terms.
+- Precedence: user's words → named `styles/` tokens + project design
+  rules → Impeccable suggestions. Its `DESIGN.md`/`PRODUCT.md` never
+  override `styles/`; visual-explainer figure rules govern figures.
+  Telemetry/update-check can be disabled (e.g.
+  `IMPECCABLE_NO_STALENESS_CHECK=1`); never enable telemetry for the user.
 
 ## Fix order
 

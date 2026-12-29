@@ -6,7 +6,7 @@
 
 **Say one sentence to your agent, get back a one-page HTML explainer you can ship as-is.**
 
-Generic AI-generated pages all look alike: purple gradient, three cards, fake 01/02/03 numbering, same face whatever the topic. OhMyHtml works the other way — every page starts from a short design brief, wears one of 13 independent, faithfully reusable named styles, and passes a triple review before delivery: the author re-reads full-size screenshots screen by screen, a "goldfish" subagent with no conversation history reads it cold, and Pixelwise measures contrast, type sizes, and token consistency. Not "pretty good for AI" — designed-looking.
+Generic AI-generated pages all look alike: purple gradient, three cards, fake 01/02/03 numbering, same face whatever the topic. OhMyHtml works the other way — every page starts from a short design brief, wears one of 13 independent, faithfully reusable named styles, and passes a quadruple review before delivery: the author re-reads full-size screenshots screen by screen, a "goldfish" subagent with no conversation history reads it cold, Pixelwise measures contrast, type sizes, and token consistency, and Impeccable runs a deterministic slop detector. Not "pretty good for AI" — designed-looking.
 
 ![13 styles at a glance](styles/assets/specimens/specimens-sheet.png)
 
@@ -73,7 +73,7 @@ No buttons, no panel. Name the topic and a style if you have one in mind (bluepr
 | 13 named styles | Independent style files: tokens + components + starter | Faithful reuse across projects; 1 min to pick from the sheet |
 | Style mixing | Base style owns the page + accent style owns floaters | E.g. ObsidianUI page + Liquid Glass overlays |
 | Style intake | Reference image/link → measured → new independent style | Keeping a look you liked; 15–30 min |
-| Triple review | Polish loop + goldfish cold read + Pixelwise measurements | On by default for every page; 3–5 min |
+| Quadruple review | Polish loop + goldfish cold read + Pixelwise measurements + Impeccable detector | On by default for every page; 3–5 min |
 
 ## 13 styles
 
@@ -94,6 +94,8 @@ No buttons, no panel. Name the topic and a style if you have one in mind (bluepr
 | One-Bit Pixel | [img](styles/assets/specimens/one-bit-pixel.png) · [file](styles/one-bit-pixel.md) | 1-bit black-and-white pixel: zero colour, zero radius, dither patterns instead of grey, inverted interaction, stepped motion |
 
 Each style is **independent and self-contained**: one file with its own tokens, components, and starter template — take it alone and it works. Mixing is optional, never the default, and styles are **never merged** into one bound style.
+
+Layout/spacing a style does not specify (spacing ladder, grid, breakpoints, hit targets) follows [references/layout-spacing.md](references/layout-spacing.md): a baseline distilled from six official design systems (Apple HIG / Material 3 / Fluent 2 / Carbon / Atlassian / Ant Design). Not a new style; style tokens win over it.
 
 ### Use a single style on its own
 
@@ -120,7 +122,7 @@ Once installed, the agent runs this by default:
 1. **Design first** (EGM, the Elephant–Goldfish Model, default-on): a short page brief — audience and goal, key points with sources, structure, style choice, non-goals — plus five form questions (narrative role / audience distance / visual temperature / capacity / visual motif) and a facts check (products, versions, specs verified before they're written). See [egm/README.md](egm/README.md).
 2. **Generate**: the bundled `answer-me-with-html` is the primary generator (you write the content draft; its `am` CLI handles layout, colour, dark mode, diagrams), with `visual-explainer` as the figure layer — one claim per figure, first viewport = the answer, verbs on arrows, a picture for every number. When the figure IS the page (diagram, state machine, diff review, slides), `visual-explainer` generates the whole page.
 3. **Style it**: one of the 13, or a mix per the recipes. Look at the [overview sheet](styles/assets/specimens/specimens-sheet.png) before choosing.
-4. **Triple review** (default-on): the author's polish loop (full-size screenshots, three worst things, fix, re-shoot); a goldfish cold read by a fresh subagent that sees only the brief, the HTML, and the style file(s); and a Pixelwise audit of the deterministic rules (contrast, type sizes, token consistency). Taste-level template decoration — fake numbering, single-word recolouring, tail arrows — is caught by the anti-slop yellow-lights list and fixed by removing decoration, not inventing tokens. See [review/README.md](review/README.md).
+4. **Quadruple review** (default-on): the author's polish loop (full-size screenshots, three worst things, fix, re-shoot), which includes a deslop pass — walk the page section by section and remove unneeded copy, borders, KPI tiles, and decoration (checklist in `SKILL.md` section 4.1; principles adapted from gwevans/skills' deslop-ui, MIT, principles only, no bundled files; the named style and project rules win); a goldfish cold read by a fresh subagent that sees only the brief, the HTML, and the style file(s); a Pixelwise audit of the deterministic rules (contrast, type sizes, token consistency); and an Impeccable check — an external local skill (`~/workspace/custom-skills/impeccable/`, not bundled in this repo) run as `npx impeccable detect` for a 63-rule deterministic slop gate, with critique scoring to order fixes, audit for accessibility/performance/responsive gaps, and steer vocabulary (bolder/quieter/distill…) as revision language (the named style and project rules win; its DESIGN.md never overrides styles/; if the CLI is unavailable, say so instead of faking a run). Taste-level template decoration — fake numbering, single-word recolouring, tail arrows — is caught by the anti-slop yellow-lights list and fixed by removing decoration, not inventing tokens. See [review/README.md](review/README.md).
 
 ```bash
 npx pixelwise <file|url> --no-ai --lang zh   # local Pixelwise audit; --design-system checks against style tokens
@@ -182,7 +184,7 @@ OhMyHtml/
 │   └── recipes/
 │       └── obsidian-plus-glass.md  # optional: Obsidian page + glass floaters
 ├── review/
-│   └── README.md             # triple-review guide (polish / goldfish / Pixelwise / yellow lights)
+│   └── README.md             # quadruple-review guide (polish / goldfish / Pixelwise / Impeccable / yellow lights)
 ├── answer-me-with-html/      # primary generator: explainer pages (do not modify)
 ├── visual-explainer/         # figure layer; whole-page when the figure IS the page (MIT, do not modify)
 └── extract-taste/            # style intake: reference → measure → new style (MIT, do not modify)
