@@ -116,6 +116,8 @@ This repository is **continuously updated with new, battle-tested UI styles**. E
 
 > Layout/spacing values a style leaves unspecified (spacing ladder, grid, breakpoints, hit targets) follow [references/layout-spacing.md](references/layout-spacing.md); style tokens always take precedence.
 
+Logo / icon / favicon / brand-mark requests follow [references/logo.md](references/logo.md): at least 6 SVG variants across pattern families on one comparison page, eight non-negotiables (1–2 core elements, ≥40% negative space, proportions on a 100×100 scale, one-colour restraint, one focal point…), a pattern-to-meaning table, and 12 CSS showcase backgrounds (principles adapted from op7418/logo-generator-skill, MIT, principles only — no bundled files, no image-generation API; a named style's tokens govern colour and type).
+
 ### Use a single style on its own
 
 1. Open the style's file under `styles/`;

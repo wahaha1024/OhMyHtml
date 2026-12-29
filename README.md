@@ -116,6 +116,8 @@ cd ~/.claude/skills/oh-my-html && git pull   # clone 安装
 
 > 样式没规定到的布局与间距（阶梯、栅格、断点、触控目标）统一遵循 [references/layout-spacing.md](references/layout-spacing.md)；样式自带 token 优先级更高。
 
+要 logo / 图标 / favicon / 品牌标记时走 [references/logo.md](references/logo.md)：至少 6 个跨范式的 SVG 变体放一页对比、八条不可谈判（1–2 个核心元素、留白 ≥40%、100×100 比例尺、单色克制、单一焦点……）、范式与含义对照、12 种 CSS 展示背景（原则改编自 op7418/logo-generator-skill，MIT，只吸收原则、不打包文件、不接生图 API；点名样式的 token 管颜色与字体）。
+
 ### 单独使用
 
 1. 打开对应 `styles/<name>.md`；

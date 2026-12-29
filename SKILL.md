@@ -1,6 +1,6 @@
 ---
 name: oh-my-html
-description: Build an HTML page in the user's own styles and review it before delivery. Use when the user asks for an HTML page, a visual explainer, a web page or a front-end piece; when they name one of their styles (ObsidianUI, liquid glass) or ask to mix styles; when they give a visual reference (URL, image, video, app, screenshot) and want a new style extracted and added to the library; or for any HTML quality check. Designs the page first with the Elephant-Goldfish Model (EGM, see egm/README.md), generates it with the bundled answer-me-with-html skill assisted by the bundled visual-explainer figure layer (visual-explainer takes over as the full generator only when the figure IS the page — a diagram, state machine, diff/plan review, or slide deck), applies one of the styles in styles/ (or a mix from styles/recipes/), and runs a deslop pass (section 4.1), a Goldfish review, a Pixelwise review, and an Impeccable check (section 4.2, external local skill, not bundled) by default on every HTML output before delivering. New styles enter through the bundled extract-taste front-end, which measures a reference into a taste canvas that is then converted into an independent styles/ file. Do not use for non-HTML work.
+description: Build an HTML page in the user's own styles and review it before delivery. Use when the user asks for an HTML page, a visual explainer, a web page or a front-end piece; when they name one of their styles (ObsidianUI, liquid glass) or ask to mix styles; when they give a visual reference (URL, image, video, app, screenshot) and want a new style extracted and added to the library; when they ask for a logo, icon, favicon, or brand mark (section 2.4, references/logo.md); or for any HTML quality check. Designs the page first with the Elephant-Goldfish Model (EGM, see egm/README.md), generates it with the bundled answer-me-with-html skill assisted by the bundled visual-explainer figure layer (visual-explainer takes over as the full generator only when the figure IS the page — a diagram, state machine, diff/plan review, or slide deck), applies one of the styles in styles/ (or a mix from styles/recipes/), and runs a deslop pass (section 4.1), a Goldfish review, a Pixelwise review, and an Impeccable check (section 4.2, external local skill, not bundled) by default on every HTML output before delivering. New styles enter through the bundled extract-taste front-end, which measures a reference into a taste canvas that is then converted into an independent styles/ file. Do not use for non-HTML work.
 ---
 
 # OhMyHtml: design, page generation, and review by default
@@ -76,6 +76,10 @@ A page that is primarily a diagram, architecture overview, state machine, diff r
 ### 2.3 Layout & spacing baseline (when the style is silent)
 
 `references/layout-spacing.md` distils the layout/spacing rules of six official design systems (Apple HIG, Material 3, Fluent 2, Carbon, Atlassian, Ant Design) into one OhMyHtml baseline: a spacing ladder (4/8/12/16/24/32/48/64/80, exceptions 2/20/40), page margins (16 under 600px, 24 above), a breakpoint skeleton (<600 single column / 600–839 transition / 840–1199 two-pane / 1200–1599 desktop / 1600+ capped), 12-column grid with 16/24 gutters, ≥44px hit targets, and proximity/whitespace grouping rules. Consult it when laying out a new page, when a spacing value is not obvious, or when choosing responsive breakpoints. Precedence on conflict: the user's words → the style's tokens (`styles/`) → this baseline → the generator's defaults. It is not a style and does not change the style count; the generator margin override above stays as-is.
+
+### 2.4 Logo / brand mark (when the ask is a mark, not a page)
+
+When the user asks for a logo, icon, favicon, or brand mark, follow `references/logo.md` (principles adapted from op7418/logo-generator-skill, MIT; paraphrased, no files bundled): gather name/industry/core concept/preferences, generate at least 6 distinct SVG variants across pattern families with a one-line rationale each, and present them on one interactive HTML comparison page — same size, same ground, plus favicon-scale and reversed rows — before iterating. The eight non-negotiables there (1–2 core elements, ≥40% negative space, proportions on a 100×100 viewBox scale, deliberate asymmetry, one-colour restraint, one focal point, visual mass, rounded cutouts) and its pre-presentation checklist are the quality bar. Export SVG as the source of truth plus PNG sizes; showcase backgrounds from the reference are CSS-only presentation, with no image-generation API wired in. If the user names a style (section 3), that style's tokens win for colour and type; the comparison/showcase page itself still goes through the section 4 review (deslop, Goldfish, Pixelwise, Impeccable) as fitting.
 
 ## 3. Pick a style
 
@@ -280,7 +284,8 @@ OhMyHtml/
 ├── review/
 │   └── README.md             # Pixelwise QA guide (default-on review)
 ├── references/
-│   └── layout-spacing.md     # six-system layout/spacing baseline (section 2.3; not a style)
+│   ├── layout-spacing.md     # six-system layout/spacing baseline (section 2.3; not a style)
+│   └── logo.md               # logo/brand-mark principles (section 2.4; not a style)
 ├── answer-me-with-html/      # primary generator: 文稿讲解页 (do not modify)
 │   ├── SKILL.md
 │   ├── licenses/
@@ -312,6 +317,7 @@ OhMyHtml/
 - EGM design and Goldfish review run by default on every new HTML page. A page is not delivered until the Goldfish round is settled and the Pixelwise audit is re-checked.
 - Impeccable (section 4.2) is an external local skill at `~/workspace/custom-skills/impeccable/`, called in place and never bundled or copied into this repo. The user's words, the named style's tokens, and project design rules outrank its suggestions; its `DESIGN.md`/`PRODUCT.md` never override `styles/`.
 - The deslop pass (section 4.1) is principles only — adapted and paraphrased, no bundled files. The user's words, the named style's tokens, and project design rules outrank it; visual-explainer's rules govern figures.
+- Logo work (section 2.4, `references/logo.md`) is likewise principles only — adapted and paraphrased, no bundled files, scripts, or API-key configuration; showcase backgrounds are CSS-only. The named style's tokens win for colour and type.
 - A Goldfish review must run in a fresh context. A same-context self-review is not a Goldfish review.
 - Fix against the brief and the style's own tokens. Never redesign to pass an audit.
 - Spacing comes from the ladder, never an arbitrary px: margin/padding/gap values are picked from `references/layout-spacing.md` (or the style's own spacing tokens, which win), same-group elements share the same spacing, and responsive narrowing steps down the ladder instead of inventing values.
