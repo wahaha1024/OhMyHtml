@@ -191,6 +191,7 @@ OhMyHtml/
 │   ├── layout-spacing.md     # 六大设计系统对照提炼的布局与间距基线
 │   ├── logo.md               # logo/品牌标记原则
 │   ├── interaction.md        # 交互行为规范（键盘/焦点/ARIA）
+│   ├── deslop.md             # 去 slop 清单（文案/界面/布局/行为）
 │   └── chinese-prose.md      # 中文文案去 AI 味（CC BY-NC）
 ├── review/
 │   └── README.md             # 四重审查指南 + 现有 UI 重设计审计（Norman/Krug 提问清单、before/after 交付格式）

@@ -191,6 +191,7 @@ OhMyHtml/
 │   ├── layout-spacing.md     # layout & spacing baseline from 6 official design systems
 │   ├── logo.md               # logo / brand-mark principles
 │   ├── interaction.md        # interaction behaviour spec (keyboard/focus/ARIA)
+│   ├── deslop.md             # deslop checklist (words/interface/layout/behaviour)
 │   └── chinese-prose.md      # Chinese prose AI-tone reference (CC BY-NC)
 ├── review/
 │   └── README.md             # quadruple-review guide + redesign audit for existing UIs (Norman/Krug questions, before/after format)
