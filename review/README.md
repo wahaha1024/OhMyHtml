@@ -137,6 +137,90 @@ Goldfish + polish loop judge taste.
   Telemetry/update-check can be disabled (e.g.
   `IMPECCABLE_NO_STALENESS_CHECK=1`); never enable telemetry for the user.
 
+## Redesign audit (existing UI/page, on request)
+
+The checks above guard pages OhMyHtml generates. When the user instead
+hands over an **existing** UI or page and asks to audit, redesign, or
+unslop it, run this mode. It reuses the existing baselines rather than
+restating them: spacing against `references/layout-spacing.md`,
+decoration against the deslop pass (SKILL.md 4.1) and the yellow
+lights above, interactive behaviour against
+`references/interaction.md`, Chinese copy against
+`references/chinese-prose.md`. What this mode adds is the usability
+audit below and a fixed deliverable format. (Adapted from a public
+UI-audit prompt pattern plus Don Norman's and Steve Krug's usability
+principles; paraphrased, principles only.)
+
+### 1. Inventory before opinions
+
+List what is actually there before proposing anything: components and
+their variants, colours in use, interactive states present/missing
+(hover, focus, active, disabled, loading, empty, error), hierarchy
+levels, and every arbitrary value (off-ladder spacing, one-off radius,
+ad-hoc font size/weight, near-duplicate greys). The arbitrary-values
+list is the audit's evidence base — most inconsistency findings cite it.
+
+### 2. Usability audit (Norman + Krug, as questions)
+
+Walk the screen as a first-time user and answer, per element:
+
+- **Affordance / signifiers:** does everything clickable look clickable
+  and everything non-clickable look inert? Does an input look like an
+  input before it is focused? Any control discoverable only by hover?
+- **Feedback:** does every action produce an immediate, visible
+  response? Is system status (loading, saved, selected, progress)
+  visible without asking? Can the user tell what just happened and
+  what state things are in now?
+- **Constraints:** are invalid actions prevented (disabled/hidden with
+  a reason) instead of erroring after the fact? Do destructive actions
+  have a forcing function (confirm, type-to-confirm, undo window)
+  proportional to their cost?
+- **Mapping:** do controls sit where their effect happens, in the same
+  order/direction as the thing they affect? Would the layout still make
+  sense with the labels covered?
+- **Conceptual model:** does the screen behave the way its appearance
+  promises, consistently with the rest of the product and with platform
+  conventions? Any element that means two things, or two elements that
+  mean one?
+- **Don't make me think (Krug):** is every choice self-evident at a
+  glance, with no pause-to-decode moment? Users scan, they do not read:
+  is the page scannable (clear visual hierarchy = importance, headings
+  that say something, clickables obvious)? Are needless words omitted?
+  Do conventions win over novelty unless novelty is the point? Is it
+  always clear what page/section this is and where the user is?
+
+A "no" is a finding; name the element and the question it failed.
+
+### 3. Findings grouped by four goals
+
+1. **Consistency** — alignment, borders, gaps, states, hierarchy
+   against the inventory; arbitrary values snapped to the ladder/tokens.
+2. **System strength** — concrete token upgrades: missing variants,
+   elevation, radius, shadow, interaction states; a refined type scale
+   (sizes, weights, line-heights); one cohesive icon style.
+3. **Usability** — the section-2 failures, ordered by how many users
+   they stop.
+4. **Editing / deletion** — redundant labels, weak hierarchy,
+   decorative noise. Delete aggressively: fewer, stronger elements.
+   Every deletion is listed explicitly, with what it was costing.
+
+### 4. Deliverable format
+
+- **Before/after rationale** for each major change: what it was, what
+  it became, which goal/finding it answers. Minor snaps to the ladder
+  can be batched into one line.
+- **Updated specs:** the spacing, typography, icon, and token deltas as
+  values someone can apply, not adjectives.
+- **Deletion list** and **kept list**: what was removed, and what was
+  intentionally kept despite looking like a candidate (and why).
+- The redesign itself, reviewed by the normal four checks before
+  delivery. The bar: it should feel inevitable rather than designed —
+  if a change needs a paragraph to justify, it probably is not one.
+
+Precedence as elsewhere: the user's words → named style tokens /
+project design rules → this audit. A deliberate brand choice flagged
+by the audit is reported, not silently normalised.
+
 ## Fix order
 
 1. **Must-fix first:** failing text contrast, controls with no accessible name, focusable controls with no visible focus, content clipped or unreachable at 320px or 200% zoom, meaning by colour alone.

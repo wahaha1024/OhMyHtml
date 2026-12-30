@@ -118,6 +118,10 @@ cd ~/.claude/skills/oh-my-html && git pull   # clone 安装
 
 要 logo / 图标 / favicon / 品牌标记时走 [references/logo.md](references/logo.md)：至少 6 个跨范式的 SVG 变体放一页对比、八条不可谈判（1–2 个核心元素、留白 ≥40%、100×100 比例尺、单色克制、单一焦点……）、范式与含义对照、12 种 CSS 展示背景（原则改编自 op7418/logo-generator-skill，MIT，只吸收原则、不打包文件、不接生图 API；点名样式的 token 管颜色与字体）。
 
+页面带交互组件（tab、菜单、弹窗、对话框、评分、步进器、拖拽排序……）时遵循 [references/interaction.md](references/interaction.md)：组件由行为零件拼装（焦点、键盘、选择、浮层、关闭、ARIA），单文件原生 JS/CSS 实现——复合控件一个 Tab 停靠点+方向键漫游、模态焦点陷阱与回焦、Esc 只关最上层、选择模型逐控件声明、拖拽必有键盘替代、异步反馈走 live region（原则改编自 Vercel Labs UI SDK，Apache-2.0，只吸收原则、不装包；外观仍归样式 token）。
+
+页面里的中文长文遵循 [references/chinese-prose.md](references/chinese-prose.md) 去 AI 味：只处理语料实测显著的信号（「不是A而是B」对举、同义词轮换、结构切太碎、结论提示冒号、衔接过度顺滑……），已否决的（黑名单词、首先/其次、「这意味着」）永不据此删改；最小改动、信息守恒、不制造参差（原则改编自 larashero3-dotcom/lieflat-less-ai-tone，**CC BY-NC 4.0 非商业**，只吸收原则、不打包文件；商用前移除）。
+
 ### 单独使用
 
 1. 打开对应 `styles/<name>.md`；
@@ -184,9 +188,12 @@ OhMyHtml/
 │   ├── README.md             # EGM：默认开启的设计 + 金鱼评审
 │   └── page_brief_template.md
 ├── references/
-│   └── layout-spacing.md     # 六大设计系统对照提炼的布局与间距基线
+│   ├── layout-spacing.md     # 六大设计系统对照提炼的布局与间距基线
+│   ├── logo.md               # logo/品牌标记原则
+│   ├── interaction.md        # 交互行为规范（键盘/焦点/ARIA）
+│   └── chinese-prose.md      # 中文文案去 AI 味（CC BY-NC）
 ├── review/
-│   └── README.md             # 四重审查指南（打磨环 / 金鱼 / Pixelwise / Impeccable / 黄灯）
+│   └── README.md             # 四重审查指南 + 现有 UI 重设计审计（Norman/Krug 提问清单、before/after 交付格式）
 ├── styles/
 │   ├── *.md                  # 13 种独立自包含样式（持续新增）
 │   ├── assets/

@@ -118,6 +118,10 @@ This repository is **continuously updated with new, battle-tested UI styles**. E
 
 Logo / icon / favicon / brand-mark requests follow [references/logo.md](references/logo.md): at least 6 SVG variants across pattern families on one comparison page, eight non-negotiables (1–2 core elements, ≥40% negative space, proportions on a 100×100 scale, one-colour restraint, one focal point…), a pattern-to-meaning table, and 12 CSS showcase backgrounds (principles adapted from op7418/logo-generator-skill, MIT, principles only — no bundled files, no image-generation API; a named style's tokens govern colour and type).
 
+Pages with interactive components (tabs, menus, popups, dialogs, ratings, steppers, drag-reorder…) follow [references/interaction.md](references/interaction.md): components are composed from behaviour pieces (focus, keyboard, selection, popup, dismissal, ARIA) in vanilla JS/CSS in the single file — one Tab stop per composite with arrow-key roving focus, modal focus trap and return, Esc closes the topmost layer only, selection model stated per widget, keyboard alternative for every drag, live regions for async feedback (principles adapted from Vercel Labs UI SDK, Apache-2.0, principles only — no packages installed; appearance still belongs to style tokens).
+
+Chinese long-form prose on the page follows [references/chinese-prose.md](references/chinese-prose.md) for AI-tone removal: edit only corpus-significant signals (antithesis framing, synonym rotation, over-fragmented sections, conclusion-announcing colons, over-smooth transitions…), never the rejected list (blacklist words, 首先/其次 connectors, 这意味着 restatement); minimal change, information conservation, no manufactured rhythm (principles adapted from larashero3-dotcom/lieflat-less-ai-tone, **CC BY-NC 4.0, noncommercial**, principles only — no bundled files; remove before any commercial use).
+
 ### Use a single style on its own
 
 1. Open the style's file under `styles/`;
@@ -184,9 +188,12 @@ OhMyHtml/
 │   ├── README.md             # EGM: default-on design + goldfish review
 │   └── page_brief_template.md
 ├── references/
-│   └── layout-spacing.md     # layout & spacing baseline from 6 official design systems
+│   ├── layout-spacing.md     # layout & spacing baseline from 6 official design systems
+│   ├── logo.md               # logo / brand-mark principles
+│   ├── interaction.md        # interaction behaviour spec (keyboard/focus/ARIA)
+│   └── chinese-prose.md      # Chinese prose AI-tone reference (CC BY-NC)
 ├── review/
-│   └── README.md             # quadruple-review guide (polish / goldfish / Pixelwise / Impeccable / yellow lights)
+│   └── README.md             # quadruple-review guide + redesign audit for existing UIs (Norman/Krug questions, before/after format)
 ├── styles/
 │   ├── *.md                  # 13 independent self-contained styles (and growing)
 │   ├── assets/

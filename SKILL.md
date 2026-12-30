@@ -1,6 +1,6 @@
 ---
 name: oh-my-html
-description: Build an HTML page in the user's own styles and review it before delivery. Use when the user asks for an HTML page, a visual explainer, a web page or a front-end piece; when they name one of their styles (ObsidianUI, liquid glass) or ask to mix styles; when they give a visual reference (URL, image, video, app, screenshot) and want a new style extracted and added to the library; when they ask for a logo, icon, favicon, or brand mark (section 2.4, references/logo.md); or for any HTML quality check. Designs the page first with the Elephant-Goldfish Model (EGM, see egm/README.md), generates it with the bundled answer-me-with-html skill assisted by the bundled visual-explainer figure layer (visual-explainer takes over as the full generator only when the figure IS the page — a diagram, state machine, diff/plan review, or slide deck), applies one of the styles in styles/ (or a mix from styles/recipes/), and runs a deslop pass (section 4.1), a Goldfish review, a Pixelwise review, and an Impeccable check (section 4.2, external local skill, not bundled) by default on every HTML output before delivering. New styles enter through the bundled extract-taste front-end, which measures a reference into a taste canvas that is then converted into an independent styles/ file. Do not use for non-HTML work.
+description: Build an HTML page in the user's own styles and review it before delivery. Use when the user asks for an HTML page, a visual explainer, a web page or a front-end piece; when they name one of their styles (ObsidianUI, liquid glass) or ask to mix styles; when they give a visual reference (URL, image, video, app, screenshot) and want a new style extracted and added to the library; when they ask for a logo, icon, favicon, or brand mark (section 2.4, references/logo.md); or for any HTML quality check, or to audit/redesign/unslop an existing UI or page (section 4.3, review/README.md redesign audit). Designs the page first with the Elephant-Goldfish Model (EGM, see egm/README.md), generates it with the bundled answer-me-with-html skill assisted by the bundled visual-explainer figure layer (visual-explainer takes over as the full generator only when the figure IS the page — a diagram, state machine, diff/plan review, or slide deck), applies one of the styles in styles/ (or a mix from styles/recipes/), and runs a deslop pass (section 4.1), a Goldfish review, a Pixelwise review, and an Impeccable check (section 4.2, external local skill, not bundled) by default on every HTML output before delivering. New styles enter through the bundled extract-taste front-end, which measures a reference into a taste canvas that is then converted into an independent styles/ file. Do not use for non-HTML work.
 ---
 
 # OhMyHtml: design, page generation, and review by default
@@ -80,6 +80,10 @@ A page that is primarily a diagram, architecture overview, state machine, diff r
 ### 2.4 Logo / brand mark (when the ask is a mark, not a page)
 
 When the user asks for a logo, icon, favicon, or brand mark, follow `references/logo.md` (principles adapted from op7418/logo-generator-skill, MIT; paraphrased, no files bundled): gather name/industry/core concept/preferences, generate at least 6 distinct SVG variants across pattern families with a one-line rationale each, and present them on one interactive HTML comparison page — same size, same ground, plus favicon-scale and reversed rows — before iterating. The eight non-negotiables there (1–2 core elements, ≥40% negative space, proportions on a 100×100 viewBox scale, deliberate asymmetry, one-colour restraint, one focal point, visual mass, rounded cutouts) and its pre-presentation checklist are the quality bar. Export SVG as the source of truth plus PNG sizes; showcase backgrounds from the reference are CSS-only presentation, with no image-generation API wired in. If the user names a style (section 3), that style's tokens win for colour and type; the comparison/showcase page itself still goes through the section 4 review (deslop, Goldfish, Pixelwise, Impeccable) as fitting.
+
+### 2.5 Interaction behaviour (when the page has interactive components)
+
+`references/interaction.md` is the behaviour spec for anything interactive on the page — tabs, menus, popups, dialogs, listboxes, ratings, steppers, drag/reorder, toasts (principles adapted from Vercel Labs UI SDK, Apache-2.0; paraphrased, no packages bundled). Compose each component from behaviour pieces (focus, keyboard, selection, popup, dismissal, ARIA) and implement them in vanilla JS/CSS in the single file: one Tab stop per composite widget with arrow-key roving focus, focus trap + return for modals, Esc closes the topmost layer only, selection model (single/multi, follows-focus vs explicit) stated per widget, keyboard alternative for every drag, live regions for async feedback, reduced-motion and ≥44px targets honoured. Appearance still comes from the named style's tokens; this reference governs behaviour only. The section 4 review checks interactive pages against its testing checklist (keyboard-only walkthrough, focus visible and restored, names/roles/states, 200% zoom).
 
 ## 3. Pick a style
 
@@ -162,7 +166,16 @@ checklist; inside figures, visual-explainer's figure rules
 prescribes is a style choice, not a violation — note it and move on.
 (Principles adapted from
 [gwevans/skills deslop-ui](https://github.com/gwevans/skills),
-MIT; paraphrased here, no files bundled.)
+MIT; paraphrased here, no files bundled.) Chinese long-form prose on
+the page additionally follows `references/chinese-prose.md`
+(corpus-measured AI-tone signals — antithesis framing, synonym
+rotation, over-fragmented sections, conclusion-announcing colons,
+over-smooth transitions — plus a rejected list never to edit on and
+minimal-change/information-conservation rewrite discipline;
+principles adapted from larashero3-dotcom/lieflat-less-ai-tone,
+**CC BY-NC 4.0, noncommercial** — remove that reference if this repo
+ever commercializes). It applies to Chinese prose, not code, UI
+labels, or short strings.
 
 - **Words earn their place.** Cut copy the reader does not need in
   order to act; move secondary explanation into a tooltip instead
@@ -247,6 +260,24 @@ telemetry / update-check behaviour can be disabled (e.g.
 `IMPECCABLE_NO_STALENESS_CHECK=1` silences the boot staleness check);
 do not enable telemetry on the user's behalf.
 
+### 4.3 Redesign audit (existing UI/page, on request)
+
+When the user hands over an existing UI or page to audit, redesign, or
+unslop, follow the redesign-audit mode in `review/README.md`:
+inventory first (components, colours, states, hierarchy, arbitrary
+values), a Norman/Krug usability audit as checkable questions
+(affordance, feedback, constraints, mapping, conceptual model,
+don't-make-me-think scannability), findings grouped by consistency /
+system strength / usability / editing-deletion, and a fixed
+deliverable — before/after rationale per major change, updated
+spacing/type/icon/token specs as values, an explicit deletion list
+and kept list. It cross-references the spacing baseline, deslop,
+interaction, and Chinese-prose references instead of restating them;
+delete aggressively, fewer stronger elements, result should feel
+inevitable. The redesigned page still passes the normal four checks
+before delivery. (Principles adapted from a public UI-audit prompt
+pattern plus Norman/Krug; paraphrased, principles only.)
+
 - **Audit:** run the Pixelwise CLI on the finished page: `npx pixelwise <file|url>`. Use `--no-ai` (fully local, deterministic rules only), `--lang zh` (Chinese report), and `--design-system` when checking the page against the tokens of the style(s) it uses (see `review/README.md` for the token setup). The CLI needs Node 22+ and a Chromium; if the browser ever needs re-downloading, use the China mirror (`PIXELWISE_DOWNLOAD_MIRROR=1`).
 - **Fix:** work through the findings in severity order (must-fix first), using Pixelwise's measured values and copyable fixes. Fix values against the page's own style tokens — never invent new tokens, and never redesign the page to satisfy the audit. A finding that is a deliberate design choice is left alone and noted as such.
 - **Re-check:** after fixing, run the same audit again and confirm the must-fix findings are gone and no new ones appeared. Only then deliver the page.
@@ -282,10 +313,12 @@ OhMyHtml/
 │   └── recipes/
 │       └── obsidian-plus-glass.md  # optional: Obsidian page + glass floats
 ├── review/
-│   └── README.md             # Pixelwise QA guide (default-on review)
+│   └── README.md             # Pixelwise QA guide + redesign audit mode (section 4.3)
 ├── references/
 │   ├── layout-spacing.md     # six-system layout/spacing baseline (section 2.3; not a style)
-│   └── logo.md               # logo/brand-mark principles (section 2.4; not a style)
+│   ├── logo.md               # logo/brand-mark principles (section 2.4; not a style)
+│   ├── interaction.md        # interactive behaviour spec (section 2.5; not a style)
+│   └── chinese-prose.md      # Chinese prose AI-tone reference (section 4.1; CC BY-NC, not a style)
 ├── answer-me-with-html/      # primary generator: 文稿讲解页 (do not modify)
 │   ├── SKILL.md
 │   ├── licenses/
@@ -316,8 +349,10 @@ OhMyHtml/
 - The bundled `extract-taste/` is likewise copied verbatim (MIT, with its `LICENSE`); do not modify its contents. It is the style-intake front-end only (section 3.1): reference → measured taste canvas → new independent `styles/` file. It never generates pages and never replaces `styles/`.
 - EGM design and Goldfish review run by default on every new HTML page. A page is not delivered until the Goldfish round is settled and the Pixelwise audit is re-checked.
 - Impeccable (section 4.2) is an external local skill at `~/workspace/custom-skills/impeccable/`, called in place and never bundled or copied into this repo. The user's words, the named style's tokens, and project design rules outrank its suggestions; its `DESIGN.md`/`PRODUCT.md` never override `styles/`.
-- The deslop pass (section 4.1) is principles only — adapted and paraphrased, no bundled files. The user's words, the named style's tokens, and project design rules outrank it; visual-explainer's rules govern figures.
+- The deslop pass (section 4.1) is principles only — adapted and paraphrased, no bundled files. The user's words, the named style's tokens, and project design rules outrank it; visual-explainer's rules govern figures. Chinese long-form prose additionally follows `references/chinese-prose.md` (CC BY-NC 4.0, noncommercial — remove if commercializing): edit only corpus-significant AI-tone signals, never the rejected list, minimal change with information conservation.
 - Logo work (section 2.4, `references/logo.md`) is likewise principles only — adapted and paraphrased, no bundled files, scripts, or API-key configuration; showcase backgrounds are CSS-only. The named style's tokens win for colour and type.
+- Interactive components (section 2.5, `references/interaction.md`) follow the behaviour spec — roving focus, focus trap/return, Esc discipline, stated selection model, keyboard alternatives, live regions — implemented in vanilla JS/CSS in the single file; no framework or package dependency. The named style's tokens govern appearance.
+- Auditing/redesigning an existing UI (section 4.3) follows the redesign-audit mode in `review/README.md` — inventory first, Norman/Krug questions, four-goal findings, before/after rationale, explicit deletion/kept lists; principles only, paraphrased. Deliberate brand choices are reported, not silently normalised.
 - A Goldfish review must run in a fresh context. A same-context self-review is not a Goldfish review.
 - Fix against the brief and the style's own tokens. Never redesign to pass an audit.
 - Spacing comes from the ladder, never an arbitrary px: margin/padding/gap values are picked from `references/layout-spacing.md` (or the style's own spacing tokens, which win), same-group elements share the same spacing, and responsive narrowing steps down the ladder instead of inventing values.
