@@ -7,23 +7,23 @@
 **在你的 Agent 里说一句话，拿回一页能直接交付的 HTML 讲解页。**
 
 [![GitHub stars](https://img.shields.io/github/stars/wahaha1024/OhMyHtml?style=flat-square)](https://github.com/wahaha1024/OhMyHtml/stargazers)
-[![Styles](https://img.shields.io/badge/styles-13%20%26%20growing-111111?style=flat-square)](#13-种样式)
+[![Styles](https://img.shields.io/badge/styles-17%20%26%20growing-111111?style=flat-square)](#17-种样式)
 [![Skills CLI](https://img.shields.io/badge/install-npx%20skills%20add-2563EB?style=flat-square)](#安装)
 [![Agents](https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-0F172A?style=flat-square)](#安装)
 
 🌐 **中文** · [English README →](README.en.md)
 
-[看效果](#13-种样式) · [对比](#为什么用-ohmyhtml) · [安装](#安装) · [示例话术](#这样使唤它) · [工作方式](#工作方式) · [持续集成](#持续集成与新增样式) · [边界](#边界)
+[看效果](#17-种样式) · [对比](#为什么用-ohmyhtml) · [安装](#安装) · [示例话术](#这样使唤它) · [工作方式](#工作方式) · [持续集成](#持续集成与新增样式) · [边界](#边界)
 
 </div>
 
 ---
 
-![13 种样式总览](styles/assets/specimens/specimens-sheet.png)
+![17 种样式总览](styles/assets/specimens/specimens-sheet.png)
 
-▲ 同一个示例页（导航 / 标题 / 正文 / 数字卡 / 按钮）套 13 种样式各自的 token 渲染。选风格先看图，再读样式文件——只读名字，做出来的是平均印象。
+▲ 同一个示例页（导航 / 标题 / 正文 / 数字卡 / 按钮）套 17 种样式各自的 token 渲染。选风格先看图，再读样式文件——只读名字，做出来的是平均印象。
 
-> 🆕 **最近更新**：新增六大官方设计系统对照的 [布局与间距基线](references/layout-spacing.md)（Apple HIG / Material 3 / Fluent 2 / Carbon / Atlassian / Ant Design）；流程加入作者打磨环与 deslop 清理、Impeccable 确定性 slop 门禁；`styles/apple.md` 补充 Apple HIG 原则；13 种样式全部配齐标准样张和总览图。
+> 🆕 **最近更新**：新增四种色卡风格 Glass / Grain / Dither / Halftone（暖金弧光、纸纹锈弧、抖动点阵、半调网点）；此前新增六大官方设计系统对照的 [布局与间距基线](references/layout-spacing.md)（Apple HIG / Material 3 / Fluent 2 / Carbon / Atlassian / Ant Design）；流程加入作者打磨环与 deslop 清理、Impeccable 确定性 slop 门禁；`styles/apple.md` 补充 Apple HIG 原则；17 种样式全部配齐标准样张和总览图。
 
 ## 为什么用 OhMyHtml
 
@@ -32,7 +32,7 @@
 | 维度 | 普通 AI 直出 HTML | OhMyHtml |
 |---|---|---|
 | 设计过程 | 直接写代码，边想边堆布局 | **EGM 默认开启**：先写一页短 brief（读者、要点出处、结构、form 五问、事实核查） |
-| 视觉风格 | 每次都是随机渐变与默认卡片 | **13 种独立命名风格**（持续扩充），自带亮/暗 token、组件与 starter |
+| 视觉风格 | 每次都是随机渐变与默认卡片 | **17 种独立命名风格**（持续扩充），自带亮/暗 token、组件与 starter |
 | 布局间距 | 随手写任意 `px` | 六大官方设计系统提炼的 [布局与间距基线](references/layout-spacing.md)（样式 token 优先） |
 | 图表表达 | 纯文字或静态方框图 | 内置 `visual-explainer` 图层：一图一结论、首屏即答案、箭头带动词 |
 | 质量把关 | 写完就交，靠人肉返工 | **四重审查默认开启**：打磨环（含 deslop）→ 金鱼冷读 → Pixelwise 量测 → Impeccable 检测 |
@@ -89,14 +89,14 @@ cd ~/.claude/skills/oh-my-html && git pull   # clone 安装
 |---|---|---|
 | 文稿讲解页 | 单页 HTML，首屏即答案，图表带结论句 | 讲清一个概念、方案、复盘；10–20 min |
 | 图即页面 | 机制图 / 状态机 / diff 评审 / 幻灯片整页生成 | 架构说明、流程、评审材料；10–20 min |
-| 13 种命名风格 | 独立自包含样式文件（token + 组件 + starter） | 跨项目保真复用；看图选型 1 min |
+| 17 种命名风格 | 独立自包含样式文件（token + 组件 + starter） | 跨项目保真复用；看图选型 1 min |
 | 风格混搭 | base 风格管页面 + accent 风格管浮层 | 如 ObsidianUI 页面 + Liquid Glass 浮层 |
 | 提取新样式 | 参考图 / 链接 → 量测 → 新独立样式入驻 | 把喜欢的 UI 设计持续沉淀进库；15–30 min |
 | 四重审查 | 打磨环（含 deslop）+ 金鱼冷读 + Pixelwise + Impeccable | 每页默认开启，交付前必过；3–5 min |
 
-## 13 种样式
+## 17 种样式
 
-仓库会**持续集成新的高质量 UI 设计风格**。目前内置 13 种独立样式，每种样式都是一个自包含文件，自带亮/暗 token、具体组件 CSS 和 starter 模板，不依赖其他样式。
+仓库会**持续集成新的高质量 UI 设计风格**。目前内置 17 种独立样式，每种样式都是一个自包含文件，自带亮/暗 token、具体组件 CSS 和 starter 模板，不依赖其他样式。
 
 | 样式 | 样张与文件 | 温度 | 典型媒介 | 纯 HTML 还原度 | 一句话特点 |
 |---|---|---|---|---|---|
@@ -113,6 +113,10 @@ cd ~/.claude/skills/oh-my-html && git pull   # clone 安装
 | Arc | [图](styles/assets/specimens/arc.png) · [文件](styles/arc.md) | 中性 | 个人工具、应用壳 | ≈90% | 雾紫 / 粉蓝渐变外框，悬浮纯白主视窗，`#4C5BFF` |
 | Swiss & Braun | [图](styles/assets/specimens/swiss-braun.png) · [文件](styles/swiss-braun.md) | 中性 | 信息图、严格网格页 | ≈95% | 档案米白 `#F4F3EE`，1px 墨黑直线网格，信号红 |
 | One-Bit Pixel | [图](styles/assets/specimens/one-bit-pixel.png) · [文件](styles/one-bit-pixel.md) | 大胆 | 个人主页、索引、时间线 | ≈90% | 1-bit 黑白像素：零圆角，抖动替代灰，反色交互 |
+| Glass | [图](styles/assets/specimens/glass.png) · [文件](styles/glass.md) | 安静 | 产品 hero、发布页 | ≈90% | 近黑暖底，一道暖金弧光是唯一亮部，奶油金 + 鼠尾草冷侧 |
+| Grain | [图](styles/assets/specimens/grain.png) · [文件](styles/grain.md) | 中性 | 编辑式讲解、品牌页 | ≈90% | 米纸纸纹底，锈红—橄榄—深蓝弧带，衬线标题 |
+| Dither | [图](styles/assets/specimens/dither.png) · [文件](styles/dither.md) | 大胆 | 海报式讲解、发布页 | ≈90% | 奶油纸底，三色圆点抖动弧，海报式粗排 |
+| Halftone | [图](styles/assets/specimens/halftone.png) · [文件](styles/halftone.md) | 中性 | 品牌页、展览页 | ≈90% | 暖灰底，深绿—赭石半调网点弧，奶油卡片 |
 
 > 样式没规定到的布局与间距（阶梯、栅格、断点、触控目标）统一遵循 [references/layout-spacing.md](references/layout-spacing.md)；样式自带 token 优先级更高。
 
@@ -191,12 +195,13 @@ OhMyHtml/
 │   ├── layout-spacing.md     # 六大设计系统对照提炼的布局与间距基线
 │   ├── logo.md               # logo/品牌标记原则
 │   ├── interaction.md        # 交互行为规范（键盘/焦点/ARIA）
+│   ├── color.md              # 配色推导原则（Lab/OKLCH 插值、色阶、对比度）
 │   ├── deslop.md             # 去 slop 清单（文案/界面/布局/行为）
 │   └── chinese-prose.md      # 中文文案去 AI 味（CC BY-NC）
 ├── review/
 │   └── README.md             # 四重审查指南 + 现有 UI 重设计审计（Norman/Krug 提问清单、before/after 交付格式）
 ├── styles/
-│   ├── *.md                  # 13 种独立自包含样式（持续新增）
+│   ├── *.md                  # 17 种独立自包含样式（持续新增）
 │   ├── assets/
 │   │   ├── specimens/        # 每种样式的标准样张 + 总览图
 │   │   ├── 10-styles/        # 参考图 01–10

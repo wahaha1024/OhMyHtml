@@ -135,11 +135,48 @@ widget to the keyboard, not N stops:
   skeleton/placeholder content is hidden from assistive tech
   (`aria-hidden`) until real content lands.
 
-## Motion and touch
+## Motion
 
-- Honour `prefers-reduced-motion`: remove or shorten transitions,
-  no parallax/autoplay movement; state changes still read clearly
-  without animation.
+Motion principles paraphrased from Emil Kowalski's skills
+(emilkowalski/skills); principles only, no files bundled.
+
+- **Frequency gate first:** actions seen 100+ times a day get no
+  animation, and anything invoked from the keyboard gets none either
+  — repeated motion reads as lag. Reserve animation for occasional,
+  spatial, or state-clarifying moments.
+- **Easing by direction:** entering/exiting elements ease out (fast
+  start, gentle settle); elements moving within the screen ease
+  in-out. Never ease-in for UI — a slow start feels unresponsive.
+  Prefer a custom curve over stock keywords, e.g.
+  `cubic-bezier(0.23, 1, 0.32, 1)` for entrances.
+- **Duration bands:** press feedback 100–160ms; ordinary UI
+  transitions under 300ms; exits run faster than entrances (leaving
+  needs less ceremony than arriving).
+- **Press and enter scale:** a pressed control scales to about 0.97;
+  entering elements start around scale 0.9–0.95 with opacity, never
+  from scale 0 (nothing in the real world grows from a point).
+- **Origin tells the story:** a popover/menu grows from its trigger
+  (`transform-origin` at the trigger edge); a modal is the exception
+  and stays centred, since it belongs to the screen, not a control.
+- **Tooltip chains:** the first tooltip waits its delay; once one is
+  open, moving to a neighbouring trigger shows the next instantly —
+  the user has already paid the waiting cost.
+- **Springs for gestures:** drags and other interruptible,
+  velocity-carrying gestures use spring physics so a flick keeps its
+  momentum and can be grabbed mid-flight; keep bounce subtle
+  (about 0.1–0.3) or none. Timed tweens suit discrete state changes.
+- **Cheap properties only:** animate `transform` and `opacity`;
+  layout properties (width/height/top/left) jank and reflow.
+- **Reduced motion means gentler, not none:** honour
+  `prefers-reduced-motion` by dropping travel/parallax/autoplay and
+  shortening or fading instead — state changes must still read
+  clearly, just without the journey.
+- **Hover gating:** hover effects apply only where hover is real
+  (`@media (hover: hover) and (pointer: fine)`); touch must not get
+  stuck hover states, and nothing essential is hover-only (below).
+
+## Touch
+
 - Hit targets ≥44px with ≥8px between adjacent targets (baseline:
   `references/layout-spacing.md`); visual size may be smaller, the
   hit area may not.
@@ -163,9 +200,10 @@ widget to the keyboard, not N stops:
 
 ## Testing checklist (before delivery)
 
-- **Keyboard-only walkthrough:** every action reachable and operable
-  with Tab/arrows/Enter/Space/Esc alone; no keyboard trap outside a
-  modal.
+- **Keyboard-only walkthrough loop:** mouse down, full Tab walk from
+  the top (Tab/arrows/Enter/Space/Esc alone, no trap outside a
+  modal), fix every dead end or invisible focus, then re-walk from
+  the top — a fix is not verified until the second walk passes.
 - **Focus visible at every step**, in visual order, and restored
   sensibly after dialogs, popups, and deletions.
 - **Esc behaviour:** closes the topmost layer only; cancels drags;
@@ -174,5 +212,27 @@ widget to the keyboard, not N stops:
   expanded/selected/checked/invalid states match what is on screen.
 - **Zoom 200%** and narrow viewport: popups still on-screen, targets
   still ≥44px, nothing essential hover-only.
-- Reduced-motion and touch passes: function intact with animation
-  off and with no hover at all.
+- Reduced-motion and touch passes: function intact with motion
+  gentled (no travel/parallax) and with no hover at all; frequent
+  and keyboard-invoked actions carry no animation to begin with.
+
+
+## Native platform first, Baseline-checked
+
+(Principles adapted from GoogleChrome/modern-web-guidance; paraphrased.)
+
+- **Prefer native platform features over JS reimplementation:**
+  `<dialog>` for modals, `popover` for non-modal popups, `:has()`
+  for parent-state styling, scroll-driven animations for scroll
+  effects — each with its support check below, never assumed.
+- **Before using a newer CSS/browser feature, check Baseline /
+  browser support** for the page's audience; if not Baseline
+  widely available, ship a fallback that keeps function (not
+  just looks) or gate with `@supports` / feature detection.
+  A feature that silently does nothing in one browser is a bug,
+  not a progressive enhancement, when content depends on it.
+- **Component-level responsiveness uses container queries**, not
+  viewport breakpoints: a card/sidebar/panel responds to the
+  space it actually gets, so it survives being placed in a
+  narrow column on a wide screen. Viewport media queries stay
+  for page-level layout (columns, margins, navigation mode).

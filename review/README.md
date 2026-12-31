@@ -259,16 +259,46 @@ project design rules → this audit. A deliberate brand choice flagged
 by the audit is reported, not silently normalised.
 
 **Improvement path (optional, when asked to improve, not just
-audit).** Before proposing changes, plan the token system on paper:
-palette, type roles, layout wireframe, one signature element, motion.
+audit).** Align to the style library first: pick (or confirm) the
+named style in `styles/` and align the page to its tokens — do not
+re-plan a fresh token system that bypasses the library. Only where
+no existing style fits, plan the token system on paper: palette,
+type roles, layout wireframe, one signature element, motion.
 Critique the plan against generic defaults first — if it would fit any
 product unchanged, sharpen it until it could only be this one. Then
-sequence the fixes: accessibility first, structure second, polish
-last; never polish a page whose structure is still moving.
+sequence the fixes by defect order: accessibility first, structure
+second, polish last; never polish a page whose structure is still
+moving.
+
+## Evidence habit + finish gate
+
+Principles paraphrased from Dionisselami/thinkui; principles only —
+its paid MCP is **not adopted** (no account, key, or dependency).
+
+- **Pattern evidence before invention:** when a design decision
+  needs pattern evidence (how do real products handle this flow,
+  empty state, pricing table…), look at real product screens/flows
+  first — web search, screenshots, the product itself — before
+  inventing from memory. Take the reasoning (why that hierarchy,
+  that order, that default), not the pixels; check the licence
+  before reusing any asset, copy, or imagery found that way.
+- **Finish gate, before delivery (scoped):** for **interactive
+  modules**, all four states exist and were looked at — empty,
+  loading, error, success — not just the happy path; static
+  explainer/chart pages are exempt from the state check (never add
+  fake skeletons or invented loading states to satisfy it).
+  Content is real (actual names, numbers, copy), never lorem
+  or placeholder filler standing in for a decision. The page has
+  **one winning element** — the single thing a cold reader
+  remembers — with everything else supporting it rather than
+  competing; multi-metric dashboards are exempt (several metrics
+  legitimately share top billing — judge hierarchy within each).
+  A page that fails the gate within its scope is not finished,
+  however clean its measurements.
 
 ## Fix order
 
-1. **Must-fix first:** failing text contrast, controls with no accessible name, focusable controls with no visible focus, content clipped or unreachable at 320px or 200% zoom, meaning by colour alone.
+1. **Must-fix first:** failing text contrast (on glass/translucent surfaces, test at the brightest background area behind the text, not the average), controls with no accessible name, focusable controls with no visible focus, content clipped or unreachable at 320px or 200% zoom, meaning by colour alone.
 2. **Then:** layout drift (alignment, spacing, radius off the style's scale), type-scale issues, missing states.
 3. **Then:** polish notes.
 

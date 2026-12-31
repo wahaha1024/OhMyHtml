@@ -7,23 +7,23 @@
 **Say one sentence to your agent, get back a one-page HTML explainer you can ship as-is.**
 
 [![GitHub stars](https://img.shields.io/github/stars/wahaha1024/OhMyHtml?style=flat-square)](https://github.com/wahaha1024/OhMyHtml/stargazers)
-[![Styles](https://img.shields.io/badge/styles-13%20%26%20growing-111111?style=flat-square)](#13-styles)
+[![Styles](https://img.shields.io/badge/styles-17%20%26%20growing-111111?style=flat-square)](#17-styles)
 [![Skills CLI](https://img.shields.io/badge/install-npx%20skills%20add-2563EB?style=flat-square)](#install)
 [![Agents](https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-0F172A?style=flat-square)](#install)
 
 [中文 README →](README.md) · 🌐 **English**
 
-[Styles](#13-styles) · [Why OhMyHtml](#why-ohmyhtml) · [Install](#install) · [Prompts](#say-this) · [How it works](#how-it-works) · [Add a style](#ongoing-curation--adding-a-style) · [Limitations](#limitations)
+[Styles](#17-styles) · [Why OhMyHtml](#why-ohmyhtml) · [Install](#install) · [Prompts](#say-this) · [How it works](#how-it-works) · [Add a style](#ongoing-curation--adding-a-style) · [Limitations](#limitations)
 
 </div>
 
 ---
 
-![13 styles at a glance](styles/assets/specimens/specimens-sheet.png)
+![17 styles at a glance](styles/assets/specimens/specimens-sheet.png)
 
 ▲ The same sample page (nav / headline / body / stat cards / button) rendered in each style's own tokens. Pick a style by looking at the picture first, then read the style file — names alone produce the average impression.
 
-> 🆕 **Latest**: added a six-system [layout & spacing baseline](references/layout-spacing.md) (Apple HIG / Material 3 / Fluent 2 / Carbon / Atlassian / Ant Design); added an author polish loop with a deslop pass and an Impeccable deterministic slop gate; enriched `styles/apple.md` with Apple HIG principles; all 13 styles ship with standard specimens and one overview sheet.
+> 🆕 **Latest**: added four palette styles — Glass / Grain / Dither / Halftone (warm-gold arc, paper-grain rust arc, dither dots, halftone screen); previously added a six-system [layout & spacing baseline](references/layout-spacing.md) (Apple HIG / Material 3 / Fluent 2 / Carbon / Atlassian / Ant Design); added an author polish loop with a deslop pass and an Impeccable deterministic slop gate; enriched `styles/apple.md` with Apple HIG principles; all 17 styles ship with standard specimens and one overview sheet.
 
 ## Why OhMyHtml
 
@@ -32,7 +32,7 @@ Generic AI-generated pages all look alike: purple gradients, three cards, fake `
 | Dimension | Raw AI HTML output | OhMyHtml |
 |---|---|---|
 | Design step | Jumps straight into markup | **EGM on by default**: writes a short page brief first (audience, sourced points, structure, 5 form questions, facts check) |
-| Visual system | Random gradients & generic cards | **13 independent named styles** (and growing), each with light/dark tokens, components, and a starter template |
+| Visual system | Random gradients & generic cards | **17 independent named styles** (and growing), each with light/dark tokens, components, and a starter template |
 | Layout & spacing | Arbitrary pixel values | Shared [layout & spacing baseline](references/layout-spacing.md) distilled from 6 official design systems (style tokens win) |
 | Diagrams | Wall of text or static boxes | Bundled `visual-explainer` figure layer: one claim per figure, first viewport = the answer, verbs on arrows |
 | Quality gate | Ships as-is | **Quadruple review on by default**: polish loop (with deslop) → goldfish cold read → Pixelwise audit → Impeccable detector |
@@ -89,12 +89,12 @@ No buttons, no settings panel. Name the topic and a style if you have one in min
 |---|---|---|
 | Explainer page | Single HTML page, first viewport = the answer, figures with claim captions | Explaining a concept, proposal, or post-mortem; 10–20 min |
 | Figure-is-the-page | Diagram / state machine / diff review / slide deck generated whole | Architecture notes, flows, review material; 10–20 min |
-| 13 named styles | Self-contained style files (tokens + components + starter) | Faithful reuse across projects; 1 min to pick from the sheet |
+| 17 named styles | Self-contained style files (tokens + components + starter) | Faithful reuse across projects; 1 min to pick from the sheet |
 | Style mixing | Base style owns the page + accent style owns floaters | E.g. ObsidianUI page + Liquid Glass overlays |
 | Style intake | Reference image/link → measured → new independent style | Keeping great UI designs in the library; 15–30 min |
 | Quadruple review | Polish loop (with deslop) + goldfish cold read + Pixelwise + Impeccable | On by default for every page; 3–5 min |
 
-## 13 styles
+## 17 styles
 
 This repository is **continuously updated with new, battle-tested UI styles**. Each style is one self-contained file with its own light/dark tokens, component CSS, and starter template — no dependency on any other style file.
 
@@ -113,6 +113,10 @@ This repository is **continuously updated with new, battle-tested UI styles**. E
 | Arc | [img](styles/assets/specimens/arc.png) · [file](styles/arc.md) | Neutral | Personal tools, app shells | ≈90% | Mist-violet / powder-blue gradient frame, floating white viewport, `#4C5BFF` |
 | Swiss & Braun | [img](styles/assets/specimens/swiss-braun.png) · [file](styles/swiss-braun.md) | Neutral | Infographics, strict grid pages | ≈95% | Archive cream `#F4F3EE`, 1px ink grid, Helvetica, signal red |
 | One-Bit Pixel | [img](styles/assets/specimens/one-bit-pixel.png) · [file](styles/one-bit-pixel.md) | Bold | Personal sites, indexes, timelines | ≈90% | 1-bit black-and-white pixel: zero radius, dither instead of grey, inverted hover |
+| Glass | [img](styles/assets/specimens/glass.png) · [file](styles/glass.md) | Quiet | Product heroes, launch pages | ≈90% | Near-black warm ground, one warm-gold arc sweep, cream + sage |
+| Grain | [img](styles/assets/specimens/grain.png) · [file](styles/grain.md) | Neutral | Editorial explainers, brand pages | ≈90% | Warm paper grain, rust/olive/navy arc bands, serif display |
+| Dither | [img](styles/assets/specimens/dither.png) · [file](styles/dither.md) | Bold | Poster explainers, launch pages | ≈90% | Cream paper, navy/terracotta/ochre dither-dot arc, poster grotesk |
+| Halftone | [img](styles/assets/specimens/halftone.png) · [file](styles/halftone.md) | Neutral | Brand pages, exhibition pages | ≈90% | Warm grey, deep-green/ochre halftone dot arc, cream cards |
 
 > Layout/spacing values a style leaves unspecified (spacing ladder, grid, breakpoints, hit targets) follow [references/layout-spacing.md](references/layout-spacing.md); style tokens always take precedence.
 
@@ -191,12 +195,13 @@ OhMyHtml/
 │   ├── layout-spacing.md     # layout & spacing baseline from 6 official design systems
 │   ├── logo.md               # logo / brand-mark principles
 │   ├── interaction.md        # interaction behaviour spec (keyboard/focus/ARIA)
+│   ├── color.md              # colour derivation principles (Lab/OKLCH interpolation, scales, contrast)
 │   ├── deslop.md             # deslop checklist (words/interface/layout/behaviour)
 │   └── chinese-prose.md      # Chinese prose AI-tone reference (CC BY-NC)
 ├── review/
 │   └── README.md             # quadruple-review guide + redesign audit for existing UIs (Norman/Krug questions, before/after format)
 ├── styles/
-│   ├── *.md                  # 13 independent self-contained styles (and growing)
+│   ├── *.md                  # 17 independent self-contained styles (and growing)
 │   ├── assets/
 │   │   ├── specimens/        # one standard specimen per style + overview sheet
 │   │   ├── 10-styles/        # reference images 01–10

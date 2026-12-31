@@ -14,6 +14,7 @@ Full guide: `egm/README.md`. The **Elephant** (this agent) drafts, a **Goldfish*
 - **EGM-Lite (default, every new page):** write a short brief first (`egm/page_brief_template.md`: audience/goal, key points with sources, structure, style choice, non-goals, alternatives). Mark unverified claims `[UNVERIFIED]`. **Then generate immediately — do not wait for approval** unless the brief hits a genuine fork (two viable structures/styles with different costs); ask only then. After generation, Goldfish-review the finished page: spawn one fresh subagent with **only** brief + HTML + style file(s). It reports `[P0]`–`[P3]` findings, `[✅ LGTM]` only on zero findings. Triage (`PROPOSE FIX` / `CONTEST`), fix, re-run once if any P0/P1 was fixed (cap 2 rounds).
 - **Full EGM (complex only):** new style, multi-page/interactive piece, ambiguous requirements — brainstorm, design doc under `docs/designs/` approved section by section, 5-stage Goldfish review, then implement. Never force it on a small clear fix.
 - **Skip, and say so:** trivial fix (typo, one token, re-render) may skip Goldfish; say so in one line at delivery. Same-context review is never a Goldfish review; if no fresh subagent can spawn, deliver labelled "Goldfish not run" instead of relabelling self-review.
+- **Art direction (landing/marketing pages, in the brief):** list what only this client/product has, sketch 2–3 genuinely distinct directions and pick one deliberately (not the first generic look), state the one-sentence idea tying the product's material/story to that direction, prefer real imagery over placeholder gradients (credited/open collections), and browser-check the result at three widths (narrow/mid/wide) before delivery. (Principles paraphrased from Leonxlnx/taste-skill, MIT; principles only.)
 
 ## 2. Generate — routing first
 
@@ -54,7 +55,11 @@ Follow `references/logo.md` (principles adapted from op7418/logo-generator-skill
 
 ### 2.5 Interaction behaviour
 
-`references/interaction.md` governs anything interactive (tabs, menus, popups, dialogs, listboxes, ratings, steppers, drag, toasts; principles adapted from Vercel Labs UI SDK, Apache-2.0; paraphrased, no packages): one Tab stop per composite + arrow roving focus, modal focus trap/return, Esc closes topmost only, selection model stated per widget, keyboard alternative for every drag, live regions, reduced-motion, ≥44px targets — vanilla JS/CSS in the single file. Appearance from style tokens; this governs behaviour only. Review checks its testing checklist.
+`references/interaction.md` governs anything interactive (tabs, menus, popups, dialogs, listboxes, ratings, steppers, drag, toasts; principles adapted from Vercel Labs UI SDK, Apache-2.0, motion principles from emilkowalski/skills; paraphrased, no packages): one Tab stop per composite + arrow roving focus, modal focus trap/return, Esc closes topmost only, selection model stated per widget, keyboard alternative for every drag, live regions, motion frequency gate + easing/duration bands, reduced-motion gentler not none, ≥44px targets — vanilla JS/CSS in the single file. Appearance from style tokens; this governs behaviour only. Review checks its testing checklist.
+
+### 2.6 Colour derivation
+
+`references/color.md` governs deriving colours a style doesn't specify (gradients, scales, opposite-theme/muted tokens, data-viz palettes; principles adapted from gka/chroma.js, BSD; paraphrased, no code bundled): interpolate in Lab/Lch/OKLCH, never RGB or equidistant HSV; lightness monotonic, hue path deliberate, bezier-smoothed; derive by lightness steps keeping hue, then contrast-check ≥4.5:1 and delta-E neighbours. Pages use CSS native `color-mix(in oklch, …)` / `oklch()`; chroma.js is a local npx/node derivation tool only, never bundled into the single file.
 
 ## 3. Pick a style
 
@@ -77,6 +82,10 @@ Follow `references/logo.md` (principles adapted from op7418/logo-generator-skill
 | Arc | `styles/arc.md` | 情绪色彩派 — 情绪色彩 · 柔和边框：雾紫 / 粉蓝渐变外框，悬浮纯白主视窗，Plus Jakarta Sans，点缀 #4C5BFF。 |
 | Swiss & Braun | `styles/swiss-braun.md` | 功能主义极简 — 瑞士铁路 · 博朗功能主义：档案米白底 #F4F3EE，1px 墨黑直线网格，Helvetica，信号红 #E60012。 |
 | One-Bit Pixel | `styles/one-bit-pixel.md` | 1-bit 黑白像素：白纸黑墨 / 黑纸白墨，零色彩、零圆角，抖动图案代替灰色填充，Silkscreen + Pixelify Sans + IBM Plex Mono + Jersey 15，反色交互、阶梯动效。 |
+| Glass | `styles/glass.md` | 暖金玻璃弧光 — 近黑暖底，一道暖金弧光扫过玻璃：奶油 #F5E4D2、暖金 #E7C7A0、鼠尾草 #A1A38D，深色玻璃卡片。 |
+| Grain | `styles/grain.md` | 纸纹锈弧 — 米纸底压纸纹，锈红/橄榄/深蓝三道弧带，深蓝墨衬线标题。 |
+| Dither | `styles/dither.md` | 抖动点阵弧 — 奶油纸上深蓝/陶土/赭石三层圆点抖成弧，海报粗排。 |
+| Halftone | `styles/halftone.md` | 半调网点弧 — 暖灰底，深绿/赭石网点逐级长大成弧，奶油卡片。 |
 
 - **One style (default):** copy its token block (light + dark) into the page `<style>`, copy needed components, or start from its standalone starter and edit. Works without any other repo file.
 - **Mix (optional, never default):** base style owns page/background/type/solid surfaces; accent style owns only explicitly assigned surfaces (e.g. floating glass), tokens namespaced (`--glass-*`), boundary stated in one sentence, no leaking into page flow. Example recipe: `styles/recipes/obsidian-plus-glass.md`.
@@ -85,7 +94,7 @@ Follow `references/logo.md` (principles adapted from op7418/logo-generator-skill
 
 ### 3.1 Adding a style from a reference — extract-taste
 
-**Default for a shared reference/screenshot is temporary borrowing** (use it for this page, say so); intake below runs only when the user says add/save/入库 a style. Read `extract-taste/SKILL.md`; flow: measure (`node extract-taste/measure.mjs`, Node 18+ + Chromium; without them eyeball and mark `≈`) → taste canvas (4–12 role-named `:root` values, 3–6 rules, 6–14 pieces incl. Application piece validating generalization; run its check/compare) → convert to `styles/<name>.md` in existing shape (measured beats eyeballed, `≈` kept, unseen opposite theme labelled adapted, never copy source logo/photos/font files) → index everywhere (section 3) → Pixelwise QA the starter (4.4). Canvas is working material, stays out of `styles/`. Sibling refine-taste is not bundled; say so instead of improvising.
+**Default for a shared reference/screenshot is temporary borrowing** (use it for this page, say so); intake below runs only when the user says add/save/入库 a style. Read `extract-taste/SKILL.md`; flow: measure (`node extract-taste/measure.mjs`, Node 18+ + Chromium; without them eyeball and mark `≈`) → taste canvas (4–12 role-named `:root` values, 3–6 rules, 6–14 pieces incl. Application piece validating generalization; run its check/compare) → convert to `styles/<name>.md` in existing shape (measured beats eyeballed, `≈` kept, unseen opposite theme labelled adapted, never copy source logo/photos/font files) → index everywhere (section 3) → Pixelwise QA the starter (4.4). Canvas is working material, stays out of `styles/`. Sibling refine-taste is not bundled; say so instead of improvising. **From an existing codebase** (principles adapted from google-labs-code/stitch-skills extract-design-md; paraphrased): scan components + style files for repeated tokens/rules, list one-off exceptions separately instead of averaging them in, then output the same `styles/<name>.md` shape and indexing — code intake complements extract-taste's visual intake, same destination. **Both tracks share one output schema:** every section of the style file gets filled from either source; what a source cannot see is marked `≈`/to-verify, never silently invented — code lacks visual hierarchy (weight, rhythm, signature moment), visual reference lacks component states (hover/focus/disabled/error).
 
 ## 4. Review by default — fixed order
 
@@ -95,7 +104,7 @@ Every HTML output, before delivery, in this order:
 3. **Goldfish cold read** — section 1.
 4. **Impeccable critique ranking** — only multi-round/large work, to order competing fixes (4.2).
 
-- **Polish loop:** screenshot screen by screen at full size, actually look; write the three most damaging things per screen, fix, re-screenshot. Draft 1 round, final ≥2. Keep `polish-log.md` beside the brief. Polish catches pixel problems, deterministic tools measure, Goldfish catches cold-reader misunderstanding; none substitutes another. See `review/README.md` for yellow lights.
+- **Polish loop:** screenshot screen by screen at full size, actually look; write the three most damaging things per screen, fix, re-screenshot. Draft 1 round, final ≥2. Keep `polish-log.md` beside the brief. Polish catches pixel problems, deterministic tools measure, Goldfish catches cold-reader misunderstanding; none substitutes another. See `review/README.md` for yellow lights, the pattern-evidence habit, and the finish gate (four states, real content, one winning element).
 
 ### 4.1 Deslop pass (author, inside polish loop)
 
@@ -107,7 +116,7 @@ Installed at `~/workspace/custom-skills/impeccable/`, called in place, never cop
 
 ### 4.3 Redesign audit (existing UI/page, on request)
 
-Follow redesign-audit mode in `review/README.md`: inventory first (components/colours/states/hierarchy/arbitrary values), Norman/Krug questions (affordance, feedback, constraints, mapping, conceptual model, don't-make-me-think) plus Apple eight-principle lens (purpose/agency/responsibility/familiarity/flexibility/simplicity/craft/delight), findings grouped consistency / system strength / usability / editing-deletion, each finding What / Why (rule cited by name+source) / Fix (values in page's own stack), deliverable = before/after rationale per major change + updated specs as values + explicit deletion list and kept list; improvement path plans tokens first, critiques against generic defaults, sequences accessibility → structure → polish. Cross-reference baselines instead of restating. Delete aggressively; result should feel inevitable; redesigned page still passes the full section 4 order. (Principles adapted from a public UI-audit prompt pattern, Norman/Krug, and dickwu/apple-design-skill MIT with Apple HIG paraphrased; principles only.)
+Follow redesign-audit mode in `review/README.md`: inventory first (components/colours/states/hierarchy/arbitrary values), Norman/Krug questions (affordance, feedback, constraints, mapping, conceptual model, don't-make-me-think) plus Apple eight-principle lens (purpose/agency/responsibility/familiarity/flexibility/simplicity/craft/delight), findings grouped consistency / system strength / usability / editing-deletion, each finding What / Why (rule cited by name+source) / Fix (values in page's own stack), deliverable = before/after rationale per major change + updated specs as values + explicit deletion list and kept list; improvement path aligns to an existing named style's tokens first (fresh token plan only if none fits), critiques against generic defaults, sequences accessibility → structure → polish. Cross-reference baselines instead of restating. Delete aggressively; result should feel inevitable; redesigned page still passes the full section 4 order. (Principles adapted from a public UI-audit prompt pattern, Norman/Krug, and dickwu/apple-design-skill MIT with Apple HIG paraphrased; principles only.)
 
 ### 4.4 Pixelwise audit (deterministic, step 2)
 
@@ -143,7 +152,7 @@ OhMyHtml/
 ├── egm/                      # EGM guide + page brief template (section 1)
 ├── styles/                   # independent styles + assets/specimens + recipes/
 ├── review/README.md          # yellow lights, Pixelwise guide, redesign audit (4.3)
-├── references/               # layout-spacing (2.3) · logo (2.4) · interaction (2.5)
+├── references/               # layout-spacing (2.3) · logo (2.4) · interaction (2.5) · color (2.6)
 │                             # deslop (4.1) · chinese-prose (4.1, CC BY-NC)
 ├── answer-me-with-html/      # primary generator, verbatim — do not modify
 ├── visual-explainer/         # figure layer / takeover, verbatim MIT — do not modify
@@ -155,7 +164,7 @@ OhMyHtml/
 - **Precedence stack (the only one; sections defer here):** user instruction → named style tokens / project design rules → delivery hard constraints (≥44px targets, contrast floor — unless a named style deliberately prescribes otherwise, stated as a style choice) → figure-internal structure rules (visual-explainer, inside figures only) → interaction + layout-spacing baselines → deslop / Impeccable / Pixelwise suggestions → generator defaults.
 - Styles are independent files; never bind two into one merged style; never edit a style file for one page.
 - Bundled `answer-me-with-html/`, `visual-explainer/`, `extract-taste/` are verbatim; do not modify. Generator changes belong upstream.
-- Principles-only absorptions (deslop MIT, chinese-prose CC BY-NC 4.0 noncommercial, interaction Apache-2.0, logo MIT, redesign audit) are paraphrased with credit, no bundled files/scripts/packages/API config.
+- Principles-only absorptions (deslop MIT, chinese-prose CC BY-NC 4.0 noncommercial, interaction Apache-2.0, logo MIT, color BSD (chroma.js), redesign audit, Emil motion, taste-skill MIT art direction, ThinkUI evidence habit — its paid MCP not adopted) are paraphrased with credit, no bundled files/scripts/packages/API config.
 - Impeccable is external, called in place, never bundled; its context files never override `styles/`; telemetry stays off.
 - EGM + section 4 review run by default; a page is not delivered until the review order is settled and not-run checks are labelled.
 - Goldfish must be fresh-context. Fix against brief + style tokens; never redesign to pass an audit.
