@@ -149,7 +149,7 @@ p{font-size:16px;line-height:1.65}
 - The `.arc-hero` signature surface stays near-black with cream text in the light theme too — it is a picture of the arc, not a themed surface; do not invert it.
 - Honor `prefers-reduced-motion` (collapse durations to `0.01ms`); it is in the §5/§8 CSS.
 
-- **Texture performance:** `backdrop-filter` blur stays on floating surfaces only, limited area — full-screen or stacked glass layers cause frame drops; `will-change` sparingly, only on measured jank.
+- **Texture performance:** `backdrop-filter` blur stays on floating surfaces only, limited area — full-screen or stacked glass layers cause frame drops; `will-change` sparingly, only on measured jank. For floating glass surfaces (specular rim, adaptive tint, optional refraction) follow the liquid-glass material rules; this style's arc stays gradient-drawn.
 
 ## 7. Do / Don't
 

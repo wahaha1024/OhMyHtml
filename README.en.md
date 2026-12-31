@@ -196,6 +196,8 @@ OhMyHtml/
 │   ├── logo.md               # logo / brand-mark principles
 │   ├── interaction.md        # interaction behaviour spec (keyboard/focus/ARIA)
 │   ├── color.md              # colour derivation principles (Lab/OKLCH interpolation, scales, contrast)
+│   ├── typography.md         # typography principles (wrapping, tracking, tabular nums, metric matching)
+│   ├── wording.md            # UI microcopy principles (verb+object, error wording, undo first)
 │   ├── deslop.md             # deslop checklist (words/interface/layout/behaviour)
 │   └── chinese-prose.md      # Chinese prose AI-tone reference (CC BY-NC)
 ├── review/

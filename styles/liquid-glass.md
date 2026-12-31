@@ -4,7 +4,7 @@
 
 > Standalone style in the [OhMyHtml](../README.md) repository. Self-contained — use it on its own, or mix it with another style (see [recipes/obsidian-plus-glass.md](recipes/obsidian-plus-glass.md) for one optional combination).
 
-Source: [`bilalgursen/liquid-glass`](https://github.com/bilalgursen/liquid-glass) (React 19 liquid-glass component library, MIT, 1231★, studied 2026-12-06). The library is a real WebGL2 refraction engine (zero-dependency `engine.ts`) plus DOM-snapshot backgrounds, with damped-spring motion. **This style does not port the WebGL engine.** For plain HTML/CSS, the glass is a frosted pane — `backdrop-filter: blur + saturate` over a tinted translucent fill — which reaches ~90% of the visual effect at zero dependency cost. The glass parameters below are the ones proven in my own work (Oh My X popup / GlassDialog).
+Source: [`bilalgursen/liquid-glass`](https://github.com/bilalgursen/liquid-glass) (React 19 liquid-glass component library, MIT, 1231★, studied 2026-12-06). The library is a real WebGL2 refraction engine (zero-dependency `engine.ts`) plus DOM-snapshot backgrounds, with damped-spring motion. **This style does not port the WebGL engine.** For plain HTML/CSS, the glass is a frosted pane — `backdrop-filter: blur + saturate` over a tinted translucent fill — which reaches ~90% of the visual effect at zero dependency cost. The glass parameters below are the ones proven in my own work (Oh My X popup / GlassDialog). Material techniques (specular rim, edge refraction, adaptive tint) paraphrased from the wider liquid-glass ecosystem — 0kzh/glisse, AndrewPrifer/liquid-dom, Kyant0/AndroidLiquidGlass, sdegenaar/liquid_glass_widgets; no code copied.
 
 ## 1. The liquid-glass look, in a few sentences
 
@@ -54,7 +54,7 @@ Light (`:root`):
 | `--glass-bg` | `rgba(255,255,255,0.6)` | Glass fill, light (tint 0.6) |
 | `--glass-bg-strong` | `rgba(255,255,255,0.75)` | Glass fill when more opacity is needed |
 | `--glass-border` | `rgba(0,0,0,0.15)` | Glass rim, light |
-| `--glass-highlight` | `inset 0 1px 0 rgba(255,255,255,0.65)` | Top inner rim light, light |
+| `--glass-highlight` | `inset 0 1px 0 rgba(255,255,255,0.65), inset 1px 0 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(0,0,0,0.08)` | Specular rim: top+left light, bottom shade, light |
 | `--glass-dim` | `rgba(0,0,0,0.3)` | Page dim behind a dialog, light |
 | `--glass-btn-bg` | `rgba(255,255,255,0.25)` | Glass button fill, light |
 
@@ -65,7 +65,7 @@ Dark (`.dark`):
 | `--glass-bg` | `rgba(10,10,10,0.6)` | Glass fill, dark (near-black tint 0.6) |
 | `--glass-bg-strong` | `rgba(10,10,10,0.75)` | Glass fill when more opacity is needed |
 | `--glass-border` | `rgba(255,255,255,0.2)` | Glass rim, dark |
-| `--glass-highlight` | `inset 0 1px 0 rgba(255,255,255,0.12)` | Top inner rim light, dark |
+| `--glass-highlight` | `inset 0 1px 0 rgba(255,255,255,0.12), inset 1px 0 0 rgba(255,255,255,0.06), inset 0 -1px 0 rgba(0,0,0,0.35)` | Specular rim: top+left light, bottom shade, dark |
 | `--glass-dim` | `rgba(0,0,0,0.3)` | Page dim behind a dialog, dark (use `0.45` if the backdrop is busy) |
 | `--glass-btn-bg` | `rgba(255,255,255,0.12)` | Glass button fill, dark |
 
@@ -108,6 +108,10 @@ A plain neutral sans — the glass is the star, the type stays quiet.
 - **Motion:** ease `cubic-bezier(0.22,1,0.36,1)`; hover/focus 0.22s; glass entrance 0.28s. Glass entrance (proven): `opacity 0 + scale 0.92 (+ translateY 8px for dialogs) → opacity 1 + scale 1`. Exit: `opacity 0 + scale 0.96`, 0.18s. Hover lift on glass cards `translateY(-2px) scale(1.01)`; tap `scale(0.98)`. Glass button "swell" on hover: `scale(1.02)` + slight brighten. Honor `prefers-reduced-motion` (collapse durations to `0.01ms`).
 - **Focus:** visible 3px ring at 50% `--ring` on every interactive element.
 - **Backdrop-filter gotchas:** always include `-webkit-backdrop-filter` (Safari). Never put `filter` / `transform` / `overflow: hidden` on an ancestor of a `position: fixed` glass element — it breaks the fixed positioning and the backdrop sampling; fixed glass (dialog, toast, floating nav) must be a direct child of `<body>`. `backdrop-filter` is skipped by very old browsers; the tint + border still render, so the design degrades gracefully to a bordered translucent panel. Don't animate `backdrop-filter` itself (it is expensive); animate `opacity` / `transform` only.
+- **Specular rim (what sells the glass):** light enters from top-left — `--glass-highlight` layers a bright inset top edge, a fainter inset left edge, and a shaded inset bottom edge. A uniform 1px border alone reads as a translucent card, not glass. Keep the rim asymmetric; never glow all four sides equally.
+- **Adaptive tint:** tint opacity follows backdrop luminance, not theme alone — over a bright/busy backdrop raise fill toward `--glass-bg-strong` (0.75) or darken the dim layer; over a calm dark backdrop 0.6 is enough. Judge text contrast at the brightest area behind the pane, not the average; if body text cannot hold ≥4.5:1 there, the surface goes solid.
+- **Edge distortion:** real liquid glass bends the backdrop most at the rim and least at the centre. The CSS approximation is the specular rim + saturate boost; true refraction is optional (§5.8) and never load-bearing for legibility.
+- **Performance budget:** `backdrop-filter` cost scales with area — keep total glass area small (floating surfaces only, never full-screen panes), one frosted layer per view (no glass on glass), no animating the filter, `will-change` sparingly and only on measured jank. Under `prefers-reduced-transparency: reduce` glass becomes solid fill; under `prefers-contrast: more` rim/border strengthen toward `--fg`.
 
 ## 5. Component patterns (concrete CSS)
 
@@ -227,6 +231,24 @@ Base layer: `body{background:var(--bg);color:var(--fg);font-family:"Inter",syste
 .tabs-glass button.active{background:var(--primary);color:var(--primary-fg)}
 ```
 
+### 5.8 Optional refraction (Chromium-only enhancement)
+
+True edge refraction can be approximated with an SVG displacement filter referenced from `backdrop-filter`. It is Chromium-only today, so it is progressive enhancement over the frost — feature-detect, keep the blur fallback, and never let legibility depend on it:
+
+```css
+@supports (backdrop-filter:url("#glass-refract")) {
+  .glass-refract{backdrop-filter:url("#glass-refract") blur(2px) saturate(var(--glass-saturate))}
+}
+```
+```html
+<svg width="0" height="0" aria-hidden="true"><filter id="glass-refract">
+  <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="24"/>
+</filter></svg>
+```
+
+Use only on small floating surfaces (dock, pill nav, toast) — displacement over large areas is a frame-drop and motion-sickness risk; disable under `prefers-reduced-motion` / `prefers-reduced-transparency`. Safari/Firefox simply keep the §5 frost.
+
 ## 6. Dark / light handling
 
 - Theme switch is a `.dark` class on `<html>` (default: system preference). All glass tokens are defined twice, `:root` and `.dark`, exactly like the base tokens — components only ever reference the semantic `--glass-*` variables, never a hardcoded `rgba()` value.
@@ -271,7 +293,13 @@ The library names its components by verbs. Each maps to a plain-HTML class in th
 - Don't use glass for data tables, code blocks, or primary buttons.
 - Don't stack glass on glass (a glass dialog containing a glass card) — one frosted layer per view; inner surfaces inside a dialog stay solid.
 - Don't animate `backdrop-filter` itself (it is expensive); animate `opacity` / `transform` only.
+- **Specular rim (what sells the glass):** light enters from top-left — `--glass-highlight` layers a bright inset top edge, a fainter inset left edge, and a shaded inset bottom edge. A uniform 1px border alone reads as a translucent card, not glass. Keep the rim asymmetric; never glow all four sides equally.
+- **Adaptive tint:** tint opacity follows backdrop luminance, not theme alone — over a bright/busy backdrop raise fill toward `--glass-bg-strong` (0.75) or darken the dim layer; over a calm dark backdrop 0.6 is enough. Judge text contrast at the brightest area behind the pane, not the average; if body text cannot hold ≥4.5:1 there, the surface goes solid.
+- **Edge distortion:** real liquid glass bends the backdrop most at the rim and least at the centre. The CSS approximation is the specular rim + saturate boost; true refraction is optional (§5.8) and never load-bearing for legibility.
+- **Performance budget:** `backdrop-filter` cost scales with area — keep total glass area small (floating surfaces only, never full-screen panes), one frosted layer per view (no glass on glass), no animating the filter, `will-change` sparingly and only on measured jank. Under `prefers-reduced-transparency: reduce` glass becomes solid fill; under `prefers-contrast: more` rim/border strengthen toward `--fg`.
 - Don't use the WebGL liquid-glass engine for a plain HTML page — the CSS frost is the whole point of this style.
+- Don't make refraction (§5.8) required: Chromium-only, small surfaces only, blur fallback always.
+- Don't judge glass contrast on the average backdrop — test at its brightest area; fail → solid.
 
 ## 9. Standalone starter template (copy-paste)
 
@@ -292,7 +320,7 @@ A glass-forward demo page in this style alone: a gradient backdrop the glass can
   --border:#e4e4e7; --primary:#18181b; --primary-fg:#fafafa; --ring:#a1a1aa;
   --glass-bg:rgba(255,255,255,0.6); --glass-bg-strong:rgba(255,255,255,0.75);
   --glass-border:rgba(0,0,0,0.15);
-  --glass-highlight:inset 0 1px 0 rgba(255,255,255,0.65);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,0.65),inset 1px 0 0 rgba(255,255,255,0.35),inset 0 -1px 0 rgba(0,0,0,0.08);
   --glass-dim:rgba(0,0,0,0.3);
   --glass-btn-bg:rgba(255,255,255,0.25);
   --glass-blur-sm:8px; --glass-blur:10.25px; --glass-blur-lg:16px;
@@ -308,7 +336,7 @@ A glass-forward demo page in this style alone: a gradient backdrop the glass can
   --border:#27272a; --primary:#fafafa; --primary-fg:#18181b; --ring:#71717a;
   --glass-bg:rgba(10,10,10,0.6); --glass-bg-strong:rgba(10,10,10,0.75);
   --glass-border:rgba(255,255,255,0.2);
-  --glass-highlight:inset 0 1px 0 rgba(255,255,255,0.12);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,0.12),inset 1px 0 0 rgba(255,255,255,0.06),inset 0 -1px 0 rgba(0,0,0,0.35);
   --glass-dim:rgba(0,0,0,0.3);
   --glass-btn-bg:rgba(255,255,255,0.12);
   --glass-shadow:0 12px 40px rgba(0,0,0,0.6);
@@ -442,6 +470,7 @@ function showToast(){
 7. Focus ring 3px at 50% ring color; hit targets ≥36px; honor `prefers-reduced-motion`.
 8. Include `-webkit-backdrop-filter` everywhere `backdrop-filter` appears; keep fixed glass as a direct child of `<body>`.
 9. Test both themes — dark glass must stay near-black (`rgba(10,10,10,0.6)`), light glass white (`rgba(255,255,255,0.6)`).
+10. Specular rim asymmetric (top+left light, bottom shade); contrast checked at brightest backdrop area; refraction if used is §5.8 optional enhancement with fallback.
 
 ## 11. Using this style in the repo
 

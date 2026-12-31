@@ -61,6 +61,10 @@ Follow `references/logo.md` (principles adapted from op7418/logo-generator-skill
 
 `references/color.md` governs deriving colours a style doesn't specify (gradients, scales, opposite-theme/muted tokens, data-viz palettes; principles adapted from gka/chroma.js, BSD; paraphrased, no code bundled): interpolate in Lab/Lch/OKLCH, never RGB or equidistant HSV; lightness monotonic, hue path deliberate, bezier-smoothed; derive by lightness steps keeping hue, then contrast-check ≥4.5:1 and delta-E neighbours. Pages use CSS native `color-mix(in oklch, …)` / `oklch()`; chroma.js is a local npx/node derivation tool only, never bundled into the single file.
 
+### 2.7 Typography and wording
+
+`references/typography.md` governs type setting a style leaves open (principles adapted from Cuvii's skills, cuvii.dev/skills; paraphrased): don't break phrases on wrap (nbsp, balance/pretty), spacing groups before lines (4px within / 24px between), tabular-nums for amounts, inline code ~2px smaller, letter-spacing by size, truncate paths keeping the filename, fallback metric matching (size-adjust/ascent-override) against layout shift. `references/wording.md` governs UI microcopy: buttons verb+object, errors state problem+fix, verb matches the actual operation, affirmative toggle labels, success+failure counts, visible labels (placeholder = example only), undo over confirm when reversible, status reuses the button verb.
+
 ## 3. Pick a style
 
 **Look at specimens before picking:** `styles/assets/specimens/` + `specimens-sheet.png` overview; shortlist by eye, then read the style file(s) in full. Each style is **independent and self-contained** (own tokens/components/starter); use alone or mix two; never merge into one bound style.
@@ -152,7 +156,7 @@ OhMyHtml/
 ├── egm/                      # EGM guide + page brief template (section 1)
 ├── styles/                   # independent styles + assets/specimens + recipes/
 ├── review/README.md          # yellow lights, Pixelwise guide, redesign audit (4.3)
-├── references/               # layout-spacing (2.3) · logo (2.4) · interaction (2.5) · color (2.6)
+├── references/               # layout-spacing (2.3) · logo (2.4) · interaction (2.5) · color (2.6) · typography+wording (2.7)
 │                             # deslop (4.1) · chinese-prose (4.1, CC BY-NC)
 ├── answer-me-with-html/      # primary generator, verbatim — do not modify
 ├── visual-explainer/         # figure layer / takeover, verbatim MIT — do not modify

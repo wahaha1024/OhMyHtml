@@ -196,6 +196,8 @@ OhMyHtml/
 │   ├── logo.md               # logo/品牌标记原则
 │   ├── interaction.md        # 交互行为规范（键盘/焦点/ARIA）
 │   ├── color.md              # 配色推导原则（Lab/OKLCH 插值、色阶、对比度）
+│   ├── typography.md         # 排版原则（断行、字距、等宽数字、字体度量对齐）
+│   ├── wording.md            # 界面文案原则（按钮动词+宾语、错误说法、撤销优先）
 │   ├── deslop.md             # 去 slop 清单（文案/界面/布局/行为）
 │   └── chinese-prose.md      # 中文文案去 AI 味（CC BY-NC）
 ├── review/

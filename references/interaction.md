@@ -236,3 +236,30 @@ Motion principles paraphrased from Emil Kowalski's skills
   space it actually gets, so it survives being placed in a
   narrow column on a wide screen. Viewport media queries stay
   for page-level layout (columns, margins, navigation mode).
+
+## Control specifics: forms and feedback
+
+(Principles adapted from Cuvii's skills, cuvii.dev/skills; paraphrased.)
+
+- **Loading keeps the button's width:** swap label for spinner
+  inside the same box; a button that shrinks/grows on submit
+  shifts everything around it.
+- **Reserve space for error messages** (min-height slot under
+  the field) so validation appearing doesn't push the form —
+  layout jump while reading an error is its own error.
+- **Validate on blur or submit, not while typing.** Mid-typing
+  errors punish people for not having finished. Exception:
+  live format hints that never block.
+- **Paste-then-normalize:** accept pasted codes/numbers as-is,
+  strip spaces and separators on input; never reject a correct
+  value for its formatting.
+- **Codes and IDs are text, not numbers:** store and render as
+  strings so leading zeros survive (「00123」 is not 123).
+- **Submit points at the missing field** — scroll/focus to it
+  and say what's needed — instead of a silently disabled
+  submit button the user can't interrogate.
+- **Preserve input on failure:** a failed submit keeps every
+  field's value; retyping is the punishment users remember.
+- **The whole row is clickable for a checkbox** (label wraps
+  the row), not just the 16px box; the ≥44px target rule
+  applies to the row.
