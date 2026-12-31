@@ -101,7 +101,7 @@ Bento 网格：2 列卡片拼成一块大面板，卡片之间 12px 间距，圆
 
 **Feedback & modality.** Feedback is in place first (state change, inline message beside the control); confirm only destructive or irreversible actions. A sheet is for one self-contained task: clear title, explicit Done/Cancel, confirm before discarding unsaved changes. Alerts are only for critical decisions that block everything else. Never nest a modal inside a modal. One primary navigation structure per page (tabs navigate, they never execute actions); one solid primary action per view.
 
-Principles in this section adapted from [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/); paraphrased, no Apple assets or endorsement implied.
+Principles in this section adapted from [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/); paraphrased, no Apple assets or endorsement implied. Review lens: purpose, agency, responsibility, familiarity, flexibility, simplicity, craft, delight — one question each in `review/README.md` redesign audit.
 
 ## 5. Core components (concrete CSS)
 Base layer (shared by every component in this file):

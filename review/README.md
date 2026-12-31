@@ -149,7 +149,11 @@ lights above, interactive behaviour against
 `references/chinese-prose.md`. What this mode adds is the usability
 audit below and a fixed deliverable format. (Adapted from a public
 UI-audit prompt pattern plus Don Norman's and Steve Krug's usability
-principles; paraphrased, principles only.)
+principles; the eight-principle lens, finding format, and improvement
+sequence adapted from dickwu/apple-design-skill, MIT; Apple HIG
+principles paraphrased — official source:
+https://developer.apple.com/design/human-interface-guidelines/ .
+Principles only, no guideline text copied.)
 
 ### 1. Inventory before opinions
 
@@ -191,6 +195,27 @@ Walk the screen as a first-time user and answer, per element:
 
 A "no" is a finding; name the element and the question it failed.
 
+**Eight-principle lens (Apple HIG, paraphrased).** One pass over the
+whole page, one question each; a weak answer is a finding even when
+every element above passes:
+
+- **Purpose:** can you say in one sentence what this page is for, and
+  does the first screen prove it?
+- **Agency:** can the user act, undo, and leave freely — or does the
+  page funnel, trap, or decide for them?
+- **Responsibility:** does the page protect the user (privacy, cost,
+  destructive consequences stated before commitment)?
+- **Familiarity:** do controls and words match what users already know
+  from the platform and the web, unless novelty is the point?
+- **Flexibility:** does it adapt — viewport, text scaling, input mode,
+  light/dark — without losing function?
+- **Simplicity:** is everything on screen earning its place, with the
+  primary action obvious?
+- **Craft:** do alignment, spacing, type, and states hold up at pixel
+  level, including empty/error/loading states?
+- **Delight:** is there one moment of care (a signature detail, a
+  well-judged transition) rather than decoration everywhere?
+
 ### 3. Findings grouped by four goals
 
 1. **Consistency** — alignment, borders, gaps, states, hierarchy
@@ -206,6 +231,18 @@ A "no" is a finding; name the element and the question it failed.
 
 ### 4. Deliverable format
 
+Every finding is written **What / Why / Fix**:
+
+- **What:** the element (named, locatable) and the problem observed.
+- **Why:** the rule it breaks, cited by name and source — a section of
+  this repo (`references/interaction.md`, layout-spacing baseline, a
+  named style's tokens) or an official HIG page by name. No citation,
+  no finding; taste alone goes to the yellow lights, not the audit.
+- **Fix:** the concrete change, in the page's own stack and tokens —
+  values, not adjectives.
+
+Then the summary artefacts:
+
 - **Before/after rationale** for each major change: what it was, what
   it became, which goal/finding it answers. Minor snaps to the ladder
   can be batched into one line.
@@ -220,6 +257,14 @@ A "no" is a finding; name the element and the question it failed.
 Precedence as elsewhere: the user's words → named style tokens /
 project design rules → this audit. A deliberate brand choice flagged
 by the audit is reported, not silently normalised.
+
+**Improvement path (optional, when asked to improve, not just
+audit).** Before proposing changes, plan the token system on paper:
+palette, type roles, layout wireframe, one signature element, motion.
+Critique the plan against generic defaults first — if it would fit any
+product unchanged, sharpen it until it could only be this one. Then
+sequence the fixes: accessibility first, structure second, polish
+last; never polish a page whose structure is still moving.
 
 ## Fix order
 
